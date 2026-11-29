@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=6 format=3 uid="acg_p6b5zj4x"]
+
+[ext_resource type="Texture2D" uid="uid://acg_jpgf927b" id="Color" path="./Road012B_2K-PNG_Color.png"]
+[ext_resource type="Texture2D" uid="uid://acg_xth9s1np" id="AmbientOcclusion" path="./Road012B_2K-PNG_AmbientOcclusion.png"]
+[ext_resource type="Texture2D" uid="uid://acg_g0v9fizm" id="Displacement" path="./Road012B_2K-PNG_Displacement.png"]
+[ext_resource type="Texture2D" uid="uid://acg_frqc14u8" id="Roughness" path="./Road012B_2K-PNG_Roughness.png"]
+[ext_resource type="Texture2D" uid="uid://acg_9px6wa2e" id="NormalGL" path="./Road012B_2K-PNG_NormalGL.png"]
+[resource]
+albedo_texture = ExtResource("Color")
+ao_enabled = true
+ao_texture = ExtResource("AmbientOcclusion")
+ao_texture_channel = 4
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_texture = ExtResource("NormalGL")
+normal_enabled = true
+heightmap_texture = ExtResource("Displacement")
+heightmap_scale = 1.0
+heightmap_enabled = true
