@@ -1,19 +1,9 @@
 fileFormatVersion: 2
-guid: 84b38883db2aa3f4ca0e6d2e56d9896e
+guid: 4f3f38116efecd36cb062e4e5154dda3
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: bulb
-    second: {fileID: 2100000, guid: 57c4848df37a06b47bdd20a573b8e09c, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: light_bulb
-    second: {fileID: 2100000, guid: f5bca2520d6352846be4382282809952, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
