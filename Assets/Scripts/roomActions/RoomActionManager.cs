@@ -54,6 +54,10 @@ public class RoomActionManager : MonoBehaviour
         // Hook up anything assigned in the Inspector
         foreach (var a in actions)
             Subscribe(a);
+
+        // Pick up actions whose scene finished loading before this manager woke up
+        foreach (var a in FindObjectsByType<RoomAction>(FindObjectsSortMode.None))
+            Register(a);
     }
 
     void OnDestroy()

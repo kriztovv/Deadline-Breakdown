@@ -22,6 +22,18 @@ public abstract class RoomAction : MonoBehaviour
     public void Begin()  { IsActive = true;  OnBegin(); }
     protected void Complete() { End(); Completed?.Invoke(this); }
 
+    protected virtual void OnEnable()
+{
+    if (RoomActionManager.Instance != null)
+        RoomActionManager.Instance.Register(this);
+}
+
+protected virtual void OnDisable()
+{
+    if (RoomActionManager.Instance != null)
+        RoomActionManager.Instance.Unregister(this);
+}
+
     public void Fail()
     {
         if (!IsActive) return; // an action can only fail once per run

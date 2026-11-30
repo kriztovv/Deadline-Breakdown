@@ -24,6 +24,10 @@ public class PillSpawner : MonoBehaviour
 
     private readonly List<Transform> spawnPoints = new List<Transform>();
     private readonly List<GameObject> activePills = new List<GameObject>();
+
+    // Non-pill items placed on a spot (e.g. the door's money). They occupy a spot, but don't
+    // count toward the pill cap and are never deleted to make room.
+    private readonly List<GameObject> reservedItems = new List<GameObject>();
     private float timer;
 
     private void Start()
@@ -39,7 +43,8 @@ public class PillSpawner : MonoBehaviour
     private void Update()
     {
         activePills.RemoveAll(p => p == null);
-        
+        reservedItems.RemoveAll(p => p == null);
+
         int cap = Mathf.RoundToInt(UpgradeManager.Get("maxPills", maxActivePills));
 
         if (activePills.Count >= cap)
@@ -90,18 +95,70 @@ public class PillSpawner : MonoBehaviour
     {
         var free = new List<Transform>();
         foreach (Transform point in spawnPoints)
-        {
-            bool taken = false;
-            foreach (GameObject pill in activePills)
-            {
-                if (Vector3.Distance(pill.transform.position, point.position) < occupiedRadius)
-                {
-                    taken = true;
-                    break;
-                }
-            }
-            if (!taken) free.Add(point);
-        }
+            if (!IsTaken(point)) free.Add(point);
+
         return free.Count > 0 ? free[Random.Range(0, free.Count)] : null;
+    }
+
+    // A spot is taken if a pill or a reserved item sits on it
+    private bool IsTaken(Transform point)
+    {
+        foreach (GameObject pill in activePills)
+            if (pill != null && Vector3.Distance(pill.transform.position, point.position) < occupiedRadius)
+                return true;
+
+        foreach (GameObject item in reservedItems)
+            if (item != null && Vector3.Distance(item.transform.position, point.position) < occupiedRadius)
+                return true;
+
+        return false;
+    }
+
+    // ---------- Placing other items on the spots (used by the door action) ----------
+
+    /// <summary>True if an item could be placed right now: a free spot, or a pill that can be replaced.</summary>
+    public bool CanPlaceItem() => FindSpotForItem(out _, out _);
+
+    /// <summary>
+    /// Spawns the prefab on a free spot. If every spot is taken, a random pill that sits on a spot
+    /// is deleted and its spot is used. Returns the new object, or null if nothing could be placed.
+    /// </summary>
+    public GameObject PlaceItem(GameObject prefab)
+    {
+        if (prefab == null || !FindSpotForItem(out Transform spot, out GameObject pillToDelete))
+            return null;
+
+        if (pillToDelete != null)
+        {
+            activePills.Remove(pillToDelete);
+            Destroy(pillToDelete);
+        }
+
+        GameObject item = Instantiate(prefab, spot.position, spot.rotation);
+        reservedItems.Add(item);
+        return item;
+    }
+
+    private bool FindSpotForItem(out Transform spot, out GameObject pillToDelete)
+    {
+        pillToDelete = null;
+
+        spot = GetFreeSpawnPoint();
+        if (spot != null) return true;
+
+        // No free spot: collect every (spot, pill) pair where a pill sits on a spot.
+        // Pills that were picked up and carried away don't sit on a spot, so they're never chosen.
+        var options = new List<(Transform spot, GameObject pill)>();
+        foreach (Transform point in spawnPoints)
+            foreach (GameObject pill in activePills)
+                if (pill != null && Vector3.Distance(pill.transform.position, point.position) < occupiedRadius)
+                    options.Add((point, pill));
+
+        if (options.Count == 0) return false;
+
+        var pick = options[Random.Range(0, options.Count)];
+        spot = pick.spot;
+        pillToDelete = pick.pill;
+        return true;
     }
 }
