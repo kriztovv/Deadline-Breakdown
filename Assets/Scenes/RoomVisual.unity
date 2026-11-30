@@ -232,7 +232,7 @@ GameObject:
   - component: {fileID: 534990}
   - component: {fileID: 534992}
   - component: {fileID: 534991}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_30
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -324,7 +324,7 @@ GameObject:
   - component: {fileID: 1545466}
   - component: {fileID: 1545468}
   - component: {fileID: 1545467}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_33
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -416,7 +416,7 @@ GameObject:
   - component: {fileID: 4791475}
   - component: {fileID: 4791477}
   - component: {fileID: 4791476}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -506,7 +506,7 @@ GameObject:
   - component: {fileID: 5141584}
   - component: {fileID: 5141586}
   - component: {fileID: 5141585}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -598,7 +598,7 @@ GameObject:
   - component: {fileID: 6112780}
   - component: {fileID: 6112782}
   - component: {fileID: 6112781}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_34
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -688,7 +688,7 @@ GameObject:
   - component: {fileID: 9848439}
   - component: {fileID: 9848441}
   - component: {fileID: 9848440}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_78
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -778,7 +778,7 @@ GameObject:
   - component: {fileID: 10257369}
   - component: {fileID: 10257371}
   - component: {fileID: 10257370}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_42
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -868,7 +868,7 @@ GameObject:
   - component: {fileID: 15555005}
   - component: {fileID: 15555007}
   - component: {fileID: 15555006}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_36
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -958,7 +958,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 15564949}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: plants
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1232,7 +1232,7 @@ GameObject:
   - component: {fileID: 38364457}
   - component: {fileID: 38364459}
   - component: {fileID: 38364458}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1322,7 +1322,7 @@ GameObject:
   - component: {fileID: 50366614}
   - component: {fileID: 50366616}
   - component: {fileID: 50366615}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_22_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1414,7 +1414,7 @@ GameObject:
   - component: {fileID: 51487302}
   - component: {fileID: 51487304}
   - component: {fileID: 51487303}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1504,7 +1504,7 @@ GameObject:
   - component: {fileID: 53898071}
   - component: {fileID: 53898073}
   - component: {fileID: 53898072}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_59
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1594,7 +1594,7 @@ GameObject:
   - component: {fileID: 55763314}
   - component: {fileID: 55763316}
   - component: {fileID: 55763315}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_77
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1684,7 +1684,7 @@ GameObject:
   - component: {fileID: 61283024}
   - component: {fileID: 61283026}
   - component: {fileID: 61283025}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_65
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1835,6 +1835,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: hangshirt
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0ef76b80adaa90041a34d076c652c6d1, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1151388028547126963, guid: 0ef76b80adaa90041a34d076c652c6d1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 27.743
@@ -1858,6 +1862,10 @@ PrefabInstance:
     - target: {fileID: 1151388028547126963, guid: 0ef76b80adaa90041a34d076c652c6d1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164078558771037576, guid: 0ef76b80adaa90041a34d076c652c6d1, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1908,7 +1916,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 62324800}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex3.001_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1970,7 +1978,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 82502442}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:Hips
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2006,7 +2014,7 @@ GameObject:
   - component: {fileID: 82703535}
   - component: {fileID: 82703537}
   - component: {fileID: 82703536}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tubo_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2128,7 +2136,7 @@ GameObject:
   - component: {fileID: 89602415}
   - component: {fileID: 89602417}
   - component: {fileID: 89602416}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_26_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2221,7 +2229,7 @@ GameObject:
   - component: {fileID: 94213140}
   - component: {fileID: 94213139}
   - component: {fileID: 94213138}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: pCylinder9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2333,7 +2341,7 @@ GameObject:
   - component: {fileID: 95058417}
   - component: {fileID: 95058419}
   - component: {fileID: 95058418}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_71
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2421,7 +2429,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 97844085}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandThumb2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2455,7 +2463,7 @@ GameObject:
   - component: {fileID: 104565937}
   - component: {fileID: 104565939}
   - component: {fileID: 104565938}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2544,7 +2552,7 @@ GameObject:
   m_Component:
   - component: {fileID: 107023068}
   - component: {fileID: 107023069}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: angled
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2598,7 +2606,7 @@ GameObject:
   - component: {fileID: 108341699}
   - component: {fileID: 108341701}
   - component: {fileID: 108341700}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2765,7 +2773,7 @@ GameObject:
   - component: {fileID: 116642037}
   - component: {fileID: 116642039}
   - component: {fileID: 116642038}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_50
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2896,6 +2904,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Toaster
       objectReference: {fileID: 0}
+    - target: {fileID: 6515146421739735323, guid: b4ede118ecc521747b24789fb82f00b4, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2969,7 +2981,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 124218980}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2992,6 +3004,59 @@ Transform:
   - {fileID: 1416595671}
   m_Father: {fileID: 1728096885}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &130685806
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 130685807}
+  - component: {fileID: 130685808}
+  m_Layer: 8
+  m_Name: chairCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &130685807
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 130685806}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1002.32, y: -998.971, z: 5.59}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 526859214}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &130685808
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 130685806}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 1, z: 2}
+  m_Center: {x: 0.76715565, y: 0, z: 0.609416}
 --- !u!1 &138618986
 GameObject:
   m_ObjectHideFlags: 0
@@ -3162,7 +3227,7 @@ GameObject:
   - component: {fileID: 145766179}
   - component: {fileID: 145766181}
   - component: {fileID: 145766180}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_72
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3250,7 +3315,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 147408037}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3288,7 +3353,7 @@ GameObject:
   - component: {fileID: 149590265}
   - component: {fileID: 149590267}
   - component: {fileID: 149590266}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_32_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3380,7 +3445,7 @@ GameObject:
   - component: {fileID: 153587367}
   - component: {fileID: 153587369}
   - component: {fileID: 153587368}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_68
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3470,7 +3535,7 @@ GameObject:
   - component: {fileID: 155290933}
   - component: {fileID: 155290935}
   - component: {fileID: 155290934}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_44
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3642,7 +3707,7 @@ GameObject:
   - component: {fileID: 156659092}
   - component: {fileID: 156659094}
   - component: {fileID: 156659093}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3730,7 +3795,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 157212918}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3765,7 +3830,7 @@ GameObject:
   - component: {fileID: 159280712}
   - component: {fileID: 159280711}
   - component: {fileID: 159280710}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3877,7 +3942,7 @@ GameObject:
   - component: {fileID: 160788359}
   - component: {fileID: 160788361}
   - component: {fileID: 160788360}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4102,7 +4167,7 @@ GameObject:
   - component: {fileID: 168617679}
   - component: {fileID: 168617681}
   - component: {fileID: 168617680}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_42
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4245,9 +4310,21 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -2698204488067544322, guid: ade597b76a3c52843980bde5ee56de12, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -2114574325468361729, guid: ade597b76a3c52843980bde5ee56de12, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ade597b76a3c52843980bde5ee56de12, type: 3}
       propertyPath: m_Name
       value: hangercoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ade597b76a3c52843980bde5ee56de12, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4319,118 +4396,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1828738953504112673, guid: ade597b76a3c52843980bde5ee56de12, type: 3}
---- !u!1 &172382307
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 172382308}
-  - component: {fileID: 172382311}
-  - component: {fileID: 172382310}
-  - component: {fileID: 172382309}
-  m_Layer: 0
-  m_Name: Cube (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &172382308
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 172382307}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.62, y: 0.4819999, z: -2.42}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 474851977}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &172382309
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 172382307}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &172382310
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 172382307}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &172382311
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 172382307}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &175073805
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4442,6 +4407,10 @@ PrefabInstance:
     - target: {fileID: 3712761863411699225, guid: 36a0e1b54456deb4fb95e9288b2f8b0f, type: 3}
       propertyPath: m_Name
       value: FauxPlant
+      objectReference: {fileID: 0}
+    - target: {fileID: 3712761863411699225, guid: 36a0e1b54456deb4fb95e9288b2f8b0f, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8930478383387688988, guid: 36a0e1b54456deb4fb95e9288b2f8b0f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4534,7 +4503,7 @@ GameObject:
   - component: {fileID: 185482508}
   - component: {fileID: 185482510}
   - component: {fileID: 185482509}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_21_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4626,7 +4595,7 @@ GameObject:
   - component: {fileID: 186910514}
   - component: {fileID: 186910516}
   - component: {fileID: 186910515}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4770,7 +4739,7 @@ GameObject:
   - component: {fileID: 206395616}
   - component: {fileID: 206395618}
   - component: {fileID: 206395617}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_61
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4858,7 +4827,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 208684285}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex3.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4892,7 +4861,7 @@ GameObject:
   - component: {fileID: 211215588}
   - component: {fileID: 211215590}
   - component: {fileID: 211215589}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_33
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4982,7 +4951,7 @@ GameObject:
   - component: {fileID: 212692283}
   - component: {fileID: 212692285}
   - component: {fileID: 212692284}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_18_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5063,6 +5032,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 212692282}
   m_Mesh: {fileID: 6934712191451017531, guid: b0f37591ba6f76f4a968821752ec01ea, type: 3}
+--- !u!1 &216829240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 216829241}
+  - component: {fileID: 216829242}
+  m_Layer: 8
+  m_Name: tableCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &216829241
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216829240}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1004.768, y: -998.971, z: 5.59}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 526859214}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &216829242
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216829240}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.2717743, y: 1.4431422, z: 8.174749}
+  m_Center: {x: 0.63588715, y: 0.22157109, z: 0.609416}
 --- !u!64 &217266897
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5181,7 +5203,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 229307628}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandThumb1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5216,7 +5238,7 @@ GameObject:
   - component: {fileID: 230986193}
   - component: {fileID: 230986192}
   - component: {fileID: 230986191}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: pCylinder7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5328,7 +5350,7 @@ GameObject:
   - component: {fileID: 231758062}
   - component: {fileID: 231758064}
   - component: {fileID: 231758063}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5545,7 +5567,7 @@ GameObject:
   - component: {fileID: 241108301}
   - component: {fileID: 241108303}
   - component: {fileID: 241108302}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_64
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5668,7 +5690,7 @@ GameObject:
   - component: {fileID: 261638474}
   - component: {fileID: 261638473}
   - component: {fileID: 261638472}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5779,7 +5801,7 @@ GameObject:
   - component: {fileID: 265259254}
   - component: {fileID: 265259256}
   - component: {fileID: 265259255}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5869,7 +5891,7 @@ GameObject:
   - component: {fileID: 265601220}
   - component: {fileID: 265601222}
   - component: {fileID: 265601221}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5957,7 +5979,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 274742433}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex3.002_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5990,7 +6012,7 @@ GameObject:
   - component: {fileID: 282652320}
   - component: {fileID: 282652322}
   - component: {fileID: 282652321}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_39
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6083,7 +6105,7 @@ GameObject:
   - component: {fileID: 284462347}
   - component: {fileID: 284462346}
   - component: {fileID: 284462345}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tubo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6196,7 +6218,7 @@ GameObject:
   - component: {fileID: 286228150}
   - component: {fileID: 286228149}
   - component: {fileID: 286228148}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cilindro_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6308,7 +6330,7 @@ GameObject:
   - component: {fileID: 289654955}
   - component: {fileID: 289654957}
   - component: {fileID: 289654956}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_58
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6398,7 +6420,7 @@ GameObject:
   - component: {fileID: 294840973}
   - component: {fileID: 294840975}
   - component: {fileID: 294840974}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_53
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6616,9 +6638,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 301813721}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 301813725}
   m_SourcePrefab: {fileID: 100100000, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
 --- !u!4 &301813719 stripped
 Transform:
@@ -6720,60 +6739,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.57541984, y: 0.45575985, z: 0.6120062}
   m_Center: {x: -0.011180328, y: -0.016172566, z: 0.018082775}
---- !u!114 &301813725
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 301813720}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6172ed1bc0ce9deb7b454fd1badb282b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PillEaterActionEntity
-  moveSpeed: 2.5
-  acceleration: 20
-  turnSpeed: 8
-  lungeRange: 2.5
-  heightTolerance: 0.4
-  lungeArcHeight: 0.6
-  maxLungeHeight: 3
-  maxLungeSpeed: 8
-  lungeCooldown: 1.5
-  stuckCheckTime: 1.2
-  stuckMinMove: 0.3
-  eatDistance: 0.4
-  windUpTime: 1.5
-  spinStart: 360
-  spinEnd: 1440
-  stunTime: 3
-  rightingSpeed: 240
-  uprightAngle: 10
-  settleSpeed: 0.3
-  recoverTimeout: 8
-  trapLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  groundCheckMargin: 0.1
-  spawnSound: {fileID: 0}
-  spawnVolume: 0.6
-  moveSound: {fileID: 0}
-  moveVolume: 0.3
-  moveSoundInterval: 0.35
-  lungeSound: {fileID: 0}
-  lungeVolume: 0.7
-  windUpSound: {fileID: 0}
-  windUpVolume: 0.7
-  explodeSound: {fileID: 0}
-  explodeVolume: 1
-  thrownSound: {fileID: 0}
-  thrownVolume: 0.7
-  eatSound: {fileID: 0}
-  eatVolume: 0.8
 --- !u!64 &303400926
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6805,7 +6770,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 307256427}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex3_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6839,7 +6804,7 @@ GameObject:
   - component: {fileID: 308853187}
   - component: {fileID: 308853186}
   - component: {fileID: 308853185}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7012,7 +6977,7 @@ GameObject:
   - component: {fileID: 320628542}
   - component: {fileID: 320628544}
   - component: {fileID: 320628543}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_2_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7167,6 +7132,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: potHeartleafPhilodendron
       objectReference: {fileID: 0}
+    - target: {fileID: 3425727297719260256, guid: 085a0c2e40c2af24eb61181c0cd7431e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7241,7 +7210,7 @@ GameObject:
   - component: {fileID: 330024527}
   - component: {fileID: 330024526}
   - component: {fileID: 330024525}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7440,7 +7409,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 333899670}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7474,7 +7443,7 @@ GameObject:
   - component: {fileID: 333901872}
   - component: {fileID: 333901874}
   - component: {fileID: 333901873}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_33_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7566,7 +7535,7 @@ GameObject:
   - component: {fileID: 334238677}
   - component: {fileID: 334238679}
   - component: {fileID: 334238678}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_28
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7658,7 +7627,7 @@ GameObject:
   - component: {fileID: 337265215}
   - component: {fileID: 337265217}
   - component: {fileID: 337265216}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_37
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7750,7 +7719,7 @@ GameObject:
   - component: {fileID: 337328938}
   - component: {fileID: 337328940}
   - component: {fileID: 337328939}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7840,7 +7809,7 @@ GameObject:
   - component: {fileID: 342068483}
   - component: {fileID: 342068485}
   - component: {fileID: 342068484}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8013,6 +7982,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: hanger1
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b687dd5b10ee1874494f179a70d1243e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8129,7 +8102,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 368746144}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftToeBase_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8160,7 +8133,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 370781028}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: bedside
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8361,17 +8334,45 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 13242b8aa4a4397488a8d017376984b7, type: 2}
+    - target: {fileID: -4504396459687834006, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4494457513346440104, guid: 2807423b97112fb4daad6affa874657e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 13242b8aa4a4397488a8d017376984b7, type: 2}
+    - target: {fileID: -4274807234392140415, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4164402636887660894, guid: 2807423b97112fb4daad6affa874657e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 13242b8aa4a4397488a8d017376984b7, type: 2}
+    - target: {fileID: -4111518155554929035, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3716151521257539870, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1734432121773371348, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2807423b97112fb4daad6affa874657e, type: 3}
       propertyPath: m_Name
       value: model (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1992699812958592683, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2677468346920160907, guid: 2807423b97112fb4daad6affa874657e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -8381,14 +8382,30 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 13242b8aa4a4397488a8d017376984b7, type: 2}
+    - target: {fileID: 4208746887940174995, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5153946506061981781, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5426896503235391216, guid: 2807423b97112fb4daad6affa874657e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 13242b8aa4a4397488a8d017376984b7, type: 2}
+    - target: {fileID: 7359505401121564890, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8830189613266005574, guid: 2807423b97112fb4daad6affa874657e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 13242b8aa4a4397488a8d017376984b7, type: 2}
+    - target: {fileID: 8870789468123214993, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 9028837352483466221, guid: 2807423b97112fb4daad6affa874657e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -8604,7 +8621,7 @@ GameObject:
   - component: {fileID: 390482140}
   - component: {fileID: 390482142}
   - component: {fileID: 390482141}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_41
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8726,7 +8743,7 @@ GameObject:
   - component: {fileID: 394128932}
   - component: {fileID: 394128934}
   - component: {fileID: 394128933}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8814,7 +8831,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 400229609}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightToeBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8848,7 +8865,7 @@ GameObject:
   - component: {fileID: 401993571}
   - component: {fileID: 401993573}
   - component: {fileID: 401993572}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8938,7 +8955,7 @@ GameObject:
   - component: {fileID: 402934140}
   - component: {fileID: 402934142}
   - component: {fileID: 402934141}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_29
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9028,7 +9045,7 @@ GameObject:
   - component: {fileID: 413380582}
   - component: {fileID: 413380584}
   - component: {fileID: 413380583}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9119,7 +9136,7 @@ GameObject:
   - component: {fileID: 413395615}
   - component: {fileID: 413395614}
   - component: {fileID: 413395613}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9229,7 +9246,7 @@ GameObject:
   m_Component:
   - component: {fileID: 415700924}
   - component: {fileID: 415700925}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: VentiladorA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9297,7 +9314,7 @@ GameObject:
   - component: {fileID: 416811685}
   - component: {fileID: 416811687}
   - component: {fileID: 416811686}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_74
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9387,7 +9404,7 @@ GameObject:
   - component: {fileID: 417988773}
   - component: {fileID: 417988775}
   - component: {fileID: 417988774}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9475,7 +9492,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 425915163}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9509,7 +9526,7 @@ GameObject:
   - component: {fileID: 427153262}
   - component: {fileID: 427153264}
   - component: {fileID: 427153263}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_61
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9597,7 +9614,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 430882917}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9629,7 +9646,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 443530288}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10101,7 +10118,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 453924122}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftToeBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10157,7 +10174,7 @@ GameObject:
   - component: {fileID: 468289174}
   - component: {fileID: 468289176}
   - component: {fileID: 468289175}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_51
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10236,19 +10253,7 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 468289173}
   m_Mesh: {fileID: -148409365126986094, guid: b0f37591ba6f76f4a968821752ec01ea, type: 3}
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
 --- !u!1 &469908986
-=======
---- !u!1 &474851975
->>>>>>> Stashed changes
-=======
---- !u!1 &474851975
->>>>>>> Stashed changes
-=======
---- !u!1 &474851975
->>>>>>> Stashed changes
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -10256,88 +10261,20 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
   - component: {fileID: 469908987}
   m_Layer: 0
   m_Name: pillBottlespawnloc (10)
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-  - component: {fileID: 474851977}
-  - component: {fileID: 474851976}
-  m_Layer: 0
-  m_Name: pillEatersAction
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
 --- !u!4 &469908987
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
---- !u!114 &474851976
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 474851975}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31811312370625067943a9ac54baa178, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PillEaters
-  title: Pill Eaters
-  description: They're here for your pills! Throw them back out!!!
-  timeLimit: 30
-  weight: 1
-  entityPrefab: {fileID: 0}
-  spawnPoints:
-  - {fileID: 975117570}
-  - {fileID: 172382308}
-  - {fileID: 1382460002}
-  durationRange: {x: 20, y: 40}
-  waitForEntitiesToClear: 1
-  firstSpawnDelay: 1
-  spawnIntervalRange: {x: 3, y: 8}
-  maxAlive: 3
-  maxTotal: 0
-  launchSpeed: 3
-  launchUp: 2
-  speedMultiplier: 1
---- !u!4 &474851977
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
   m_GameObject: {fileID: 469908986}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
@@ -10347,29 +10284,6 @@ Transform:
   m_Children:
   - {fileID: 1558533464}
   m_Father: {fileID: 221908020}
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-  m_GameObject: {fileID: 474851975}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.46944, y: 3.64402, z: -2.5856}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 975117570}
-  - {fileID: 172382308}
-  - {fileID: 1382460002}
-  m_Father: {fileID: 0}
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &478183192
 PrefabInstance:
@@ -10492,7 +10406,7 @@ GameObject:
   - component: {fileID: 478787737}
   - component: {fileID: 478787736}
   - component: {fileID: 478787735}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11029,7 +10943,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 479690360}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Suelo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11084,7 +10998,7 @@ GameObject:
   - component: {fileID: 486750607}
   - component: {fileID: 486750609}
   - component: {fileID: 486750608}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cilindro_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11196,7 +11110,7 @@ GameObject:
   - component: {fileID: 494535639}
   - component: {fileID: 494535641}
   - component: {fileID: 494535640}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "Extrusi\xF3n_helice_2"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11289,7 +11203,7 @@ GameObject:
   - component: {fileID: 495354747}
   - component: {fileID: 495354746}
   - component: {fileID: 495354745}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11828,7 +11742,7 @@ GameObject:
   - component: {fileID: 506553241}
   - component: {fileID: 506553243}
   - component: {fileID: 506553242}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_62
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11918,7 +11832,7 @@ GameObject:
   - component: {fileID: 507534120}
   - component: {fileID: 507534122}
   - component: {fileID: 507534121}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_37_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12010,7 +11924,7 @@ GameObject:
   - component: {fileID: 511125683}
   - component: {fileID: 511125685}
   - component: {fileID: 511125684}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_0_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12124,7 +12038,7 @@ GameObject:
   - component: {fileID: 517436535}
   - component: {fileID: 517436537}
   - component: {fileID: 517436536}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_37
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12391,7 +12305,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 526399939}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex1.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12482,6 +12396,8 @@ Transform:
   - {fileID: 723786989}
   - {fileID: 159280709}
   - {fileID: 846247870}
+  - {fileID: 216829241}
+  - {fileID: 130685807}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &527105550
@@ -12495,7 +12411,7 @@ GameObject:
   - component: {fileID: 527105551}
   - component: {fileID: 527105553}
   - component: {fileID: 527105552}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_10_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12587,7 +12503,7 @@ GameObject:
   - component: {fileID: 527218411}
   - component: {fileID: 527218413}
   - component: {fileID: 527218412}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_16_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12679,6 +12595,10 @@ PrefabInstance:
     - target: {fileID: 6222387936376631913, guid: 5dbe6cfd3966a384daa79b46f279238c, type: 3}
       propertyPath: m_Name
       value: potZebraPlant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6222387936376631913, guid: 5dbe6cfd3966a384daa79b46f279238c, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6706295736299415763, guid: 5dbe6cfd3966a384daa79b46f279238c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12791,7 +12711,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 534080270}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Helice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12827,7 +12747,7 @@ GameObject:
   - component: {fileID: 539308819}
   - component: {fileID: 539308818}
   - component: {fileID: 539308817}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Bathroom Door_002.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12940,7 +12860,7 @@ GameObject:
   - component: {fileID: 539682512}
   - component: {fileID: 539682514}
   - component: {fileID: 539682513}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_40
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13030,7 +12950,7 @@ GameObject:
   - component: {fileID: 540835990}
   - component: {fileID: 540835992}
   - component: {fileID: 540835991}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_26
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13362,9 +13282,21 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -4.484
       objectReference: {fileID: 0}
+    - target: {fileID: -5216696848245430375, guid: f41ae4a9929876c42b7e400873e96a52, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1985402480176465775, guid: f41ae4a9929876c42b7e400873e96a52, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f41ae4a9929876c42b7e400873e96a52, type: 3}
       propertyPath: m_Name
       value: books (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f41ae4a9929876c42b7e400873e96a52, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2366363663196407638, guid: f41ae4a9929876c42b7e400873e96a52, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13380,7 +13312,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2734096456892374499, guid: f41ae4a9929876c42b7e400873e96a52, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -13522,7 +13454,7 @@ GameObject:
   - component: {fileID: 555711760}
   - component: {fileID: 555711762}
   - component: {fileID: 555711761}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_58
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13612,7 +13544,7 @@ GameObject:
   - component: {fileID: 559098414}
   - component: {fileID: 559098416}
   - component: {fileID: 559098415}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_52
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13700,7 +13632,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 559856546}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex3.003_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13722,6 +13654,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1178068322}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &570260066
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 570260067}
+  m_Layer: 0
+  m_Name: spawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &570260067
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570260066}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.464, y: 0.597, z: -0.435}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1085168789}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &570604130
 GameObject:
   m_ObjectHideFlags: 0
@@ -13733,7 +13696,7 @@ GameObject:
   - component: {fileID: 570604131}
   - component: {fileID: 570604133}
   - component: {fileID: 570604132}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13823,7 +13786,7 @@ GameObject:
   - component: {fileID: 576291251}
   - component: {fileID: 576291253}
   - component: {fileID: 576291252}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_60
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13913,7 +13876,7 @@ GameObject:
   - component: {fileID: 580447812}
   - component: {fileID: 580447814}
   - component: {fileID: 580447813}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_39_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14003,7 +13966,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 594049823}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex1.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14035,7 +13998,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 595240356}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:Head_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14068,7 +14031,7 @@ GameObject:
   - component: {fileID: 595981383}
   - component: {fileID: 595981385}
   - component: {fileID: 595981384}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14217,22 +14180,46 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 135b4e5f13423ef4d8dbd9474e5f0f83, type: 2}
+    - target: {fileID: -6237932037051852650, guid: 11c9ceae9a954444dbb5f3024e1601a6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -5286125052769241797, guid: 11c9ceae9a954444dbb5f3024e1601a6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 8bc4abea48d307947827e0d9be086dcc, type: 2}
+    - target: {fileID: -5223150989427591288, guid: 11c9ceae9a954444dbb5f3024e1601a6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3903046553442659315, guid: 11c9ceae9a954444dbb5f3024e1601a6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: a8ffb5d54aa027940a741a54491de10f, type: 2}
+    - target: {fileID: -3007177259315085040, guid: 11c9ceae9a954444dbb5f3024e1601a6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1451741817857555437, guid: 11c9ceae9a954444dbb5f3024e1601a6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 11c9ceae9a954444dbb5f3024e1601a6, type: 3}
       propertyPath: m_Name
       value: futon
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 11c9ceae9a954444dbb5f3024e1601a6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2103203860459687840, guid: 11c9ceae9a954444dbb5f3024e1601a6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 62ff1dd3ff6dc364a9e24a27be07beb1, type: 2}
+    - target: {fileID: 8174172459281342597, guid: 11c9ceae9a954444dbb5f3024e1601a6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14436,7 +14423,7 @@ GameObject:
   - component: {fileID: 601154653}
   - component: {fileID: 601154655}
   - component: {fileID: 601154654}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_4_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14528,7 +14515,7 @@ GameObject:
   - component: {fileID: 601597286}
   - component: {fileID: 601597288}
   - component: {fileID: 601597287}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_74
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14618,7 +14605,7 @@ GameObject:
   - component: {fileID: 609560260}
   - component: {fileID: 609560262}
   - component: {fileID: 609560261}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_9_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14708,7 +14695,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 611153130}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex3_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14763,7 +14750,7 @@ GameObject:
   - component: {fileID: 615069419}
   - component: {fileID: 615069421}
   - component: {fileID: 615069420}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_27
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14853,7 +14840,7 @@ GameObject:
   - component: {fileID: 618755086}
   - component: {fileID: 618755088}
   - component: {fileID: 618755087}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_40
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14941,7 +14928,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 618818507}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex3.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14976,7 +14963,7 @@ GameObject:
   - component: {fileID: 619860525}
   - component: {fileID: 619860524}
   - component: {fileID: 619860523}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15087,7 +15074,7 @@ GameObject:
   - component: {fileID: 636094808}
   - component: {fileID: 636094810}
   - component: {fileID: 636094809}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_79
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15175,7 +15162,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 643343857}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15375,7 +15362,7 @@ GameObject:
   m_Component:
   - component: {fileID: 649837433}
   - component: {fileID: 649837434}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: angled (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15460,7 +15447,7 @@ GameObject:
   - component: {fileID: 650102503}
   - component: {fileID: 650102505}
   - component: {fileID: 650102504}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15552,7 +15539,7 @@ GameObject:
   - component: {fileID: 653550140}
   - component: {fileID: 653550142}
   - component: {fileID: 653550141}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15640,7 +15627,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 654154925}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex2.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15860,7 +15847,7 @@ GameObject:
   - component: {fileID: 661471509}
   - component: {fileID: 661471511}
   - component: {fileID: 661471510}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15952,7 +15939,7 @@ GameObject:
   - component: {fileID: 663970522}
   - component: {fileID: 663970524}
   - component: {fileID: 663970523}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_52
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16043,7 +16030,7 @@ GameObject:
   - component: {fileID: 664857541}
   - component: {fileID: 664857540}
   - component: {fileID: 664857539}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Etiquetado
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16155,7 +16142,7 @@ GameObject:
   - component: {fileID: 667986588}
   - component: {fileID: 667986590}
   - component: {fileID: 667986589}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_51
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16265,7 +16252,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 685456654}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex3.002_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16296,7 +16283,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 686303061}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16330,7 +16317,7 @@ GameObject:
   - component: {fileID: 690153252}
   - component: {fileID: 690153254}
   - component: {fileID: 690153253}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16421,7 +16408,7 @@ GameObject:
   - component: {fileID: 693256018}
   - component: {fileID: 693256017}
   - component: {fileID: 693256016}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16533,7 +16520,7 @@ GameObject:
   - component: {fileID: 704357088}
   - component: {fileID: 704357090}
   - component: {fileID: 704357089}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_7_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16717,7 +16704,7 @@ GameObject:
   - component: {fileID: 713593225}
   - component: {fileID: 713593227}
   - component: {fileID: 713593226}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16868,10 +16855,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: nighttable
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 9ca79ab80dbcd8f409d41f495d598787, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2453962033038086713, guid: 9ca79ab80dbcd8f409d41f495d598787, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0ab0058ce0c7ba64da78bfb88a361b03, type: 2}
+    - target: {fileID: 6121196884713587944, guid: 9ca79ab80dbcd8f409d41f495d598787, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8779675742996193939, guid: 9ca79ab80dbcd8f409d41f495d598787, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16982,7 +16981,7 @@ GameObject:
   - component: {fileID: 722700105}
   - component: {fileID: 722700107}
   - component: {fileID: 722700106}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_66
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17133,16 +17132,20 @@ PrefabInstance:
       propertyPath: m_Name
       value: BeanBag_LP
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5163e8e709b51bf449e423910eee7516, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5163e8e709b51bf449e423910eee7516, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 723786992}
+      addedObject: {fileID: 723786991}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5163e8e709b51bf449e423910eee7516, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 723786991}
+      addedObject: {fileID: 723786992}
   m_SourcePrefab: {fileID: 100100000, guid: 5163e8e709b51bf449e423910eee7516, type: 3}
 --- !u!4 &723786989 stripped
 Transform:
@@ -17171,7 +17174,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -17193,10 +17196,10 @@ SphereCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 63.28663
-  m_Center: {x: 1.0849057, y: 15.949776, z: -2.635399}
+  m_Radius: 62
+  m_Center: {x: 1.0844402, y: 1.4, z: -2.6343772}
 --- !u!1001 &731776099
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17205,6 +17208,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1670455790}
     m_Modifications:
+    - target: {fileID: -8790972433468827119, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
       propertyPath: m_LocalScale.x
       value: 350
@@ -17261,6 +17268,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7987335676427220350, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6820174258426371255, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -5971623712542325352, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -17293,6 +17308,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 0f00e16e2b6e38c4780f9ef13011a7e5, type: 2}
+    - target: {fileID: -3583652884063393648, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -554645285820670705, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -17301,9 +17320,25 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: b37cd7da37c246f4e845e178345d55bf, type: 2}
+    - target: {fileID: -246940285933989573, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
       propertyPath: m_Name
       value: magazines
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2794312344618410165, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3039542273088774751, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6585166728202321026, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -17313,6 +17348,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: f727e0f195b42d84ab076c8e94af2867, type: 2}
+    - target: {fileID: 7648507994731725421, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7693542499315972863, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8250550252066050330, guid: 5b66f30c4c86c724d8b04ed4cadcd93c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -17497,7 +17540,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 733548547}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:Spine2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17531,7 +17574,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 733761561}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: wardrobe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17566,7 +17609,7 @@ GameObject:
   - component: {fileID: 734936002}
   - component: {fileID: 734936004}
   - component: {fileID: 734936003}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17656,7 +17699,7 @@ GameObject:
   - component: {fileID: 740912707}
   - component: {fileID: 740912709}
   - component: {fileID: 740912708}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_72
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17777,7 +17820,7 @@ GameObject:
   - component: {fileID: 742323671}
   - component: {fileID: 742323673}
   - component: {fileID: 742323672}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_15_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17870,7 +17913,7 @@ GameObject:
   - component: {fileID: 742479335}
   - component: {fileID: 742479334}
   - component: {fileID: 742479333}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: pCylinder6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18141,7 +18184,7 @@ GameObject:
   - component: {fileID: 748828959}
   - component: {fileID: 748828961}
   - component: {fileID: 748828960}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_34_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18255,7 +18298,7 @@ GameObject:
   - component: {fileID: 757935346}
   - component: {fileID: 757935348}
   - component: {fileID: 757935347}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_35
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18345,7 +18388,7 @@ GameObject:
   - component: {fileID: 761998094}
   - component: {fileID: 761998096}
   - component: {fileID: 761998095}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18435,7 +18478,7 @@ GameObject:
   - component: {fileID: 762029850}
   - component: {fileID: 762029852}
   - component: {fileID: 762029851}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_17_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18572,6 +18615,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 526859214}
     m_Modifications:
+    - target: {fileID: -9203324390398772745, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8856916482769721425, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.3999996
@@ -18628,6 +18679,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -8455728280606582528, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8391222552659086748, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8143710011712545758, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -18648,6 +18707,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 54f8c7c3ea82c0a47a9ab27ccf3ff8be, type: 2}
+    - target: {fileID: -7648502956408741331, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6763858364670572316, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4683669308469848369, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -18656,6 +18723,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f5ba8d81872cf0348a716b293ff082cf, type: 2}
+    - target: {fileID: -4058879426038799192, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3838950152313394470, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -18664,6 +18735,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c16064b282bd61c48bef6fbf96dcc501, type: 2}
+    - target: {fileID: -2045257923548263128, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1864433310204615755, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -18680,6 +18755,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f5ba8d81872cf0348a716b293ff082cf, type: 2}
+    - target: {fileID: -1599826595754709761, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1120989108687609925, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -18692,6 +18771,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 54f8c7c3ea82c0a47a9ab27ccf3ff8be, type: 2}
+    - target: {fileID: -652209905907201759, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -383518810844267698, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -18700,6 +18783,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c16064b282bd61c48bef6fbf96dcc501, type: 2}
+    - target: {fileID: -208595431880416365, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 26844662620191305, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 281855664364225751, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 497116252660537134, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -18711,6 +18806,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Name
       value: Sofa
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_IsActive
@@ -18728,6 +18827,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2596957926113402938, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4321514657177891973, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -18736,6 +18839,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f5ba8d81872cf0348a716b293ff082cf, type: 2}
+    - target: {fileID: 6248574976466802116, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6272350532052637613, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -18756,6 +18863,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 337446c6720fefa459e5bc31c42d0940, type: 2}
+    - target: {fileID: 7333631254909853010, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7917349904687423284, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8009987137999418058, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8567717000986892130, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -18768,9 +18887,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 768570469}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 768570468}
@@ -19017,8 +19133,8 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5495902117074765545, guid: 7d9ac429602cba949a65daccb9d9e66b, type: 3}
---- !u!65 &768570468
-BoxCollider:
+--- !u!64 &768570468
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -19034,31 +19150,11 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.7598574, y: 1, z: 0.7570174}
-  m_Center: {x: -0.5267133, y: 0, z: -0.8384821}
---- !u!65 &768570469
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 768570463}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 2.0770292, y: 1.0063708, z: 0.9702446}
-  m_Center: {x: 0.12703925, y: -0.0031853467, z: 0.014877518}
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
 --- !u!1 &774979972
 GameObject:
   m_ObjectHideFlags: 0
@@ -19070,7 +19166,7 @@ GameObject:
   - component: {fileID: 774979973}
   - component: {fileID: 774979975}
   - component: {fileID: 774979974}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_73
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19160,7 +19256,7 @@ GameObject:
   - component: {fileID: 776801757}
   - component: {fileID: 776801759}
   - component: {fileID: 776801758}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19430,7 +19526,7 @@ GameObject:
   - component: {fileID: 786442334}
   - component: {fileID: 786442333}
   - component: {fileID: 786442332}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: VIFS027 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19564,7 +19660,7 @@ GameObject:
   - component: {fileID: 801832688}
   - component: {fileID: 801832690}
   - component: {fileID: 801832689}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19656,7 +19752,7 @@ GameObject:
   - component: {fileID: 805761447}
   - component: {fileID: 805761449}
   - component: {fileID: 805761448}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_39
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19744,7 +19840,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 805868944}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex2.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19776,7 +19872,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 805990002}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: hanger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19865,10 +19961,26 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -8391222552659086748, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7640558969779515294, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7146521406498821007, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6093592463355912122, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: be1a04c9ac5683947a9a4694f442a3f8, type: 2}
+    - target: {fileID: -5568371526223589888, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4683669308469848369, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -19885,9 +19997,21 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4209009335d62da4ab38a0150fbb0949, type: 2}
+    - target: {fileID: -516098083770646512, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
       propertyPath: m_Name
       value: drawer
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8416272007918961125, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20075,7 +20199,7 @@ GameObject:
   - component: {fileID: 820996174}
   - component: {fileID: 820996176}
   - component: {fileID: 820996175}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_26
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20167,7 +20291,7 @@ GameObject:
   - component: {fileID: 826651866}
   - component: {fileID: 826651868}
   - component: {fileID: 826651867}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_77
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20574,7 +20698,7 @@ GameObject:
   - component: {fileID: 849406474}
   - component: {fileID: 849406476}
   - component: {fileID: 849406475}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tubo_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20664,7 +20788,7 @@ GameObject:
   - component: {fileID: 855255404}
   - component: {fileID: 855255406}
   - component: {fileID: 855255405}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20757,7 +20881,7 @@ GameObject:
   - component: {fileID: 857222870}
   - component: {fileID: 857222869}
   - component: {fileID: 857222868}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20868,7 +20992,7 @@ GameObject:
   - component: {fileID: 874265010}
   - component: {fileID: 874265012}
   - component: {fileID: 874265011}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_14_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20963,7 +21087,7 @@ GameObject:
   - component: {fileID: 875295644}
   - component: {fileID: 875295643}
   - component: {fileID: 875295642}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21524,7 +21648,7 @@ GameObject:
   - component: {fileID: 877345255}
   - component: {fileID: 877345257}
   - component: {fileID: 877345256}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_48
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21615,7 +21739,7 @@ GameObject:
   - component: {fileID: 881861668}
   - component: {fileID: 881861667}
   - component: {fileID: 881861666}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cilindro
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21778,7 +21902,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 882541497}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandThumb2.r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21812,7 +21936,7 @@ GameObject:
   - component: {fileID: 884601909}
   - component: {fileID: 884601911}
   - component: {fileID: 884601910}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_24_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21905,7 +22029,7 @@ GameObject:
   - component: {fileID: 885190278}
   - component: {fileID: 885190277}
   - component: {fileID: 885190276}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: round_bin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21921,7 +22045,7 @@ Transform:
   m_GameObject: {fileID: 885190274}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1003.2854, y: -998.81036, z: 1.5722249}
+  m_LocalPosition: {x: -1003.24, y: -998.81036, z: 1.97}
   m_LocalScale: {x: 55.199265, y: 55.199265, z: 55.199257}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22020,7 +22144,7 @@ GameObject:
   - component: {fileID: 890341368}
   - component: {fileID: 890341367}
   - component: {fileID: 890341366}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22559,7 +22683,7 @@ GameObject:
   - component: {fileID: 890574635}
   - component: {fileID: 890574637}
   - component: {fileID: 890574636}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_23_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22651,7 +22775,7 @@ GameObject:
   - component: {fileID: 912004991}
   - component: {fileID: 912004993}
   - component: {fileID: 912004992}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_69
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22742,7 +22866,7 @@ GameObject:
   - component: {fileID: 912331425}
   - component: {fileID: 912331424}
   - component: {fileID: 912331423}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22925,7 +23049,7 @@ GameObject:
   - component: {fileID: 916120172}
   - component: {fileID: 916120174}
   - component: {fileID: 916120173}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cilindro_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23013,7 +23137,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 922153678}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23110,7 +23234,7 @@ GameObject:
   - component: {fileID: 936416818}
   - component: {fileID: 936416820}
   - component: {fileID: 936416819}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23202,7 +23326,7 @@ GameObject:
   - component: {fileID: 939991099}
   - component: {fileID: 939991101}
   - component: {fileID: 939991100}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23292,7 +23416,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 949025819}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex2.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23326,7 +23450,7 @@ GameObject:
   - component: {fileID: 949743417}
   - component: {fileID: 949743419}
   - component: {fileID: 949743418}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23414,7 +23538,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 954742023}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23448,7 +23572,7 @@ GameObject:
   - component: {fileID: 955570715}
   - component: {fileID: 955570717}
   - component: {fileID: 955570716}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_38
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23549,19 +23673,7 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6697919943021948424, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
 --- !u!1 &969633114
-=======
---- !u!1 &975117569
->>>>>>> Stashed changes
-=======
---- !u!1 &975117569
->>>>>>> Stashed changes
-=======
---- !u!1 &975117569
->>>>>>> Stashed changes
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -23569,56 +23681,20 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
   - component: {fileID: 969633115}
   m_Layer: 0
   m_Name: pillBottlespawnloc (4)
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-  - component: {fileID: 975117570}
-  - component: {fileID: 975117573}
-  - component: {fileID: 975117572}
-  - component: {fileID: 975117571}
-  m_Layer: 0
-  m_Name: Cube
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
 --- !u!4 &969633115
-=======
---- !u!4 &975117570
->>>>>>> Stashed changes
-=======
---- !u!4 &975117570
->>>>>>> Stashed changes
-=======
---- !u!4 &975117570
->>>>>>> Stashed changes
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
   m_GameObject: {fileID: 969633114}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
@@ -23629,105 +23705,6 @@ Transform:
   - {fileID: 930546539}
   m_Father: {fileID: 221908020}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-  m_GameObject: {fileID: 975117569}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.55, y: 0.482, z: -2.42}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 474851977}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &975117571
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 975117569}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &975117572
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 975117569}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &975117573
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 975117569}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 --- !u!64 &979026181
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -23761,6 +23738,10 @@ PrefabInstance:
     - target: {fileID: 5373234149184319049, guid: 137f0fd545188cf4cb37f7607ff353f1, type: 3}
       propertyPath: m_Name
       value: Fruit Bowl
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373234149184319049, guid: 137f0fd545188cf4cb37f7607ff353f1, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6734820084398544557, guid: 137f0fd545188cf4cb37f7607ff353f1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23914,10 +23895,30 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 38e84820211580c408ae31eba2c4e7e9, type: 2}
+    - target: {fileID: -7704347999129758529, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6167663666293053613, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 38e84820211580c408ae31eba2c4e7e9, type: 2}
+    - target: {fileID: -5725789690187624066, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4717676334642403968, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -2506322642483082911, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1611457057587863563, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -1273394736420588217, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -23926,6 +23927,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: ab30aecb9025ae04e9b2ea54087a731d, type: 2}
+    - target: {fileID: -277037884617575021, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 342928207396086225, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 420546840590574934, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -23933,6 +23942,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
       propertyPath: m_Name
       value: flowerstand
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4034172664619103935, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -23942,6 +23955,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 38e84820211580c408ae31eba2c4e7e9, type: 2}
+    - target: {fileID: 5413584579941841029, guid: 512a0f4224fc3224aaf7a1f2f4dca37e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24137,7 +24154,7 @@ GameObject:
   - component: {fileID: 989867087}
   - component: {fileID: 989867089}
   - component: {fileID: 989867088}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_6_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24227,7 +24244,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 990091135}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24283,7 +24300,7 @@ GameObject:
   - component: {fileID: 994807318}
   - component: {fileID: 994807320}
   - component: {fileID: 994807319}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_30
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24373,7 +24390,7 @@ GameObject:
   - component: {fileID: 997672142}
   - component: {fileID: 997672144}
   - component: {fileID: 997672143}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24465,7 +24482,7 @@ GameObject:
   - component: {fileID: 1006694151}
   - component: {fileID: 1006694153}
   - component: {fileID: 1006694152}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24557,7 +24574,7 @@ GameObject:
   - component: {fileID: 1028252220}
   - component: {fileID: 1028252222}
   - component: {fileID: 1028252221}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24681,7 +24698,7 @@ GameObject:
   - component: {fileID: 1044809128}
   - component: {fileID: 1044809130}
   - component: {fileID: 1044809129}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_70
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24793,7 +24810,7 @@ GameObject:
   - component: {fileID: 1049492221}
   - component: {fileID: 1049492223}
   - component: {fileID: 1049492222}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24883,7 +24900,7 @@ GameObject:
   - component: {fileID: 1051088230}
   - component: {fileID: 1051088232}
   - component: {fileID: 1051088231}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_34
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24975,7 +24992,7 @@ GameObject:
   - component: {fileID: 1058887940}
   - component: {fileID: 1058887942}
   - component: {fileID: 1058887941}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25067,7 +25084,7 @@ GameObject:
   - component: {fileID: 1064863635}
   - component: {fileID: 1064863637}
   - component: {fileID: 1064863636}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_38
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25236,6 +25253,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: books
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 366b6bef4228961478a7e8127b23bec9, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25309,7 +25330,7 @@ GameObject:
   - component: {fileID: 1081248125}
   - component: {fileID: 1081248127}
   - component: {fileID: 1081248126}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25412,6 +25433,69 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 982831912283058862, guid: 2807423b97112fb4daad6affa874657e, type: 3}
+--- !u!1 &1085168787
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1085168789}
+  - component: {fileID: 1085168788}
+  m_Layer: 0
+  m_Name: PillEatersRoomEvent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1085168788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1085168787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31811312370625067943a9ac54baa178, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PillEaters
+  title: Pill Eaters
+  description: <i>They</i> are coming for your pills! Get rid of them!
+  timeLimit: 0
+  weight: 1
+  entityPrefab: {fileID: 8026307728251958694, guid: f4901341ae1b43deb9713cd644c8d489, type: 3}
+  spawnPoints:
+  - {fileID: 570260067}
+  - {fileID: 1945757274}
+  durationRange: {x: 30, y: 60}
+  waitForEntitiesToClear: 1
+  firstSpawnDelay: 1
+  spawnIntervalRange: {x: 3, y: 8}
+  maxAlive: 5
+  maxTotal: 0
+  launchSpeed: 3
+  launchUp: 2
+  speedMultiplier: 1
+--- !u!4 &1085168789
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1085168787}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.38029, y: 2.57759, z: -9.89115}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 570260067}
+  - {fileID: 1945757274}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1085257450
 GameObject:
   m_ObjectHideFlags: 0
@@ -25499,7 +25583,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1099465503}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex1.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25794,7 +25878,7 @@ GameObject:
   - component: {fileID: 1103108350}
   - component: {fileID: 1103108352}
   - component: {fileID: 1103108351}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_53
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25928,7 +26012,7 @@ GameObject:
   - component: {fileID: 1111168616}
   - component: {fileID: 1111168618}
   - component: {fileID: 1111168617}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_36_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26042,7 +26126,7 @@ GameObject:
   - component: {fileID: 1119969287}
   - component: {fileID: 1119969289}
   - component: {fileID: 1119969288}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_76
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26245,7 +26329,7 @@ GameObject:
   - component: {fileID: 1127968130}
   - component: {fileID: 1127968132}
   - component: {fileID: 1127968131}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26336,7 +26420,7 @@ GameObject:
   - component: {fileID: 1129182923}
   - component: {fileID: 1129182922}
   - component: {fileID: 1129182921}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cilindro_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26479,7 +26563,7 @@ GameObject:
   - component: {fileID: 1146335445}
   - component: {fileID: 1146335447}
   - component: {fileID: 1146335446}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_34
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26569,7 +26653,7 @@ GameObject:
   - component: {fileID: 1150714399}
   - component: {fileID: 1150714401}
   - component: {fileID: 1150714400}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_13_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26661,7 +26745,7 @@ GameObject:
   - component: {fileID: 1152691847}
   - component: {fileID: 1152691849}
   - component: {fileID: 1152691848}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_60
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26752,7 +26836,7 @@ GameObject:
   - component: {fileID: 1159035251}
   - component: {fileID: 1159035250}
   - component: {fileID: 1159035249}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: pCylinder5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26864,7 +26948,7 @@ GameObject:
   - component: {fileID: 1161911369}
   - component: {fileID: 1161911371}
   - component: {fileID: 1161911370}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_57
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26954,7 +27038,7 @@ GameObject:
   - component: {fileID: 1166590719}
   - component: {fileID: 1166590721}
   - component: {fileID: 1166590720}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_55
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27042,7 +27126,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1175494734}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27076,7 +27160,7 @@ GameObject:
   - component: {fileID: 1176559662}
   - component: {fileID: 1176559664}
   - component: {fileID: 1176559663}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_36
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27164,7 +27248,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1178068322}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex3.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27196,7 +27280,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1183692043}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex2.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27230,7 +27314,7 @@ GameObject:
   - component: {fileID: 1191847732}
   - component: {fileID: 1191847734}
   - component: {fileID: 1191847733}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_54
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27318,7 +27402,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1197922439}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: curbs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27360,7 +27444,7 @@ GameObject:
   - component: {fileID: 1197980953}
   - component: {fileID: 1197980955}
   - component: {fileID: 1197980954}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_35
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27452,7 +27536,7 @@ GameObject:
   - component: {fileID: 1198585955}
   - component: {fileID: 1198585957}
   - component: {fileID: 1198585956}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_80
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27542,7 +27626,7 @@ GameObject:
   - component: {fileID: 1206744568}
   - component: {fileID: 1206744570}
   - component: {fileID: 1206744569}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_39
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27661,7 +27745,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1209108776}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftUpLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27694,7 +27778,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1209399438}
   - component: {fileID: 1209399439}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: stolol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27748,7 +27832,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1211636189}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27782,7 +27866,7 @@ GameObject:
   - component: {fileID: 1215370990}
   - component: {fileID: 1215370992}
   - component: {fileID: 1215370991}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27872,7 +27956,7 @@ GameObject:
   - component: {fileID: 1220000926}
   - component: {fileID: 1220000928}
   - component: {fileID: 1220000927}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27995,7 +28079,7 @@ GameObject:
   - component: {fileID: 1226578401}
   - component: {fileID: 1226578403}
   - component: {fileID: 1226578402}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28087,7 +28171,7 @@ GameObject:
   - component: {fileID: 1235792125}
   - component: {fileID: 1235792127}
   - component: {fileID: 1235792126}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28199,7 +28283,7 @@ GameObject:
   - component: {fileID: 1246288692}
   - component: {fileID: 1246288694}
   - component: {fileID: 1246288693}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_57
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28290,7 +28374,7 @@ GameObject:
   - component: {fileID: 1247482638}
   - component: {fileID: 1247482637}
   - component: {fileID: 1247482636}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28515,7 +28599,7 @@ GameObject:
   - component: {fileID: 1266025197}
   - component: {fileID: 1266025199}
   - component: {fileID: 1266025198}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28605,7 +28689,7 @@ GameObject:
   - component: {fileID: 1269352716}
   - component: {fileID: 1269352718}
   - component: {fileID: 1269352717}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28698,7 +28782,7 @@ GameObject:
   - component: {fileID: 1270663627}
   - component: {fileID: 1270663626}
   - component: {fileID: 1270663625}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29237,7 +29321,7 @@ GameObject:
   - component: {fileID: 1277097183}
   - component: {fileID: 1277097185}
   - component: {fileID: 1277097184}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_75
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29327,7 +29411,7 @@ GameObject:
   - component: {fileID: 1280926449}
   - component: {fileID: 1280926451}
   - component: {fileID: 1280926450}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29461,7 +29545,7 @@ GameObject:
   - component: {fileID: 1284441156}
   - component: {fileID: 1284441158}
   - component: {fileID: 1284441157}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_47
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29549,7 +29633,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1287187529}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29628,6 +29712,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 9066ea8cd62ed4e4b992a98bcb1f6fa2, type: 2}
+    - target: {fileID: -8774960604580664004, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8699845389028683425, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
@@ -29696,6 +29788,30 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 9066ea8cd62ed4e4b992a98bcb1f6fa2, type: 2}
+    - target: {fileID: -7687369852506960400, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7319994480261597997, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7287139019746288270, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7278567651833114071, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6992934203264113924, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6710280791702054163, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6688090435636240665, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -29708,14 +29824,38 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 9066ea8cd62ed4e4b992a98bcb1f6fa2, type: 2}
+    - target: {fileID: -5577183867067934374, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5354708717523796072, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5348739268001191535, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5336859190914264717, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4961162672356158761, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1db692c8363e3174c8703ba672ba63dc, type: 2}
+    - target: {fileID: -4713134677352710465, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -4138553527340660475, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1db692c8363e3174c8703ba672ba63dc, type: 2}
+    - target: {fileID: -3931018883977851891, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3879893358943464980, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -29724,6 +29864,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 9066ea8cd62ed4e4b992a98bcb1f6fa2, type: 2}
+    - target: {fileID: -3584305272331889145, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -3551263740616777103, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -29736,10 +29880,38 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1db692c8363e3174c8703ba672ba63dc, type: 2}
+    - target: {fileID: -3013934027583299244, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -2463409392916816386, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1644826256786876765, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1225223827500097009, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1099245602836572988, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -885763576733557759, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 9066ea8cd62ed4e4b992a98bcb1f6fa2, type: 2}
+    - target: {fileID: -759121208793361497, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -384284950053926100, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -338301632328245246, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -29752,6 +29924,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1db692c8363e3174c8703ba672ba63dc, type: 2}
+    - target: {fileID: 158185515063475579, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 645707268887050788, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 690825469424637229, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -29760,10 +29940,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: wardrobe
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1101490478001812330, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 9066ea8cd62ed4e4b992a98bcb1f6fa2, type: 2}
+    - target: {fileID: 1214890556166278910, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2341285146320182176, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -29784,10 +29972,30 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1db692c8363e3174c8703ba672ba63dc, type: 2}
+    - target: {fileID: 4031940960059640338, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4125185419479542818, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4417099893615492707, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1db692c8363e3174c8703ba672ba63dc, type: 2}
+    - target: {fileID: 4505951738709166404, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4683369578711430532, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5497363845879504567, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5510884335280632352, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -29796,6 +30004,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1db692c8363e3174c8703ba672ba63dc, type: 2}
+    - target: {fileID: 6191121470143234269, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6201980443909777678, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6230505973007209858, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -29828,6 +30044,26 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1db692c8363e3174c8703ba672ba63dc, type: 2}
+    - target: {fileID: 7967196512735468769, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185648802732114219, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8909881619674190686, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 9014367222604156114, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 9084329767324239552, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -1039866546677481644, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
@@ -30242,7 +30478,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1294196512}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandThumb3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30276,7 +30512,7 @@ GameObject:
   - component: {fileID: 1297083423}
   - component: {fileID: 1297083425}
   - component: {fileID: 1297083424}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_26
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30397,7 +30633,7 @@ GameObject:
   - component: {fileID: 1313236765}
   - component: {fileID: 1313236767}
   - component: {fileID: 1313236766}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30489,7 +30725,7 @@ GameObject:
   - component: {fileID: 1314260434}
   - component: {fileID: 1314260436}
   - component: {fileID: 1314260435}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30752,7 +30988,7 @@ GameObject:
   - component: {fileID: 1324768745}
   - component: {fileID: 1324768747}
   - component: {fileID: 1324768746}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_63
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30842,7 +31078,7 @@ GameObject:
   - component: {fileID: 1327078572}
   - component: {fileID: 1327078574}
   - component: {fileID: 1327078573}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_46
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30932,7 +31168,7 @@ GameObject:
   - component: {fileID: 1331866918}
   - component: {fileID: 1331866920}
   - component: {fileID: 1331866919}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_27_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31024,7 +31260,7 @@ GameObject:
   - component: {fileID: 1332781190}
   - component: {fileID: 1332781192}
   - component: {fileID: 1332781191}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31114,7 +31350,7 @@ GameObject:
   - component: {fileID: 1333376423}
   - component: {fileID: 1333376425}
   - component: {fileID: 1333376424}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "Extrusi\xF3n_helice_1"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31381,7 +31617,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1344025268}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex3.001_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31414,7 +31650,7 @@ GameObject:
   - component: {fileID: 1350713748}
   - component: {fileID: 1350713750}
   - component: {fileID: 1350713749}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_28
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31502,7 +31738,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1353381119}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Con_helice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31536,7 +31772,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1363069339}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex3.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31570,7 +31806,7 @@ GameObject:
   - component: {fileID: 1363653605}
   - component: {fileID: 1363653607}
   - component: {fileID: 1363653606}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_30
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31660,7 +31896,7 @@ GameObject:
   - component: {fileID: 1366894945}
   - component: {fileID: 1366894947}
   - component: {fileID: 1366894946}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_50
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31751,7 +31987,7 @@ GameObject:
   - component: {fileID: 1377034506}
   - component: {fileID: 1377034505}
   - component: {fileID: 1377034504}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Bathroom Doorframe_001.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31852,118 +32088,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1377034502}
   m_Mesh: {fileID: -6253462953854782649, guid: e29f234d027de50449fe448ed1e4471b, type: 3}
---- !u!1 &1382460001
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1382460002}
-  - component: {fileID: 1382460005}
-  - component: {fileID: 1382460004}
-  - component: {fileID: 1382460003}
-  m_Layer: 0
-  m_Name: Cube (2)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1382460002
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1382460001}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.453, y: 0.48199987, z: -2.42}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 474851977}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1382460003
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1382460001}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &1382460004
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1382460001}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1382460005
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1382460001}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1387906726
 GameObject:
   m_ObjectHideFlags: 0
@@ -31973,7 +32097,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1387906727}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex3.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32072,7 +32196,7 @@ GameObject:
   - component: {fileID: 1396850599}
   - component: {fileID: 1396850601}
   - component: {fileID: 1396850600}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32422,7 +32546,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1400153586}
   - component: {fileID: 1400153587}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: flowerstand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32476,7 +32600,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1416595671}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32514,7 +32638,7 @@ GameObject:
   - component: {fileID: 1427099185}
   - component: {fileID: 1427099187}
   - component: {fileID: 1427099186}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32604,7 +32728,7 @@ GameObject:
   - component: {fileID: 1427779766}
   - component: {fileID: 1427779768}
   - component: {fileID: 1427779767}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_33
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32979,7 +33103,7 @@ GameObject:
   - component: {fileID: 1439724192}
   - component: {fileID: 1439724194}
   - component: {fileID: 1439724193}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_25_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33323,7 +33447,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1447662125}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:Spine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33357,7 +33481,7 @@ GameObject:
   - component: {fileID: 1449769837}
   - component: {fileID: 1449769839}
   - component: {fileID: 1449769838}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_47
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33448,7 +33572,7 @@ GameObject:
   - component: {fileID: 1450999483}
   - component: {fileID: 1450999482}
   - component: {fileID: 1450999481}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33593,7 +33717,7 @@ GameObject:
   - component: {fileID: 1452038215}
   - component: {fileID: 1452038217}
   - component: {fileID: 1452038216}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_35_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33738,21 +33862,89 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7046758297401370862, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6739236102329753315, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -6580189959139094990, guid: 905012261009ca2478c5deed1c46f625, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: -876546973899608171, guid: fd9e12f7fed36f1dd917b27f11f826f7, type: 3}
+    - target: {fileID: -5151492872390713093, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4479005798017055554, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4473648026085507243, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3189575019860089800, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1233467071245282874, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: -944212049367036518, guid: 905012261009ca2478c5deed1c46f625, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: bc8ba148f700d7d4d80f4e7b41d0ec33, type: 2}
+    - target: {fileID: -798727598716858611, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -600967289796947787, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 128380860715257320, guid: 905012261009ca2478c5deed1c46f625, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: bc8ba148f700d7d4d80f4e7b41d0ec33, type: 2}
+    - target: {fileID: 794097222976097774, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 905012261009ca2478c5deed1c46f625, type: 3}
       propertyPath: m_Name
       value: radiator
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1338170013751801340, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626181037866419249, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5669738892089655939, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879685972182043442, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8188444376605826993, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8254705149619726614, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -33934,7 +34126,7 @@ GameObject:
   - component: {fileID: 1453313374}
   - component: {fileID: 1453313376}
   - component: {fileID: 1453313375}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_55
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34024,7 +34216,7 @@ GameObject:
   - component: {fileID: 1456924989}
   - component: {fileID: 1456924991}
   - component: {fileID: 1456924990}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34114,7 +34306,7 @@ GameObject:
   - component: {fileID: 1460051518}
   - component: {fileID: 1460051520}
   - component: {fileID: 1460051519}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34228,7 +34420,7 @@ GameObject:
   - component: {fileID: 1462300009}
   - component: {fileID: 1462300011}
   - component: {fileID: 1462300010}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_27
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34497,7 +34689,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1468979199}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandThumb1.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34531,7 +34723,7 @@ GameObject:
   - component: {fileID: 1474661450}
   - component: {fileID: 1474661452}
   - component: {fileID: 1474661451}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_12_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34621,6 +34813,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 526859214}
     m_Modifications:
     - target: {fileID: -8816918290101382652, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8816918290101382652, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -34681,24 +34877,48 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8643836183477427784, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8643836183477427784, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -7389788564554108043, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7389788564554108043, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -6823110906801889688, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6823110906801889688, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -6107038334220608451, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6107038334220608451, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -4959752243810402911, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4959752243810402911, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -4734771728229974242, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4734771728229974242, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -34721,6 +34941,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 501b0d3cf0d4541c693cd2b9b39094c9, type: 2}
     - target: {fileID: -3293145295540347320, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3293145295540347320, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -34733,6 +34957,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 3e93b59b4dc0d284388619bdaaa31773, type: 2}
     - target: {fileID: -464698698448254623, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -464698698448254623, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -34740,6 +34968,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7e89a95b39f254c0a9a238d4506125a6, type: 2}
+    - target: {fileID: 66853538312093149, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 66853538312093149, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -34757,8 +34989,16 @@ PrefabInstance:
       value: window (1)
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1061139408784286251, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1061139408784286251, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -34773,8 +35013,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 501b0d3cf0d4541c693cd2b9b39094c9, type: 2}
     - target: {fileID: 3686588716435456095, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3686588716435456095, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813219716252650052, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3813219716252650052, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -34785,8 +35033,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 501b0d3cf0d4541c693cd2b9b39094c9, type: 2}
     - target: {fileID: 4039494824126526365, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4039494824126526365, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4265775777577207968, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4265775777577207968, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -34809,6 +35065,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 7e89a95b39f254c0a9a238d4506125a6, type: 2}
     - target: {fileID: 6063309192616788172, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6063309192616788172, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -34821,20 +35081,40 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 3e93b59b4dc0d284388619bdaaa31773, type: 2}
     - target: {fileID: 6680892424360463253, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6680892424360463253, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7248695948736265209, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7248695948736265209, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7305062382370011773, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7305062382370011773, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7455919102198381899, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455919102198381899, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7804819753945536076, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7804819753945536076, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -34844,6 +35124,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6cd4592dd952e4ee49347bc05d2a578c, type: 2}
+    - target: {fileID: 7981319353445544930, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7981319353445544930, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -34860,6 +35144,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 3e93b59b4dc0d284388619bdaaa31773, type: 2}
+    - target: {fileID: 8342844499292759211, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8342844499292759211, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -35119,7 +35407,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1486598078}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandThumb3_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35152,7 +35440,7 @@ GameObject:
   - component: {fileID: 1489308101}
   - component: {fileID: 1489308103}
   - component: {fileID: 1489308102}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_20_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35244,7 +35532,7 @@ GameObject:
   - component: {fileID: 1489840094}
   - component: {fileID: 1489840096}
   - component: {fileID: 1489840095}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35336,7 +35624,7 @@ GameObject:
   - component: {fileID: 1491542788}
   - component: {fileID: 1491542790}
   - component: {fileID: 1491542789}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_44
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35426,7 +35714,7 @@ GameObject:
   - component: {fileID: 1493390808}
   - component: {fileID: 1493390810}
   - component: {fileID: 1493390809}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_29
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35518,7 +35806,7 @@ GameObject:
   - component: {fileID: 1494107111}
   - component: {fileID: 1494107113}
   - component: {fileID: 1494107112}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_45
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35608,7 +35896,7 @@ GameObject:
   - component: {fileID: 1494966140}
   - component: {fileID: 1494966142}
   - component: {fileID: 1494966141}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_31_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35845,7 +36133,7 @@ GameObject:
   - component: {fileID: 1509177435}
   - component: {fileID: 1509177434}
   - component: {fileID: 1509177433}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: pTorus2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35955,7 +36243,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1514749307}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightUpLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35989,7 +36277,7 @@ GameObject:
   - component: {fileID: 1519903565}
   - component: {fileID: 1519903567}
   - component: {fileID: 1519903566}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36114,7 +36402,7 @@ GameObject:
   - component: {fileID: 1525772504}
   - component: {fileID: 1525772506}
   - component: {fileID: 1525772505}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_45
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36204,7 +36492,7 @@ GameObject:
   - component: {fileID: 1530260119}
   - component: {fileID: 1530260121}
   - component: {fileID: 1530260120}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_67
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36348,7 +36636,7 @@ GameObject:
   - component: {fileID: 1544009405}
   - component: {fileID: 1544009407}
   - component: {fileID: 1544009406}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36738,7 +37026,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1561919340}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:Spine1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36916,7 +37204,7 @@ GameObject:
   - component: {fileID: 1575570228}
   - component: {fileID: 1575570230}
   - component: {fileID: 1575570229}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37006,7 +37294,7 @@ GameObject:
   - component: {fileID: 1577626826}
   - component: {fileID: 1577626828}
   - component: {fileID: 1577626827}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37098,7 +37386,7 @@ GameObject:
   - component: {fileID: 1580949960}
   - component: {fileID: 1580949962}
   - component: {fileID: 1580949961}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37188,7 +37476,7 @@ GameObject:
   - component: {fileID: 1581184101}
   - component: {fileID: 1581184103}
   - component: {fileID: 1581184102}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_76
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37276,7 +37564,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1581632489}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex3.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37489,7 +37777,7 @@ GameObject:
   - component: {fileID: 1587433344}
   - component: {fileID: 1587433346}
   - component: {fileID: 1587433345}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37570,6 +37858,70 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1587433343}
   m_Mesh: {fileID: 7153266624029398108, guid: b0f37591ba6f76f4a968821752ec01ea, type: 3}
+--- !u!1 &1593138627
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1593138629}
+  - component: {fileID: 1593138628}
+  m_Layer: 0
+  m_Name: NavMesh Surface
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1593138628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593138627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 256
+  m_UseGeometry: 1
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 0651fca2ac76e815c9e542dd8f20f1a8, type: 2}
+  m_BuildHeightMesh: 0
+--- !u!4 &1593138629
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593138627}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.37066, y: 0.28368, z: 2.51232}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1594271588
 GameObject:
   m_ObjectHideFlags: 0
@@ -37581,7 +37933,7 @@ GameObject:
   - component: {fileID: 1594271589}
   - component: {fileID: 1594271591}
   - component: {fileID: 1594271590}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_66
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37671,7 +38023,7 @@ GameObject:
   - component: {fileID: 1595313948}
   - component: {fileID: 1595313950}
   - component: {fileID: 1595313949}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_68
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37761,7 +38113,7 @@ GameObject:
   - component: {fileID: 1599222297}
   - component: {fileID: 1599222299}
   - component: {fileID: 1599222298}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37874,7 +38226,7 @@ GameObject:
   - component: {fileID: 1618240993}
   - component: {fileID: 1618240992}
   - component: {fileID: 1618240991}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37985,7 +38337,7 @@ GameObject:
   - component: {fileID: 1620433163}
   - component: {fileID: 1620433165}
   - component: {fileID: 1620433164}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_11_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38077,7 +38429,7 @@ GameObject:
   - component: {fileID: 1621705425}
   - component: {fileID: 1621705427}
   - component: {fileID: 1621705426}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_5_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38191,7 +38543,7 @@ GameObject:
   - component: {fileID: 1624721707}
   - component: {fileID: 1624721709}
   - component: {fileID: 1624721708}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38284,7 +38636,7 @@ GameObject:
   - component: {fileID: 1627597084}
   - component: {fileID: 1627597083}
   - component: {fileID: 1627597082}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38823,7 +39175,7 @@ GameObject:
   - component: {fileID: 1630497397}
   - component: {fileID: 1630497399}
   - component: {fileID: 1630497398}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_48
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38913,7 +39265,7 @@ GameObject:
   - component: {fileID: 1631415065}
   - component: {fileID: 1631415067}
   - component: {fileID: 1631415066}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39001,7 +39353,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1635145624}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: stool
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39039,7 +39391,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1641292122}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39073,7 +39425,7 @@ GameObject:
   - component: {fileID: 1641992178}
   - component: {fileID: 1641992180}
   - component: {fileID: 1641992179}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39161,7 +39513,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1648025412}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39195,7 +39547,7 @@ GameObject:
   - component: {fileID: 1649702060}
   - component: {fileID: 1649702062}
   - component: {fileID: 1649702061}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_62
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39285,7 +39637,7 @@ GameObject:
   - component: {fileID: 1654021242}
   - component: {fileID: 1654021244}
   - component: {fileID: 1654021243}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_71
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39375,7 +39727,7 @@ GameObject:
   - component: {fileID: 1655389367}
   - component: {fileID: 1655389369}
   - component: {fileID: 1655389368}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_64
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39465,7 +39817,7 @@ GameObject:
   - component: {fileID: 1656099325}
   - component: {fileID: 1656099327}
   - component: {fileID: 1656099326}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_36
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39586,7 +39938,7 @@ GameObject:
   - component: {fileID: 1666340585}
   - component: {fileID: 1666340587}
   - component: {fileID: 1666340586}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_56
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39674,7 +40026,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1670455790}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: nighttable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39710,7 +40062,7 @@ GameObject:
   - component: {fileID: 1673170051}
   - component: {fileID: 1673170053}
   - component: {fileID: 1673170052}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39823,7 +40175,7 @@ GameObject:
   - component: {fileID: 1676553731}
   - component: {fileID: 1676553730}
   - component: {fileID: 1676553729}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39937,7 +40289,7 @@ GameObject:
   - component: {fileID: 1682132894}
   - component: {fileID: 1682132893}
   - component: {fileID: 1682132892}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40603,7 +40955,7 @@ GameObject:
   - component: {fileID: 1696159329}
   - component: {fileID: 1696159331}
   - component: {fileID: 1696159330}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_38_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40695,7 +41047,7 @@ GameObject:
   - component: {fileID: 1697297646}
   - component: {fileID: 1697297648}
   - component: {fileID: 1697297647}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_75
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40986,7 +41338,7 @@ GameObject:
   - component: {fileID: 1709714255}
   - component: {fileID: 1709714257}
   - component: {fileID: 1709714256}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_37
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41076,7 +41428,7 @@ GameObject:
   - component: {fileID: 1712815906}
   - component: {fileID: 1712815908}
   - component: {fileID: 1712815907}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41197,7 +41549,7 @@ GameObject:
   - component: {fileID: 1715570260}
   - component: {fileID: 1715570262}
   - component: {fileID: 1715570261}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41287,7 +41639,7 @@ GameObject:
   - component: {fileID: 1717921078}
   - component: {fileID: 1717921080}
   - component: {fileID: 1717921079}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_27
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41375,7 +41727,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1726507602}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Clonador
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41448,7 +41800,7 @@ GameObject:
   - component: {fileID: 1726805734}
   - component: {fileID: 1726805736}
   - component: {fileID: 1726805735}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41536,7 +41888,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1728096885}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41569,7 +41921,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1728817148}
   - component: {fileID: 1728817149}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: wallrack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41626,7 +41978,7 @@ GameObject:
   - component: {fileID: 1728968764}
   - component: {fileID: 1728968766}
   - component: {fileID: 1728968765}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41738,7 +42090,7 @@ GameObject:
   - component: {fileID: 1729363596}
   - component: {fileID: 1729363598}
   - component: {fileID: 1729363597}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_1_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41850,7 +42202,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1731250871}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Armature
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41884,7 +42236,7 @@ GameObject:
   - component: {fileID: 1732027438}
   - component: {fileID: 1732027440}
   - component: {fileID: 1732027439}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41975,7 +42327,7 @@ GameObject:
   - component: {fileID: 1734792888}
   - component: {fileID: 1734792887}
   - component: {fileID: 1734792886}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42086,7 +42438,7 @@ GameObject:
   - component: {fileID: 1738639663}
   - component: {fileID: 1738639665}
   - component: {fileID: 1738639664}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_79
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42313,7 +42665,7 @@ GameObject:
   - component: {fileID: 1745039388}
   - component: {fileID: 1745039390}
   - component: {fileID: 1745039389}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_38
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42405,7 +42757,7 @@ GameObject:
   - component: {fileID: 1748635385}
   - component: {fileID: 1748635387}
   - component: {fileID: 1748635386}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "Extrusi\xF3n_helice_0"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42495,7 +42847,7 @@ GameObject:
   - component: {fileID: 1748779568}
   - component: {fileID: 1748779570}
   - component: {fileID: 1748779569}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42587,7 +42939,7 @@ GameObject:
   - component: {fileID: 1752503457}
   - component: {fileID: 1752503459}
   - component: {fileID: 1752503458}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_70
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42697,7 +43049,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1766164274}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Clonador_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42768,7 +43120,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1767720943}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandThumb3_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42930,7 +43282,7 @@ GameObject:
   - component: {fileID: 1768996099}
   - component: {fileID: 1768996101}
   - component: {fileID: 1768996100}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_65
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43020,7 +43372,7 @@ GameObject:
   - component: {fileID: 1770028229}
   - component: {fileID: 1770028231}
   - component: {fileID: 1770028230}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43111,7 +43463,7 @@ GameObject:
   - component: {fileID: 1784338164}
   - component: {fileID: 1784338163}
   - component: {fileID: 1784338162}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43222,7 +43574,7 @@ GameObject:
   - component: {fileID: 1786221930}
   - component: {fileID: 1786221932}
   - component: {fileID: 1786221931}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_28
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43346,7 +43698,7 @@ GameObject:
   - component: {fileID: 1790996478}
   - component: {fileID: 1790996480}
   - component: {fileID: 1790996479}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43492,7 +43844,7 @@ GameObject:
   - component: {fileID: 1804949428}
   - component: {fileID: 1804949430}
   - component: {fileID: 1804949429}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_78
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43582,7 +43934,7 @@ GameObject:
   - component: {fileID: 1805024815}
   - component: {fileID: 1805024817}
   - component: {fileID: 1805024816}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_30_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43672,7 +44024,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1806121671}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43767,6 +44119,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: wallrack_corona
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: fa38945d1ec847742be28d937ee82cc8, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43818,7 +44174,7 @@ GameObject:
   - component: {fileID: 1814418841}
   - component: {fileID: 1814418843}
   - component: {fileID: 1814418842}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_80
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43906,7 +44262,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1816138340}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightToeBase_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43968,7 +44324,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1819255595}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandThumb3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44002,7 +44358,7 @@ GameObject:
   - component: {fileID: 1820800714}
   - component: {fileID: 1820800716}
   - component: {fileID: 1820800715}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_49
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44090,6 +44446,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 526859214}
     m_Modifications:
     - target: {fileID: -8816918290101382652, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8816918290101382652, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -44150,24 +44510,48 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8643836183477427784, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8643836183477427784, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -7389788564554108043, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7389788564554108043, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -6823110906801889688, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6823110906801889688, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -6107038334220608451, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6107038334220608451, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -4959752243810402911, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4959752243810402911, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -4734771728229974242, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4734771728229974242, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -44190,6 +44574,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 501b0d3cf0d4541c693cd2b9b39094c9, type: 2}
     - target: {fileID: -3293145295540347320, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3293145295540347320, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -44202,6 +44590,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 3e93b59b4dc0d284388619bdaaa31773, type: 2}
     - target: {fileID: -464698698448254623, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -464698698448254623, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -44209,6 +44601,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7e89a95b39f254c0a9a238d4506125a6, type: 2}
+    - target: {fileID: 66853538312093149, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 66853538312093149, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -44226,8 +44622,16 @@ PrefabInstance:
       value: window
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1061139408784286251, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1061139408784286251, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -44242,8 +44646,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 501b0d3cf0d4541c693cd2b9b39094c9, type: 2}
     - target: {fileID: 3686588716435456095, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3686588716435456095, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3813219716252650052, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3813219716252650052, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -44254,8 +44666,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 501b0d3cf0d4541c693cd2b9b39094c9, type: 2}
     - target: {fileID: 4039494824126526365, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4039494824126526365, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4265775777577207968, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4265775777577207968, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -44278,6 +44698,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 7e89a95b39f254c0a9a238d4506125a6, type: 2}
     - target: {fileID: 6063309192616788172, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6063309192616788172, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
@@ -44290,20 +44714,40 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 3e93b59b4dc0d284388619bdaaa31773, type: 2}
     - target: {fileID: 6680892424360463253, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6680892424360463253, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7248695948736265209, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7248695948736265209, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7305062382370011773, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7305062382370011773, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7455919102198381899, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7455919102198381899, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7804819753945536076, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7804819753945536076, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -44313,6 +44757,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6cd4592dd952e4ee49347bc05d2a578c, type: 2}
+    - target: {fileID: 7981319353445544930, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7981319353445544930, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -44329,6 +44777,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 3e93b59b4dc0d284388619bdaaa31773, type: 2}
+    - target: {fileID: 8342844499292759211, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8342844499292759211, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
@@ -44558,7 +45010,7 @@ GameObject:
   - component: {fileID: 1824602642}
   - component: {fileID: 1824602644}
   - component: {fileID: 1824602643}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_8_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44650,7 +45102,7 @@ GameObject:
   - component: {fileID: 1825407218}
   - component: {fileID: 1825407220}
   - component: {fileID: 1825407219}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_35
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44793,7 +45245,7 @@ GameObject:
   - component: {fileID: 1837907604}
   - component: {fileID: 1837907606}
   - component: {fileID: 1837907605}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_59
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44886,7 +45338,7 @@ GameObject:
   - component: {fileID: 1848350502}
   - component: {fileID: 1848350501}
   - component: {fileID: 1848350500}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45425,7 +45877,7 @@ GameObject:
   - component: {fileID: 1850875369}
   - component: {fileID: 1850875371}
   - component: {fileID: 1850875370}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_67
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45513,7 +45965,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1852936076}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex2.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45545,7 +45997,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1855039842}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex3.003_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45665,7 +46117,7 @@ GameObject:
   - component: {fileID: 1860395907}
   - component: {fileID: 1860395909}
   - component: {fileID: 1860395908}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_29_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45757,7 +46209,7 @@ GameObject:
   - component: {fileID: 1863749130}
   - component: {fileID: 1863749132}
   - component: {fileID: 1863749131}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45847,7 +46299,7 @@ GameObject:
   - component: {fileID: 1867483506}
   - component: {fileID: 1867483508}
   - component: {fileID: 1867483507}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_56
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45937,7 +46389,7 @@ GameObject:
   - component: {fileID: 1868032674}
   - component: {fileID: 1868032676}
   - component: {fileID: 1868032675}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_54
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46145,14 +46597,34 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7055639023884233548, guid: 035571fd8e58fe242895cc152e534fba, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -7055639023884233548, guid: 035571fd8e58fe242895cc152e534fba, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2054525440520225204, guid: 035571fd8e58fe242895cc152e534fba, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -1912843579738960377, guid: 035571fd8e58fe242895cc152e534fba, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -1436970932437170988, guid: 035571fd8e58fe242895cc152e534fba, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 035571fd8e58fe242895cc152e534fba, type: 3}
       propertyPath: m_Name
       value: aquario
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 035571fd8e58fe242895cc152e534fba, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3756563772682492436, guid: 035571fd8e58fe242895cc152e534fba, type: 3}
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
@@ -46412,7 +46884,7 @@ GameObject:
   - component: {fileID: 1909512918}
   - component: {fileID: 1909512920}
   - component: {fileID: 1909512919}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46502,7 +46974,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1920301098}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex1.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46536,7 +47008,7 @@ GameObject:
   - component: {fileID: 1921170774}
   - component: {fileID: 1921170776}
   - component: {fileID: 1921170775}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_43
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46626,7 +47098,7 @@ GameObject:
   - component: {fileID: 1926004536}
   - component: {fileID: 1926004538}
   - component: {fileID: 1926004537}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46718,7 +47190,7 @@ GameObject:
   - component: {fileID: 1929154472}
   - component: {fileID: 1929154474}
   - component: {fileID: 1929154473}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46828,7 +47300,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1935235340}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex1.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46903,6 +47375,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: hangingPlantSpider
       objectReference: {fileID: 0}
+    - target: {fileID: 867922153135380857, guid: b87efc8af7f758c4bb5e09ece5cb3125, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -46954,7 +47430,7 @@ GameObject:
   - component: {fileID: 1942869955}
   - component: {fileID: 1942869957}
   - component: {fileID: 1942869956}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_19_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47046,7 +47522,7 @@ GameObject:
   - component: {fileID: 1943882379}
   - component: {fileID: 1943882381}
   - component: {fileID: 1943882380}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_3_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47127,6 +47603,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1943882378}
   m_Mesh: {fileID: 5746271903193710960, guid: b0f37591ba6f76f4a968821752ec01ea, type: 3}
+--- !u!1 &1945757273
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1945757274}
+  m_Layer: 0
+  m_Name: Cube (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1945757274
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1945757273}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -9.293, y: 0.907, z: 10.102}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1085168789}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &1947206950
 GameObject:
   m_ObjectHideFlags: 0
@@ -47139,7 +47646,7 @@ GameObject:
   - component: {fileID: 1947206954}
   - component: {fileID: 1947206953}
   - component: {fileID: 1947206952}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47250,7 +47757,7 @@ GameObject:
   - component: {fileID: 1949114385}
   - component: {fileID: 1949114387}
   - component: {fileID: 1949114386}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_49
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47362,7 +47869,7 @@ GameObject:
   - component: {fileID: 1955176231}
   - component: {fileID: 1955176233}
   - component: {fileID: 1955176232}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47566,7 +48073,7 @@ GameObject:
   - component: {fileID: 1963604415}
   - component: {fileID: 1963604414}
   - component: {fileID: 1963604413}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: pCylinder8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47678,7 +48185,7 @@ GameObject:
   - component: {fileID: 1971553805}
   - component: {fileID: 1971553807}
   - component: {fileID: 1971553806}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_63
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47769,7 +48276,7 @@ GameObject:
   - component: {fileID: 1974945871}
   - component: {fileID: 1974945870}
   - component: {fileID: 1974945869}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (16)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47880,7 +48387,7 @@ GameObject:
   - component: {fileID: 1984746754}
   - component: {fileID: 1984746756}
   - component: {fileID: 1984746755}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_69
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48001,7 +48508,7 @@ GameObject:
   - component: {fileID: 1994377047}
   - component: {fileID: 1994377049}
   - component: {fileID: 1994377048}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48091,7 +48598,7 @@ GameObject:
   - component: {fileID: 1994712013}
   - component: {fileID: 1994712015}
   - component: {fileID: 1994712014}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_73
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48230,7 +48737,7 @@ GameObject:
   - component: {fileID: 1999615658}
   - component: {fileID: 1999615660}
   - component: {fileID: 1999615659}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_2_43
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48320,7 +48827,7 @@ GameObject:
   - component: {fileID: 1999944892}
   - component: {fileID: 1999944894}
   - component: {fileID: 1999944893}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "Tanque_de_Petr\xF3leo"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48410,7 +48917,7 @@ GameObject:
   - component: {fileID: 2001335771}
   - component: {fileID: 2001335773}
   - component: {fileID: 2001335772}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48647,7 +49154,7 @@ GameObject:
   - component: {fileID: 2008573667}
   - component: {fileID: 2008573669}
   - component: {fileID: 2008573668}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48737,7 +49244,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2015370257}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:LeftHandIndex2.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48794,7 +49301,7 @@ GameObject:
   - component: {fileID: 2026863513}
   - component: {fileID: 2026863512}
   - component: {fileID: 2026863511}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48941,7 +49448,7 @@ GameObject:
   - component: {fileID: 2033022538}
   - component: {fileID: 2033022537}
   - component: {fileID: 2033022536}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49480,7 +49987,7 @@ GameObject:
   - component: {fileID: 2033137523}
   - component: {fileID: 2033137525}
   - component: {fileID: 2033137524}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: doormat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49624,7 +50131,7 @@ GameObject:
   - component: {fileID: 2047997548}
   - component: {fileID: 2047997550}
   - component: {fileID: 2047997549}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_41
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49715,7 +50222,7 @@ GameObject:
   - component: {fileID: 2056999193}
   - component: {fileID: 2056999192}
   - component: {fileID: 2056999191}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49880,7 +50387,7 @@ GameObject:
   - component: {fileID: 2069732916}
   - component: {fileID: 2069732915}
   - component: {fileID: 2069732914}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49991,7 +50498,7 @@ GameObject:
   - component: {fileID: 2071999512}
   - component: {fileID: 2071999514}
   - component: {fileID: 2071999513}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_46
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50082,7 +50589,7 @@ GameObject:
   - component: {fileID: 2080288626}
   - component: {fileID: 2080288625}
   - component: {fileID: 2080288624}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50191,7 +50698,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2081161887}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: mixamorig:RightHandIndex1.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50226,7 +50733,7 @@ GameObject:
   - component: {fileID: 2081322428}
   - component: {fileID: 2081322427}
   - component: {fileID: 2081322426}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50337,7 +50844,7 @@ GameObject:
   - component: {fileID: 2083331539}
   - component: {fileID: 2083331541}
   - component: {fileID: 2083331540}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_28_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50464,7 +50971,7 @@ GameObject:
   - component: {fileID: 2091048430}
   - component: {fileID: 2091048429}
   - component: {fileID: 2091048428}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50607,7 +51114,7 @@ GameObject:
   - component: {fileID: 2110358176}
   - component: {fileID: 2110358175}
   - component: {fileID: 2110358174}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: reiPlush
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50713,7 +51220,7 @@ GameObject:
   - component: {fileID: 2116274397}
   - component: {fileID: 2116274399}
   - component: {fileID: 2116274398}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Recorrido_22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50806,6 +51313,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: potYellowFlowersTulips
       objectReference: {fileID: 0}
+    - target: {fileID: 5082014983457863888, guid: 1a63dca3dbe363349a3586e90b52aaed, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5606173529021588074, guid: 1a63dca3dbe363349a3586e90b52aaed, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.09899998
@@ -50897,7 +51408,7 @@ GameObject:
   - component: {fileID: 2136491849}
   - component: {fileID: 2136491851}
   - component: {fileID: 2136491850}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Tapa_1_29
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50988,7 +51499,7 @@ GameObject:
   - component: {fileID: 2137774587}
   - component: {fileID: 2137774586}
   - component: {fileID: 2137774585}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: pTorus1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51098,16 +51609,6 @@ SceneRoots:
   - {fileID: 240773374}
   - {fileID: 1994891145}
   - {fileID: 1684712671}
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
   - {fileID: 221908020}
-=======
-  - {fileID: 474851977}
->>>>>>> Stashed changes
-=======
-  - {fileID: 474851977}
->>>>>>> Stashed changes
-=======
-  - {fileID: 474851977}
->>>>>>> Stashed changes
+  - {fileID: 1085168789}
+  - {fileID: 1593138629}

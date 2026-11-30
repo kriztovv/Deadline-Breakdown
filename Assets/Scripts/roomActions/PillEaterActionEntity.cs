@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 // One entity of the PillEaters event: walks to a random pill, eats it, winds up and explodes.
 // Needs a non-kinematic Rigidbody and a solid Collider (on a layer the pickup mask includes). The model should face +Z.
@@ -60,6 +61,16 @@ public class PillEaterActionEntity : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float thrownVolume = 0.7f;
     [SerializeField] private AudioClip eatSound;
     [SerializeField, Range(0f, 1f)] private float eatVolume = 0.8f;
+    
+    [Header("Pathfinding (NavMesh)")]
+    [SerializeField] private bool useNavMesh = true;
+    [SerializeField] private float repathInterval = 0.5f;
+    [SerializeField] private float cornerReachDistance = 0.4f;   // a path corner counts as reached this close (flat distance)
+    [SerializeField] private float navSnapDistance = 1.5f;       // how far from the NavMesh the entity or the pill may be
+
+    private NavMeshPath _path;
+    private Vector3[] _corners;
+    private float _repathTimer;
 
     public float SpeedMultiplier { get; set; } = 1f;
 
@@ -87,8 +98,51 @@ public class PillEaterActionEntity : MonoBehaviour
     private float _recoverTimer, _recoverElapsed;
     private float _moveSoundTimer;
 
+    // The point to walk toward: the next corner of a NavMesh path, or the pill itself when there's no path
+    private Vector3 WalkTarget(Vector3 pillPos)
+    {
+        if (!useNavMesh) return pillPos;
+
+        _repathTimer -= Time.fixedDeltaTime;
+        if (_repathTimer <= 0f)
+        {
+            _repathTimer = repathInterval;
+            _corners = null;
+
+            if (NavMesh.SamplePosition(_rb.position, out NavMeshHit from, navSnapDistance, NavMesh.AllAreas) &&
+                NavMesh.SamplePosition(pillPos, out NavMeshHit to, navSnapDistance, NavMesh.AllAreas) &&
+                NavMesh.CalculatePath(from.position, to.position, NavMesh.AllAreas, _path) &&
+                _path.status != NavMeshPathStatus.PathInvalid)
+            {
+                _corners = _path.corners;   // read once, the property allocates
+            }
+        }
+
+        if (_corners == null) return pillPos;   // no path: straight line, like before
+
+        // the first corner not reached yet (corner 0 is where the path starts)
+        for (int i = 1; i < _corners.Length; i++)
+        {
+            Vector3 d = _corners[i] - _rb.position;
+            d.y = 0f;
+            if (d.magnitude > cornerReachDistance) return _corners[i];
+        }
+
+        return pillPos;   // past the last corner: the final approach is straight
+    }
+    
+    private bool TryEatNearby()
+    {
+        if (eatDistance <= 0f || _targetPill == null) return false;
+        if ((_targetPill.transform.position - _rb.position).magnitude >= eatDistance) return false;
+
+        Eat(_targetPill, _targetRb);
+        return true;
+    }
+    
     private void Awake()
     {
+        _path = new NavMeshPath();
         _rb = GetComponent<Rigidbody>();
         foreach (Collider c in GetComponentsInChildren<Collider>())
         {
@@ -176,12 +230,7 @@ public class PillEaterActionEntity : MonoBehaviour
         Vector3 to = _targetPill.transform.position - _rb.position;
         Vector3 flat = new Vector3(to.x, 0f, to.z);
 
-        if (eatDistance > 0f && to.magnitude < eatDistance)
-        {
-            Eat(_targetPill, _targetRb);
-            return;
-        }
-
+        if (TryEatNearby()) return;
         if (!Grounded()) return;   // falling off an edge: no steering in the air
 
         TrackStuck();
@@ -195,8 +244,9 @@ public class PillEaterActionEntity : MonoBehaviour
             return;
         }
 
-        // walk straight toward it
-        Vector3 dir = flat.sqrMagnitude > 0.0001f ? flat.normalized : Vector3.zero;
+        Vector3 toWaypoint = WalkTarget(_targetPill.transform.position) - _rb.position;
+        toWaypoint.y = 0f;
+        Vector3 dir = toWaypoint.sqrMagnitude > 0.0001f ? toWaypoint.normalized : Vector3.zero;
         Vector3 v = _rb.linearVelocity;
         Vector3 horizontal = Vector3.MoveTowards(new Vector3(v.x, 0f, v.z), dir * moveSpeed * SpeedMultiplier, acceleration * Time.fixedDeltaTime);
         _rb.linearVelocity = new Vector3(horizontal.x, v.y, horizontal.z);
@@ -213,6 +263,9 @@ public class PillEaterActionEntity : MonoBehaviour
         _targetPill = pills[Random.Range(0, pills.Length)];
         _targetRb = _targetPill.GetComponent<Rigidbody>();
         ResetStuck();
+        
+        _repathTimer = 0f;
+        _corners = null;
     }
 
     private void TrackStuck()
@@ -264,7 +317,8 @@ public class PillEaterActionEntity : MonoBehaviour
 
     private void UpdateAirborne()
     {
-        if (Time.time - _airStart < 0.2f) return;   // hasn't left the ground yet
+        if (TryEatNearby()) return;
+        if (Time.time - _airStart < 0.2f) return;
 
         if (Grounded() && _rb.linearVelocity.y <= 0.5f)
         {
@@ -295,7 +349,7 @@ public class PillEaterActionEntity : MonoBehaviour
         if (_fuseLit) return;
         _fuseLit = true;
         _fuseTimer = windUpTime;
-
+        
         Play(windUpSound, windUpVolume);
         // ANIMATION: wind-up (glow, shake, steam)
 
