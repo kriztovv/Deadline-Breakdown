@@ -1031,7 +1031,8 @@ MonoBehaviour:
   - {fileID: 287397174}
   - {fileID: 1873346059}
   - {fileID: 2079435695}
-  sfx: {fileID: 8300000, guid: 14e6a5d286b52b5a1aeb36c0eb795609, type: 3}
+  sfx1: {fileID: 8300000, guid: 214f50a49a652abb5b1df5a3668322f1, type: 3}
+  sfx2: {fileID: 8300000, guid: 4faf2ea7f1cfc53d8bf48471f74a7a91, type: 3}
 --- !u!114 &1654695265
 MonoBehaviour:
   m_ObjectHideFlags: 0
