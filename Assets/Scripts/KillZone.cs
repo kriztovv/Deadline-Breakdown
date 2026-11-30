@@ -6,12 +6,16 @@ public class KillZone : MonoBehaviour
     {
         Rigidbody rb = other.attachedRigidbody;
         if (rb == null) return;
-        if (!rb.TryGetComponent(out Pill pill)) return;
+
+        bool isPill = rb.TryGetComponent(out Pill _);
+        bool isEater = rb.TryGetComponent(out PillEaterActionEntity eater);
+        if (!isPill && !isEater) return;
 
         // let go of it first if the player is holding it, so the pickup script doesn't keep a dead reference
         PickupController pickup = FindFirstObjectByType<PickupController>();
         if (pickup != null && pickup.Held == rb) pickup.ForgetHeld();
 
-        Destroy(rb.gameObject);
+        if (isEater) eater.Despawn();   // thrown out of the window: gone, no explosion
+        else Destroy(rb.gameObject);
     }
 }

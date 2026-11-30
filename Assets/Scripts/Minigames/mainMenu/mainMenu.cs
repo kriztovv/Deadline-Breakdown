@@ -13,7 +13,7 @@ public class mainMenu : minigameController
     public void Awake()
     {
         sceneController = FindFirstObjectByType<sceneController>();
-        sceneController.StartMinigame("RoomVisual2");
+        sceneController.StartMinigame("RoomVisual");
     }
 
     protected override void MgStart()

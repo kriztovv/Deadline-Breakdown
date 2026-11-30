@@ -7238,7 +7238,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &523230013
 Transform:
   m_ObjectHideFlags: 0
@@ -8459,13 +8459,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58d688e47aa0571b58ede062d5f7d6e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomActionManager
-  minDelay: 10
-  maxDelay: 30
+  minDelay: 5
+  maxDelay: 5
   perActionCooldown: 1
-  maxConcurrent: 10
-  actions:
-  - {fileID: 1069714181677855691}
-  - {fileID: 632961435}
+  maxConcurrent: 47
+  actions: []
   notificationPrefab: {fileID: 546171452409475748, guid: 2b360507ff35900dc970341da5d45b4e, type: 3}
   running: 0
 --- !u!1 &606079118
@@ -31668,11 +31666,10 @@ MonoBehaviour:
   description: someone's at the door
   timeLimit: 60
   weight: 1
-  player: {fileID: 1183843623}
-  doorPoint: {fileID: 1069714181677855690}
-  prompt: {fileID: 1236198564}
+  pillSpawner: {fileID: 0}
+  moneyPrefab: {fileID: 0}
+  dropZone: {fileID: 0}
   highlight: {fileID: 1069714181677855692}
-  interactRange: 3.59
 --- !u!114 &1069714181677855692
 MonoBehaviour:
   m_ObjectHideFlags: 0

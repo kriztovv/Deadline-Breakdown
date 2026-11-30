@@ -1,72 +1,61 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
+/// <summary>
+/// Someone is at the door and wants money slid under it.
+/// Start:    a money item appears on one of the pill spots (via PillSpawner).
+/// Complete: the player carries it to the gap under the door (the MoneyDropZone).
+/// Fail:     the default RoomAction failure (game over) when time runs out.
+/// </summary>
 public class DoorKnockAction : RoomAction
 {
     [Header("References")]
-    [SerializeField] Transform player;
-    [Tooltip("Optional. Range is measured from here. Defaults to this object if empty.")]
-    [SerializeField] Transform doorPoint;
-    [SerializeField] GameObject prompt;                 // the actionText "Press E" UI object
+    [SerializeField] PillSpawner pillSpawner;      // owns the spots the money is placed on
+    [SerializeField] GameObject moneyPrefab;       // needs whatever your pickup system requires (collider, rigidbody, layer...)
+    [SerializeField] MoneyDropZone dropZone;       // the "void" object under the door
     [SerializeField] ShaderPulseHighlight highlight;
 
-    [Header("Settings")]
-    [SerializeField] float interactRange = 2.5f;
+    GameObject money;
 
-    Transform Point => doorPoint != null ? doorPoint : transform;
-
-    void Start()
+    // The manager skips this action unless the money has somewhere to go
+    public override bool CanTrigger()
     {
-        if (prompt != null) prompt.SetActive(false);
+        return base.CanTrigger()
+            && pillSpawner != null && moneyPrefab != null && dropZone != null
+            && pillSpawner.CanPlaceItem();
     }
 
     protected override void OnBegin()
     {
+        money = pillSpawner.PlaceItem(moneyPrefab);
+
+        if (money == null)
+        {
+            // Only reachable if StartAction was called directly (e.g. a debug button) with no spot available
+            Debug.LogError("DoorKnockAction: no spot for the money, so this action can't be completed.", this);
+        }
+        else
+        {
+            dropZone.Delivered += OnDelivered;
+            dropZone.Watch(money);
+        }
+
         if (highlight != null) highlight.SetActive(true);
     }
 
-    void Update()
-    {
-        if (!IsActive || player == null || Keyboard.current == null) return;
+    void OnDelivered() => Complete();
 
-        if (AssignmentManager.Dead)
-        {
-            SetPrompt(false);
-            return; // no interacting while dead
-        }
-
-        // Flat distance, ignoring height
-        Vector3 a = player.position, b = Point.position;
-        a.y = 0f; b.y = 0f;
-        bool near = Vector3.Distance(a, b) < interactRange;
-
-        SetPrompt(near);
-
-        if (near && Keyboard.current.eKey.wasPressedThisFrame)
-            Complete();
-    }
-
+    // Runs on success, failure and cancel
     protected override void OnEnd()
     {
-        SetPrompt(false);
+        if (dropZone != null)
+        {
+            dropZone.Delivered -= OnDelivered;
+            dropZone.StopWatching();
+        }
+
+        if (money != null) Destroy(money); // delivered, or left behind after a timeout
+        money = null;
+
         if (highlight != null) highlight.SetActive(false);
-    }
-
-    protected override void OnFailed()
-    {
-        // custom stuff first
-        base.OnFailed();
-    }
-
-    void SetPrompt(bool on)
-    {
-        if (prompt != null && prompt.activeSelf != on)
-            prompt.SetActive(on);
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(Point.position, interactRange);
     }
 }

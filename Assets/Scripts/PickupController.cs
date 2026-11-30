@@ -51,6 +51,8 @@ public class PickupController : MonoBehaviour
     public bool holding;
     
     public Rigidbody Held => heldRB;
+    public event System.Action<Rigidbody> Grabbed;            // something was picked up
+    public event System.Action<Rigidbody, bool> Released;     // something was let go, bool = thrown
 
     private void Update()
     {
@@ -136,6 +138,8 @@ public class PickupController : MonoBehaviour
         if (playerCollider != null)
             foreach (var c in heldColliders)
                 Physics.IgnoreCollision(c, playerCollider, true);
+        
+        Grabbed?.Invoke(rb);
     }
 
     private void MoveHeld()
@@ -167,6 +171,7 @@ public class PickupController : MonoBehaviour
 
     private void Drop(bool throwIt)
     {
+        Rigidbody dropped = heldRB;
         heldRB.useGravity = true;
         heldRB.linearDamping = 0f;
         heldRB.angularDamping = 0.05f;
@@ -187,5 +192,6 @@ public class PickupController : MonoBehaviour
                 if (c != null) Physics.IgnoreCollision(c, playerCollider, false);
 
         heldRB = null;
+        Released?.Invoke(dropped, throwIt);   // after the velocities are set, so listeners see the final state
     }
 }
