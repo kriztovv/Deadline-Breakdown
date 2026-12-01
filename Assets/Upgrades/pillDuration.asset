@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
   displayName: Endurance
   description: Increases the every pill's effect duration.
-  icon: {fileID: 0}
+  icon: {fileID: -4518729102112693255, guid: 6126e9028887e7743aa641f1001e7cde, type: 3}
   statKey: pillDuration
   add: 20
   multiply: 1

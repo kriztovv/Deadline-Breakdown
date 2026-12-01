@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
   displayName: Pillage
   description: Makes pills spawn faster around your room.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 98a66278860401546a18885472db5df8, type: 3}
   statKey: pillInterval
   add: 0
   multiply: 0.8

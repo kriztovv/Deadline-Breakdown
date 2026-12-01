@@ -40,6 +40,10 @@ public class PickupController : MonoBehaviour
     [Header("Rotation While Held")]
     [SerializeField] private float rotateSensitivity = 0.3f;
     [SerializeField] private bool resetRotationOnPickup = true;
+    
+    [Header("Doors")]
+    [SerializeField] private DoorInteractor doors;
+    [SerializeField] private Color doorHoverColor = new Color(1f, 0.85f, 0.2f, 1f);   // yellow
 
     private Quaternion userRotation = Quaternion.identity; // rotation you add on top of the upright pose
     public bool IsRotating { get; private set; }
@@ -110,8 +114,12 @@ public class PickupController : MonoBehaviour
     {
         if (crosshair == null) return;
 
-        float targetSize = heldRB != null ? heldSize : (hoveredRB != null ? hoverSize : normalSize);
-        Color targetColor = hoveredRB != null || heldRB != null ? hoverColor : normalColor;
+        bool doorHover = doors != null && heldRB == null && doors.IsHovering;
+
+        float targetSize = heldRB != null ? heldSize : (hoveredRB != null || doorHover ? hoverSize : normalSize);
+        Color targetColor = hoveredRB != null || heldRB != null ? hoverColor
+            : doorHover ? doorHoverColor
+            : normalColor;
 
         float size = Mathf.Lerp(crosshair.sizeDelta.x, targetSize, crosshairLerp * Time.deltaTime);
         crosshair.sizeDelta = new Vector2(size, size);

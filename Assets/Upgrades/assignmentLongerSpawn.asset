@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
   displayName: Slowdive
   description: Slows the speed at which you get assignments.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 5373d0b470355fa40aad7e31c8e0a40c, type: 3}
   statKey: assignmentGap
   add: 10
   multiply: 1

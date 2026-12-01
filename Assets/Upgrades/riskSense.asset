@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
   displayName: Risk Assesment
   description: You know your pills man.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 517a21e56d9511745a7cedd98e264f55, type: 3}
   statKey: riskSense
   add: 1
   multiply: 1

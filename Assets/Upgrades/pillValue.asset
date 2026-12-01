@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
   displayName: Strongerizer
   description: Boosts the strength of pills.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 977162d09119c3341ab08f64a97d8d51, type: 3}
   statKey: pillValue
   add: 20
   multiply: 1

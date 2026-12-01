@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
   displayName: OD beast
   description: If you overdose. live once again. Can only be used once.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: e69a08dab2f90804880979af30ec4856, type: 3}
   statKey: extraLives
   add: 1
   multiply: 1
