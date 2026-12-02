@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
   displayName: Less Crunch
   description: Less assignments at a time!
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: fdc7421d5d635fb479142b276e504172, type: 3}
   statKey: maxAssignments
   add: -1
   multiply: 1

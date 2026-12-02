@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
   displayName: PillRaiser
   description: Raises the max amount of pills that can be spawned.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: febd5be2c31c99842b9a3128bbd2d915, type: 3}
   statKey: maxPills
   add: 2
   multiply: 1

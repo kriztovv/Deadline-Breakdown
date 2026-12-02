@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PillPackUpgrade
   displayName: PillPack
   description: Gives you additional pills, just turn around!
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8b4a2bad68f8aea4484b05a3b73a07ec, type: 3}
   sceneObjectKey: boosterpack

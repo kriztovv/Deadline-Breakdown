@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
   displayName: Keen Eyes
   description: Makes you way better at finding pills.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 9175521ba8066cd4f87477153c659ec0, type: 3}
   statKey: pillGlow
   add: 1
   multiply: 1

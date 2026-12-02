@@ -5312,6 +5312,7 @@ GameObject:
   - component: {fileID: 330585547}
   - component: {fileID: 330585548}
   - component: {fileID: 330585549}
+  - component: {fileID: 330585550}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5477,6 +5478,8 @@ MonoBehaviour:
   faceCamera: 1
   rotateSensitivity: 0.3
   resetRotationOnPickup: 1
+  doors: {fileID: 330585550}
+  doorHoverColor: {r: 1, g: 0.85, b: 0.2, a: 1}
   heldRB: {fileID: 0}
   holding: 0
 --- !u!114 &330585549
@@ -5498,6 +5501,29 @@ MonoBehaviour:
   startMusic: {fileID: 8300000, guid: 4773fc2ceb5bc1f83bd360bd9787bda0, type: 3}
   loopMusic: {fileID: 8300000, guid: 4773fc2ceb5bc1f83bd360bd9787bda0, type: 3}
   loopSource: {fileID: 297013539}
+--- !u!114 &330585550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7459bc436ea9f8f48adf452c1075bf4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorInteractor
+  cam: {fileID: 330585545}
+  pickup: {fileID: 330585548}
+  reach: 5
+  releaseDistance: 6
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  openableLayers:
+    serializedVersion: 2
+    m_Bits: 512
+  playerCollider: {fileID: 951720040}
 --- !u!1 &336702758
 GameObject:
   m_ObjectHideFlags: 0
