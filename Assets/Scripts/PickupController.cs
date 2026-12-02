@@ -14,6 +14,7 @@ public class PickupController : MonoBehaviour
     [SerializeField] private float pickupRange = 5f;
     [SerializeField] private float grabRadius = 0.15f;      // thickness of the ray
     [SerializeField] private LayerMask pickupMask = ~0;     // set to your pickup layer if you like
+    [SerializeField] private LayerMask interactableStaticMask = ~0; 
 
     [Header("Crosshair")]
     [SerializeField] private RectTransform crosshair;
@@ -23,6 +24,7 @@ public class PickupController : MonoBehaviour
     [SerializeField] private float heldSize = 12f;
     [SerializeField] private Color normalColor = new Color(1f, 1f, 1f, 0.6f);
     [SerializeField] private Color hoverColor = new Color(1f, 1f, 1f, 1f);
+    [SerializeField] private Color staticInteractableColor = new Color(1f, 1f, 1f, 1f);
     [SerializeField] private float crosshairLerp = 14f;
 
     [Header("Physics Parameters")]
@@ -52,6 +54,7 @@ public class PickupController : MonoBehaviour
     private Collider[] heldColliders;
     private float heldTimer;
     private Rigidbody hoveredRB;
+    private GameObject _hoveredStatic;
     public bool holding;
     
     public Rigidbody Held => heldRB;
@@ -62,11 +65,12 @@ public class PickupController : MonoBehaviour
     {
         if (Mouse.current == null) return;
 
-        hoveredRB = heldRB == null ? FindTarget() : null;
+        hoveredRB = heldRB == null ? FindTargetRb() : null;
+        _hoveredStatic = FindTargetStatic();
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            if (heldRB == null) TryPickup(hoveredRB);
+            if (heldRB == null) TryPickup(hoveredRB, _hoveredStatic);
             else Drop(false);
         }
 
@@ -94,13 +98,23 @@ public class PickupController : MonoBehaviour
     }
 
     // SphereCast is a "fat" raycast, so small objects are much easier to hit
-    private Rigidbody FindTarget()
+    private Rigidbody FindTargetRb()
     {
         if (Physics.SphereCast(transform.position, grabRadius, transform.forward,
                 out RaycastHit hit, pickupRange, pickupMask, QueryTriggerInteraction.Ignore))
         {
             Rigidbody rb = hit.collider.attachedRigidbody;
             if (rb != null && !rb.isKinematic) return rb;
+        }
+        return null;
+    }
+
+    private GameObject FindTargetStatic()
+    {
+        if (Physics.SphereCast(transform.position, grabRadius, transform.forward,
+                out RaycastHit hit, pickupRange, interactableStaticMask, QueryTriggerInteraction.Ignore))
+        {
+            return hit.transform.gameObject;
         }
         return null;
     }
@@ -116,10 +130,28 @@ public class PickupController : MonoBehaviour
 
         bool doorHover = doors != null && heldRB == null && doors.IsHovering;
 
-        float targetSize = heldRB != null ? heldSize : (hoveredRB != null || doorHover ? hoverSize : normalSize);
-        Color targetColor = hoveredRB != null || heldRB != null ? hoverColor
-            : doorHover ? doorHoverColor
-            : normalColor;
+        float targetSize = normalSize;
+        Color targetColor = normalColor;
+        
+        if (heldRB != null)
+        {
+            targetSize = heldSize;
+            targetColor = hoverColor;
+        } else if (_hoveredStatic != null)
+        {
+            targetColor = staticInteractableColor;
+            targetSize = hoverSize;
+        }
+        else if (hoveredRB != null)
+        {
+            targetSize = hoverSize;
+            targetColor = hoverColor;
+        }
+        else if (doorHover)
+        {
+            targetSize = hoverSize;
+            targetColor = doorHoverColor;
+        }
 
         float size = Mathf.Lerp(crosshair.sizeDelta.x, targetSize, crosshairLerp * Time.deltaTime);
         crosshair.sizeDelta = new Vector2(size, size);
@@ -128,9 +160,19 @@ public class PickupController : MonoBehaviour
             crosshairImage.color = Color.Lerp(crosshairImage.color, targetColor, crosshairLerp * Time.deltaTime);
     }
 
-    private void TryPickup(Rigidbody rb)
+    private void TryPickup(Rigidbody rb, GameObject staticInteractable)
     {
-        if (rb == null) return;
+        if (rb == null && staticInteractable == null) return;
+
+        if (staticInteractable != null)
+        {
+            Debug.Log("Static interactable: " + staticInteractable.name);
+            
+            
+            
+            return;
+        }
+        
         if (resetRotationOnPickup) userRotation = Quaternion.identity;
         
         heldRB = rb;

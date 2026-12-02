@@ -6368,7 +6368,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.857
+      value: 1.714
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6376,7 +6376,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.529
+      value: -6.011
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -50286,7 +50286,7 @@ GameObject:
   - component: {fileID: 1154374607556926153}
   - component: {fileID: 8482495507579949958}
   - component: {fileID: 8482495507579949959}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: MuffelF_Door_Low
   m_TagString: Untagged
   m_Icon: {fileID: 0}
