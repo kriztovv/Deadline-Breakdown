@@ -166,10 +166,8 @@ public class PickupController : MonoBehaviour
 
         if (staticInteractable != null)
         {
-            Debug.Log("Static interactable: " + staticInteractable.name);
-            
-            
-            
+            if (staticInteractable.TryGetComponent(out IRoomInteractable interactable))
+                interactable.Interact();
             return;
         }
         

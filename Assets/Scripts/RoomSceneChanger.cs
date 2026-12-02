@@ -135,6 +135,8 @@ public class RoomSceneChanger : MonoBehaviour
         load.allowSceneActivation = true;
         while (!load.isDone) yield return null;
 
+        //marker
+        
         Scene newRoom = SceneManager.GetSceneByName(nextName);
         SceneManager.SetActiveScene(newRoom);   // lighting settings and new objects follow the active scene
         CurrentRoom = newRoom;
