@@ -5483,8 +5483,8 @@ MonoBehaviour:
   hoverSize: 18
   heldSize: 12
   normalColor: {r: 1, g: 1, b: 1, a: 0.6}
-  hoverColor: {r: 0.1273585, g: 0.14652391, b: 1, a: 1}
-  staticInteractableColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 0.6643087, g: 1, b: 0.33490568, a: 1}
+  staticInteractableColor: {r: 0.9622642, g: 0.6725369, b: 0.37673548, a: 1}
   crosshairLerp: 14
   followSpeed: 30
   maxSpeed: 8
@@ -24589,8 +24589,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomSceneChanger
   roomScenes:
-  - RoomVisual
-  - RoomVisual2
+  - RoomVisualLate
+  - RoomVisual2Late
   autoChange: 1
   intervalRange: {x: 10, y: 15}
   unscaledTimer: 0

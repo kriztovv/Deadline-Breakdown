@@ -2606,7 +2606,7 @@ GameObject:
   - component: {fileID: 108341699}
   - component: {fileID: 108341701}
   - component: {fileID: 108341700}
-  m_Layer: 8
+  m_Layer: 6
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13312,7 +13312,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2734096456892374499, guid: f41ae4a9929876c42b7e400873e96a52, type: 3}
       propertyPath: m_Layer
-      value: 8
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
