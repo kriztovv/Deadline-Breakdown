@@ -1196,6 +1196,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a93410942fb59b4a95fb6e07b8b68dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KillZone
+  affectPills: 1
+  affectEaterEntities: 1
+  affectedLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  affectedTags: []
+  burnDelay: 0
+  skipHeldItems: 0
+  effectPrefab: {fileID: 0}
+  burnSound: {fileID: 0}
+  soundVolume: 0.6
+  onBurned:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!65 &65676563
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5460,6 +5474,9 @@ MonoBehaviour:
   pickupMask:
     serializedVersion: 2
     m_Bits: 64
+  interactableStaticMask:
+    serializedVersion: 2
+    m_Bits: 1024
   crosshair: {fileID: 2146234350}
   crosshairImage: {fileID: 2146234351}
   normalSize: 8
@@ -5467,6 +5484,7 @@ MonoBehaviour:
   heldSize: 12
   normalColor: {r: 1, g: 1, b: 1, a: 0.6}
   hoverColor: {r: 0.1273585, g: 0.14652391, b: 1, a: 1}
+  staticInteractableColor: {r: 1, g: 1, b: 1, a: 1}
   crosshairLerp: 14
   followSpeed: 30
   maxSpeed: 8
@@ -24572,9 +24590,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomSceneChanger
   roomScenes:
   - RoomVisual
-  - TestVisual
-  autoChange: 0
-  intervalRange: {x: 30, y: 90}
+  - RoomVisual2
+  autoChange: 1
+  intervalRange: {x: 10, y: 15}
   unscaledTimer: 0
 --- !u!4 &1935377581
 Transform:

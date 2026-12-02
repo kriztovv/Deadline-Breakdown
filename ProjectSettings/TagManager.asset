@@ -11,6 +11,7 @@ TagManager:
   - pickup
   - menu
   - RoomActionManager
+  - Burnable
   layers:
   - Default
   - TransparentFX
