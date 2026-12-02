@@ -214,18 +214,22 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   groundCheckMargin: 0.5
-  spawnSound: {fileID: 0}
+  spawnSound: {fileID: 8300000, guid: b659834ebb77a227db7e9e61fd12f01b, type: 3}
   spawnVolume: 0.6
-  moveSound: {fileID: 0}
+  moveSound: {fileID: 8300000, guid: 97d3a14ab312740bfab66f792f8b2336, type: 3}
   moveVolume: 0.3
   moveSoundInterval: 0.35
-  lungeSound: {fileID: 0}
+  lungeSound: {fileID: 8300000, guid: 43c429448061b4841be9be132433ec27, type: 3}
   lungeVolume: 0.7
   windUpSound: {fileID: 0}
   windUpVolume: 0.7
-  explodeSound: {fileID: 0}
-  explodeVolume: 1
-  thrownSound: {fileID: 0}
+  explodeSound: {fileID: 8300000, guid: 1e50ef1fd22151e3ab9ece30a3558e5e, type: 3}
+  explodeVolume: 0.7
+  thrownSound: {fileID: 8300000, guid: 8596cb19b734a00b88e8789eefb4e412, type: 3}
   thrownVolume: 0.7
-  eatSound: {fileID: 0}
-  eatVolume: 0.8
+  eatSound: {fileID: 8300000, guid: c750dcb5c5fa42abdba087a7cb141b4a, type: 3}
+  eatVolume: 1
+  useNavMesh: 1
+  repathInterval: 0.5
+  cornerReachDistance: 0.4
+  navSnapDistance: 1.5
