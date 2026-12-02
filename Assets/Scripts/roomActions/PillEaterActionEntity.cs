@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using Unity.AI.Navigation;
 
 // One entity of the PillEaters event: walks to a random pill, eats it, winds up and explodes.
 // Needs a non-kinematic Rigidbody and a solid Collider (on a layer the pickup mask includes). The model should face +Z.
@@ -12,6 +13,10 @@ public class PillEaterActionEntity : MonoBehaviour
     [SerializeField] private float moveSpeed = 2.5f;
     [SerializeField] private float acceleration = 20f;
     [SerializeField] private float turnSpeed = 8f;
+    [SerializeField] private bool requireNavMesh;              // true = never walk in a straight line, it stands still without a path (and lunges when stuck)
+    [SerializeField] private bool debugNavMesh;                // logs why a path wasn't found
+
+    private int _agentTypeID;
 
     [Header("Lunge (jumps at a pill on another level, or when stuck)")]
     [SerializeField] private float lungeRange = 2.5f;        // horizontal distance at which it jumps if the pill is on another level
@@ -99,36 +104,56 @@ public class PillEaterActionEntity : MonoBehaviour
     private float _moveSoundTimer;
 
     // The point to walk toward: the next corner of a NavMesh path, or the pill itself when there's no path
-    private Vector3 WalkTarget(Vector3 pillPos)
+    private NavMeshQueryFilter NavFilter()
+{
+    return new NavMeshQueryFilter { agentTypeID = _agentTypeID, areaMask = NavMesh.AllAreas };
+}
+
+// Nearest NavMesh point, with a second, wider try
+private bool Snap(Vector3 pos, out Vector3 result)
+{
+    NavMeshQueryFilter filter = NavFilter();
+    if (NavMesh.SamplePosition(pos, out NavMeshHit hit, navSnapDistance, filter)) { result = hit.position; return true; }
+    if (NavMesh.SamplePosition(pos, out hit, navSnapDistance * 4f, filter)) { result = hit.position; return true; }
+    result = pos;
+    return false;
+}
+
+// The point to walk toward: the next corner of a NavMesh path
+private Vector3 WalkTarget(Vector3 pillPos)
+{
+    if (!useNavMesh) return pillPos;
+
+    _repathTimer -= Time.fixedDeltaTime;
+    if (_repathTimer <= 0f)
     {
-        if (!useNavMesh) return pillPos;
+        _repathTimer = repathInterval;
 
-        _repathTimer -= Time.fixedDeltaTime;
-        if (_repathTimer <= 0f)
-        {
-            _repathTimer = repathInterval;
-            _corners = null;
+        Vector3 feet = _rb.position;
+        if (_col != null) feet.y = _col.bounds.min.y;   // sample from the feet, not the center of the body
 
-            if (NavMesh.SamplePosition(_rb.position, out NavMeshHit from, navSnapDistance, NavMesh.AllAreas) &&
-                NavMesh.SamplePosition(pillPos, out NavMeshHit to, navSnapDistance, NavMesh.AllAreas) &&
-                NavMesh.CalculatePath(from.position, to.position, NavMesh.AllAreas, _path) &&
-                _path.status != NavMeshPathStatus.PathInvalid)
-            {
-                _corners = _path.corners;   // read once, the property allocates
-            }
-        }
+        string fail = null;
+        if (!Snap(feet, out Vector3 from)) fail = "the entity is not near the NavMesh";
+        else if (!Snap(pillPos, out Vector3 to)) fail = "the pill is not near the NavMesh";
+        else if (!NavMesh.CalculatePath(from, to, NavFilter(), _path) || _path.status == NavMeshPathStatus.PathInvalid)
+            fail = "no path between the two points";
+        else _corners = _path.corners;   // partial paths count, they lead to the closest reachable point
 
-        if (_corners == null) return pillPos;   // no path: straight line, like before
+        if (fail != null && debugNavMesh) Debug.Log("PillEater NavMesh: " + fail, this);
+        // on a failure the last good path is kept
+    }
 
-        // the first corner not reached yet (corner 0 is where the path starts)
-        for (int i = 1; i < _corners.Length; i++)
-        {
-            Vector3 d = _corners[i] - _rb.position;
-            d.y = 0f;
-            if (d.magnitude > cornerReachDistance) return _corners[i];
-        }
+    if (_corners == null) return requireNavMesh ? _rb.position : pillPos;
 
-        return pillPos;   // past the last corner: the final approach is straight
+    // the first corner not reached yet (corner 0 is where the path starts)
+    for (int i = 1; i < _corners.Length; i++)
+    {
+        Vector3 d = _corners[i] - _rb.position;
+        d.y = 0f;
+        if (d.magnitude > cornerReachDistance) return _corners[i];
+    }
+
+    return pillPos;   // past the last corner: the final approach is straight
     }
     
     private bool TryEatNearby()
@@ -143,6 +168,8 @@ public class PillEaterActionEntity : MonoBehaviour
     private void Awake()
     {
         _path = new NavMeshPath();
+        NavMeshSurface surface = FindFirstObjectByType<NavMeshSurface>();
+        _agentTypeID = surface != null ? surface.agentTypeID : 0;   // the same agent type the room was baked for
         _rb = GetComponent<Rigidbody>();
         foreach (Collider c in GetComponentsInChildren<Collider>())
         {
@@ -366,6 +393,14 @@ public class PillEaterActionEntity : MonoBehaviour
         _rb.angularVelocity = Vector3.up * spin;
     }
 
+    private void OnDrawGizmosSelected()
+    {
+        if (_corners == null) return;
+        Gizmos.color = Color.cyan;
+        for (int i = 0; i < _corners.Length - 1; i++)
+            Gizmos.DrawLine(_corners[i], _corners[i + 1]);
+    }
+    
     private void Explode()
     {
         if (_exploded) return;
