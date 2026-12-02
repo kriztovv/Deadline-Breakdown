@@ -29,7 +29,7 @@ public class PillEater : MonoBehaviour
         var play = GameObject.Find("play");   // once, at start, and no try/catch
         if (play != null) _mainMenuScript = play.GetComponent<mainMenuCanLeftClick>();
     }
-
+    
     private static void Timed(string label, Action action)
     {
         var sw = System.Diagnostics.Stopwatch.StartNew();

@@ -5172,7 +5172,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02c404f4b3613b84d8988b8b2d1a65ba, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PillSpawnPoints
   spawnPointName: pillBottleSpawn
 --- !u!1 &229307627
@@ -22739,6 +22739,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 890574634}
   m_Mesh: {fileID: 5042180944995730664, guid: b0f37591ba6f76f4a968821752ec01ea, type: 3}
+--- !u!1 &903371737
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 903371738}
+  m_Layer: 0
+  m_Name: waterLevel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &903371738
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903371737}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.19205, y: -1.75, z: -9.5783}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &912004990
 GameObject:
   m_ObjectHideFlags: 0
@@ -24438,7 +24469,7 @@ Transform:
   m_GameObject: {fileID: 996470136}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.3, y: -5.12, z: -0.37}
+  m_LocalPosition: {x: 2.3, y: -5.51, z: -0.37}
   m_LocalScale: {x: 20, y: 10, z: 30}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33984,7 +34015,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 905012261009ca2478c5deed1c46f625, type: 3}
       propertyPath: m_Layer
-      value: 8
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1338170013751801340, guid: 905012261009ca2478c5deed1c46f625, type: 3}
       propertyPath: m_Layer
@@ -34016,13 +34047,13 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 905012261009ca2478c5deed1c46f625, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1452992088}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 905012261009ca2478c5deed1c46f625, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1452992089}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 905012261009ca2478c5deed1c46f625, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1452992088}
-    - targetCorrespondingSourceObject: {fileID: 8188444376605826993, guid: 905012261009ca2478c5deed1c46f625, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1452992087}
+      addedObject: {fileID: 1452992092}
     - targetCorrespondingSourceObject: {fileID: -4479005798017055554, guid: 905012261009ca2478c5deed1c46f625, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1452992086}
@@ -34059,11 +34090,6 @@ GameObject:
 --- !u!1 &1452992081 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4479005798017055554, guid: 905012261009ca2478c5deed1c46f625, type: 3}
-  m_PrefabInstance: {fileID: 1452992076}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1452992082 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8188444376605826993, guid: 905012261009ca2478c5deed1c46f625, type: 3}
   m_PrefabInstance: {fileID: 1452992076}
   m_PrefabAsset: {fileID: 0}
 --- !u!23 &1452992083 stripped
@@ -34120,27 +34146,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3288194047611950038, guid: 905012261009ca2478c5deed1c46f625, type: 3}
---- !u!65 &1452992087
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1452992082}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.0123394, y: 0.0019808796, z: 0.009329605}
-  m_Center: {x: 0.0006060679, y: 0.00032541985, z: 0.004699655}
 --- !u!114 &1452992088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34166,18 +34171,62 @@ MonoBehaviour:
   m_GameObject: {fileID: 1452992084}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 133fe5eba93e30d65b22df98efaefc1e, type: 3}
+  m_Script: {fileID: 11500000, guid: 2301b2a369e4177cabc42ebf26fc56b6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RadiatorAction
-  title: Radiator
-  description: Steam pressure high
-  timeLimit: 60
+  m_EditorClassIdentifier: Assembly-CSharp::OverflowAction
+  title: Overflow
+  description: Your radiator's water broke! Fix it or your computer will short out
+  timeLimit: 30
   weight: 1
-  player: {fileID: 0}
-  doorPoint: {fileID: 1452992077}
-  prompt: {fileID: 0}
+  water: {fileID: 996470139}
+  topPoint: {fileID: 903371738}
+  riseCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  drainDuration: 1
   highlight: {fileID: 1452992088}
-  interactRange: 2.5
+--- !u!65 &1452992092
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452992084}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.012595346, y: 0.010250071, z: 0.0015535018}
+  m_Center: {x: 0.00075758976, y: -0.0043793125, z: 0.00031898724}
 --- !u!1 &1453313373
 GameObject:
   m_ObjectHideFlags: 0
@@ -51714,4 +51763,4 @@ SceneRoots:
   - {fileID: 1085168789}
   - {fileID: 1593138629}
   - {fileID: 996470139}
-  - {fileID: 1988993094}
+  - {fileID: 903371738}
