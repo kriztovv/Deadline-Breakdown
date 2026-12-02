@@ -21,6 +21,8 @@ public class RoomSceneChanger : MonoBehaviour
     [Tooltip("Off: the timer follows game time, so slowed time slows it too.")]
     [SerializeField] bool unscaledTimer = false;
 
+    public bool running = false;
+
     /// <summary>Set to false to pause room changes (e.g. in your death sequence, or during a cutscene).</summary>
     public bool AllowChanges { get; set; } = true;
 
@@ -58,7 +60,7 @@ public class RoomSceneChanger : MonoBehaviour
 
     void Update()
     {
-        if (!autoChange || !AllowChanges || IsChanging) return;
+        if (!autoChange || !AllowChanges || IsChanging || !running) return;
 
         // Wait until a listed room scene has actually loaded; warn once if it never does.
         if (!CurrentRoom.IsValid())

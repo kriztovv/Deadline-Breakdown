@@ -43,6 +43,7 @@ public class molecule : MonoBehaviour
     
     private void Awake()
     {
+        gravityTarget = GameObject.Find("minigameController").transform;
         _rb = GetComponent<Rigidbody2D>();
         if (_rb != null) _rb.gravityScale = 0f;   // built-in gravity off, we apply our own
         else Debug.LogWarning("molecule: no Rigidbody2D found on this object", this);
@@ -60,11 +61,11 @@ public class molecule : MonoBehaviour
         _filter.SetLayerMask(neighbourLayers);
         _filter.useTriggers = true;   // the neighbours' colliders may be triggers too
 
-        if (tintSprite)
-        {
-            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
-            if (sr != null) sr.color = moleculeColor;
-        }
+        // if (tintSprite)
+        // {
+        //     SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+        //     if (sr != null) sr.color = moleculeColor;
+        // }
     }
 
     // Starts the chain reaction from this molecule
