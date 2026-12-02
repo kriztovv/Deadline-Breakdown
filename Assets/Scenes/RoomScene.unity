@@ -8503,8 +8503,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58d688e47aa0571b58ede062d5f7d6e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomActionManager
-  minDelay: 30
-  maxDelay: 120
+  minDelay: 5
+  maxDelay: 10
   perActionCooldown: 1
   maxConcurrent: 47
   actions: []
