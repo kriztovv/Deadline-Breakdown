@@ -843,7 +843,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f19988fb1d808e4d873bfd689da06e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinigameNote
-  notePrefab: {fileID: 6186300788207306205, guid: 0b94361100b60a9499a41a9d15c6e8d8, type: 3}
+  notePrefab: {fileID: 6186300788207306205, guid: 98d883dcca7ea1f4c8ec01e5b5254f8f, type: 3}
 --- !u!4 &612776893
 Transform:
   m_ObjectHideFlags: 0

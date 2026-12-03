@@ -16,7 +16,15 @@ public class KillZone : MonoBehaviour
     [SerializeField] private bool affectEaterEntities = true;
     [SerializeField] private LayerMask affectedLayers;           // e.g. Pickupable; leave on Nothing to ignore layers
     [SerializeField] private List<TagRule> affectedTags = new List<TagRule>();
-
+    
+    [Header("Furnace settings")]
+    [SerializeField] private bool isFurnaceKillzone;
+    [SerializeField] private FurnaceAction furnace;
+    [SerializeField] private GameObject arrowObject;
+    [SerializeField] private float angleAtEmpty = 110f;    // arrow Z rotation at 0
+    [SerializeField] private float angleAtMax = -110f;     // arrow Z rotation at the overheat value
+    private float _lastGaugeValue = float.NaN;
+    
     [Header("Timing")]
     [SerializeField, Min(0f)] private float burnDelay = 0f;      // seconds an object must stay inside; 0 = instant
     [SerializeField] private bool skipHeldItems = false;         // don't burn what the player is holding
@@ -27,6 +35,10 @@ public class KillZone : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float soundVolume = 0.6f;
     [SerializeField] private UnityEvent onBurned;
 
+    [SerializeField] private float arrowSmoothTime = 0.3f;   // roughly how long the arrow takes to catch up
+    private float _arrowAngle, _arrowVelocity;
+    private bool _arrowReady;
+    
     private class Entry { public int colliders; public float timer; }
 
     private readonly Dictionary<Rigidbody, Entry> _inside = new Dictionary<Rigidbody, Entry>();
@@ -47,7 +59,7 @@ public class KillZone : MonoBehaviour
         _inside[rb] = new Entry { colliders = 1, timer = 0f };
         if (burnDelay <= 0f) Burn(rb);
     }
-
+    
     private void OnTriggerExit(Collider other)
     {
         Rigidbody rb = other.attachedRigidbody;
@@ -60,6 +72,7 @@ public class KillZone : MonoBehaviour
 
     private void Update()
     {
+        if (isFurnaceKillzone) UpdateFurnaceGauge();
         if (_inside.Count == 0) return;
 
         _toBurn.Clear();
@@ -80,8 +93,27 @@ public class KillZone : MonoBehaviour
         foreach (Rigidbody rb in _toBurn) Burn(rb);
     }
 
+    private void UpdateFurnaceGauge()
+    {
+        if (furnace == null)
+        {
+            furnace = FindFirstObjectByType<FurnaceAction>();
+            if (furnace == null) return;
+        }
+        if (arrowObject == null) return;
+
+        float t = Mathf.Clamp01(furnace.FuelTimeLeft / furnace.OverheatValue);
+        float target = Mathf.Lerp(angleAtEmpty, angleAtMax, t);
+
+        if (!_arrowReady) { _arrowAngle = target; _arrowReady = true; }   // first frame: start in place, no sweep from 0
+        _arrowAngle = Mathf.SmoothDamp(_arrowAngle, target, ref _arrowVelocity, arrowSmoothTime);   // not SmoothDampAngle: the range 110 to -110 must not take the short way through 180
+        arrowObject.transform.localRotation = Quaternion.Euler(0f, 0f, _arrowAngle);
+    }
+    
     private bool ShouldAffect(Rigidbody rb, GameObject collider)
     {
+        if (isFurnaceKillzone && rb.TryGetComponent(out FurnaceFuel _)) return true;   // fuel is burned here
+
         if (affectPills && rb.TryGetComponent(out Pill _)) return true;
         if (affectEaterEntities && rb.TryGetComponent(out PillEaterActionEntity _)) return true;
 
@@ -111,6 +143,14 @@ public class KillZone : MonoBehaviour
     private void Burn(Rigidbody rb)
     {
         _inside.Remove(rb);
+
+        // fuel feeds the furnace
+        if (isFurnaceKillzone && rb.TryGetComponent(out FurnaceFuel fuel))
+        {
+            if (!fuel.TryConsume()) return;   // another collider of this object already burned it
+            if (furnace == null) furnace = FindFirstObjectByType<FurnaceAction>();
+            if (furnace != null) furnace.Burn(fuel.BurnValue);
+        }
 
         // let go of it first if the player is holding it, so the pickup script doesn't keep a dead reference
         if (_pickup == null) _pickup = FindFirstObjectByType<PickupController>();

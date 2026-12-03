@@ -287,6 +287,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e00a92a64973448428a0c782e25c0c7b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1830656329933083664}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e00a92a64973448428a0c782e25c0c7b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8207443955825122668}
   m_SourcePrefab: {fileID: 100100000, guid: e00a92a64973448428a0c782e25c0c7b, type: 3}
 --- !u!1 &4251259593203105271 stripped
 GameObject:
@@ -356,12 +359,19 @@ MonoBehaviour:
   moveSpeed: 1.5
   acceleration: 20
   turnSpeed: 8
+  requireNavMesh: 0
+  debugNavMesh: 0
   lungeRange: 3
   heightTolerance: 0.4
-  lungeArcHeight: 1.5
+  lungeArcHeight: 1
   maxLungeHeight: 10
   maxLungeSpeed: 20
   lungeCooldown: 3
+  chargeTime: 0.6
+  minLungeDistance: 0.8
+  backOffDistance: 2
+  backOffMaxTime: 1.5
+  backOffSpeedMultiplier: 1
   stuckCheckTime: 1.2
   stuckMinMove: 0.3
   eatDistance: 1
@@ -369,7 +379,7 @@ MonoBehaviour:
   spinStart: 360
   spinEnd: 3600
   stunTime: 3
-  rightingSpeed: 240
+  rightingSpeed: 360
   uprightAngle: 10
   settleSpeed: 0.3
   recoverTimeout: 8
@@ -380,6 +390,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   groundCheckMargin: 0.5
+  groundCheckSpread: 0.6
+  restGroundTime: 0.3
   spawnSound: {fileID: 8300000, guid: 5f6983efae83f72ce8ad09c16e8434f4, type: 3}
   spawnVolume: 0.6
   moveSound: {fileID: 8300000, guid: af11e434c8dfba4ad9d62ce14f5b41a7, type: 3}
@@ -399,6 +411,22 @@ MonoBehaviour:
   repathInterval: 0.5
   cornerReachDistance: 0.4
   navSnapDistance: 1.5
+  offMeshHorizontal: 0.6
+  offMeshVertical: 0.6
+  walkStraightWhenOffMesh: 1
+--- !u!114 &8207443955825122668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4251259593203105271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 10
 --- !u!4 &4697947659720630238 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -644967731239837832, guid: e00a92a64973448428a0c782e25c0c7b, type: 3}

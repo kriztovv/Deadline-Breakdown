@@ -1364,6 +1364,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   affectedTags: []
+  isFurnaceKillzone: 0
+  furnace: {fileID: 0}
+  arrowObject: {fileID: 0}
+  angleAtEmpty: 110
+  angleAtMax: -110
   burnDelay: 0
   skipHeldItems: 0
   effectPrefab: {fileID: 0}
@@ -2131,6 +2136,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 134655832}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 134655834}
   m_SourcePrefab: {fileID: 100100000, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
 --- !u!4 &134655830 stripped
 Transform:
@@ -2190,6 +2198,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75.55556, y: 38.888893, z: 61.111122}
   m_Center: {x: 0, y: 0, z: -0.000061035156}
+--- !u!114 &134655834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 134655831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &136586890
 GameObject:
   m_ObjectHideFlags: 0
@@ -3981,6 +4002,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       insertIndex: -1
       addedObject: {fileID: 233525787}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 233525789}
     - targetCorrespondingSourceObject: {fileID: 1188256223936568184, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       insertIndex: -1
       addedObject: {fileID: 233525786}
@@ -4069,6 +4093,19 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &233525789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233525785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &234867130
 GameObject:
   m_ObjectHideFlags: 0
@@ -5623,8 +5660,8 @@ MonoBehaviour:
   atMonitor: 0
   realCamera: {fileID: 330585545}
   reservedKeys: 
-  flipU: 0
-  flipV: 0
+  monitorCollider: {fileID: 482090292}
+  edgeInsetPixels: 1
 --- !u!114 &313473853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6636,6 +6673,9 @@ MonoBehaviour:
   interactableStaticMask:
     serializedVersion: 2
     m_Bits: 1024
+  blockerMask:
+    serializedVersion: 2
+    m_Bits: 512
   crosshair: {fileID: 2146234350}
   crosshairImage: {fileID: 2146234351}
   normalSize: 8
@@ -8597,6 +8637,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 61b24d949dbfe1147bed7a2d6f4e3986, type: 3}
       insertIndex: -1
       addedObject: {fileID: 456048773}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 61b24d949dbfe1147bed7a2d6f4e3986, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 456048778}
   m_SourcePrefab: {fileID: 100100000, guid: 61b24d949dbfe1147bed7a2d6f4e3986, type: 3}
 --- !u!4 &456048771 stripped
 Transform:
@@ -8719,6 +8762,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.09435058, y: 0.096985094, z: 0.06707776}
   m_Center: {x: -0.003281566, y: 0.04781073, z: 0.061508343}
+--- !u!114 &456048778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456048772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 20
 --- !u!1 &459797094
 GameObject:
   m_ObjectHideFlags: 0
@@ -9024,6 +9080,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9040,6 +9100,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 479589803}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 479589809}
   m_SourcePrefab: {fileID: 100100000, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
 --- !u!4 &479589801 stripped
 Transform:
@@ -9141,6 +9204,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.57541984, y: 0.45575985, z: 0.6120062}
   m_Center: {x: -0.011180328, y: -0.016172566, z: 0.018082775}
+--- !u!114 &479589809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 479589802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 20
 --- !u!1 &482090291
 GameObject:
   m_ObjectHideFlags: 0
@@ -10346,6 +10422,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 57ab6491b746be44b9b7c91bcb9ca07b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 554899380}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 57ab6491b746be44b9b7c91bcb9ca07b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 554899382}
   m_SourcePrefab: {fileID: 100100000, guid: 57ab6491b746be44b9b7c91bcb9ca07b, type: 3}
 --- !u!4 &554899378 stripped
 Transform:
@@ -10405,6 +10484,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.001978867, y: 0.0030249993, z: 0.0005336897}
   m_Center: {x: -0.00009579378, y: 7.038224e-13, z: 0.000011812408}
+--- !u!114 &554899382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 554899379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 100
 --- !u!1001 &556860420
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11693,15 +11785,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133fe5eba93e30d65b22df98efaefc1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadiatorAction
-  title: Radiator
-  description: Steam pressure high
-  timeLimit: 60
-  weight: 1
-  player: {fileID: 1183843623}
-  doorPoint: {fileID: 632961431}
-  prompt: {fileID: 1236198564}
-  highlight: {fileID: 632961434}
-  interactRange: 2.5
 --- !u!1 &635274130
 GameObject:
   m_ObjectHideFlags: 0
@@ -15709,6 +15792,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 808070980}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 808070982}
   m_SourcePrefab: {fileID: 100100000, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
 --- !u!4 &808070978 stripped
 Transform:
@@ -15768,6 +15854,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75.55556, y: 38.888893, z: 61.11112}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &808070982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808070979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &808745558
 GameObject:
   m_ObjectHideFlags: 0
@@ -16034,6 +16133,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       insertIndex: -1
       addedObject: {fileID: 809303690}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 809303692}
   m_SourcePrefab: {fileID: 100100000, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
 --- !u!4 &809303688 stripped
 Transform:
@@ -16093,6 +16195,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 19.885721, y: 15.548949, z: 39.73949}
   m_Center: {x: 0.15248907, y: 7.274469, z: -9.608808}
+--- !u!114 &809303692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 809303689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &818320645
 GameObject:
   m_ObjectHideFlags: 0
@@ -16529,6 +16644,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 831623038}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 831623040}
   m_SourcePrefab: {fileID: 100100000, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
 --- !u!4 &831623036 stripped
 Transform:
@@ -16588,6 +16706,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75.55556, y: 38.888893, z: 61.111122}
   m_Center: {x: 0, y: 0, z: -0.000061035156}
+--- !u!114 &831623040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 831623037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &832129009
 GameObject:
   m_ObjectHideFlags: 0
@@ -19411,6 +19542,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     - target: {fileID: 1088619777609266644, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       propertyPath: m_LocalPosition.y
       value: 14.41
@@ -19433,6 +19568,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1040239068}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1040239070}
   m_SourcePrefab: {fileID: 100100000, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
 --- !u!4 &1040239066 stripped
 Transform:
@@ -19492,6 +19630,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 19.885721, y: 15.548949, z: 39.73949}
   m_Center: {x: 0.15248907, y: 7.274469, z: -9.608808}
+--- !u!114 &1040239070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1040239067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &1042866659
 GameObject:
   m_ObjectHideFlags: 0
@@ -19719,6 +19870,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1051521464}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1051521468}
   m_SourcePrefab: {fileID: 100100000, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
 --- !u!4 &1051521462 stripped
 Transform:
@@ -19820,6 +19974,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.57541984, y: 0.45575985, z: 0.6120062}
   m_Center: {x: -0.011180328, y: -0.016172566, z: 0.018082775}
+--- !u!114 &1051521468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051521463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 20
 --- !u!1 &1052168707
 GameObject:
   m_ObjectHideFlags: 0
@@ -25129,9 +25296,10 @@ GameObject:
   - component: {fileID: 1315395971}
   - component: {fileID: 1315395973}
   - component: {fileID: 1315395972}
+  - component: {fileID: 1315395974}
   m_Layer: 6
   m_Name: Plane
-  m_TagString: Untagged
+  m_TagString: Burnable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -25285,6 +25453,19 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.01000917, y: 1.0147936, z: -0.38026717}
     m_Extent: {x: 1.6567224, y: 2.6336796, z: 1.3324757}
   m_DirtyAABB: 0
+--- !u!114 &1315395974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1315395970}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 20
 --- !u!1 &1316940003 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8391222552659086748, guid: fc5ba34d51fe42842872e789d7a45135, type: 3}
@@ -27440,6 +27621,7 @@ GameObject:
   - component: {fileID: 1411443661}
   - component: {fileID: 1411443663}
   - component: {fileID: 1411443662}
+  - component: {fileID: 1411443664}
   m_Layer: 0
   m_Name: Plane
   m_TagString: Untagged
@@ -27596,6 +27778,19 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.01000917, y: 1.0147936, z: -0.38026717}
     m_Extent: {x: 1.6567224, y: 2.6336796, z: 1.3324757}
   m_DirtyAABB: 0
+--- !u!114 &1411443664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411443660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 20
 --- !u!1 &1412743571
 GameObject:
   m_ObjectHideFlags: 0
@@ -29823,6 +30018,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1557553950}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1557553952}
   m_SourcePrefab: {fileID: 100100000, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
 --- !u!4 &1557553948 stripped
 Transform:
@@ -29882,6 +30080,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75.55556, y: 38.888893, z: 61.11112}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1557553952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557553949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &1560749638
 GameObject:
   m_ObjectHideFlags: 0
@@ -31108,6 +31319,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -31118,6 +31333,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1658279255}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1658279259}
   m_SourcePrefab: {fileID: 100100000, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
 --- !u!4 &1658279253 stripped
 Transform:
@@ -31177,6 +31395,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75.55556, y: 38.888893, z: 61.11112}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1658279259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658279254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1001 &1663827714
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32165,6 +32396,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32175,6 +32410,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1736410313}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1736410317}
   m_SourcePrefab: {fileID: 100100000, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
 --- !u!4 &1736410311 stripped
 Transform:
@@ -32234,6 +32472,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75.55556, y: 38.888893, z: 61.111122}
   m_Center: {x: 0, y: 0, z: -0.000061035156}
+--- !u!114 &1736410317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1736410312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &1738428819
 GameObject:
   m_ObjectHideFlags: 0
@@ -32511,6 +32762,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32521,6 +32776,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1747199200}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1747199204}
   m_SourcePrefab: {fileID: 100100000, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
 --- !u!4 &1747199198 stripped
 Transform:
@@ -32580,6 +32838,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75.55555, y: 38.88889, z: 61.11112}
   m_Center: {x: 0, y: -0.000061035156, z: -0.000061035156}
+--- !u!114 &1747199204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747199199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &1749905158
 GameObject:
   m_ObjectHideFlags: 0
@@ -33517,6 +33788,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 88cf7136f0d9cef40b2ae5cd825b3c6e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1850553350}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 88cf7136f0d9cef40b2ae5cd825b3c6e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1850553352}
   m_SourcePrefab: {fileID: 100100000, guid: 88cf7136f0d9cef40b2ae5cd825b3c6e, type: 3}
 --- !u!4 &1850553348 stripped
 Transform:
@@ -33576,6 +33850,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.30976036, y: 0.15514323, z: 0.14270775}
   m_Center: {x: 2.2468568e-17, y: -5.3379116e-17, z: 0.071353704}
+--- !u!114 &1850553352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850553349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &1855747652
 GameObject:
   m_ObjectHideFlags: 0
@@ -33870,6 +34157,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 88cf7136f0d9cef40b2ae5cd825b3c6e, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -33880,6 +34171,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 88cf7136f0d9cef40b2ae5cd825b3c6e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1897912697}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 88cf7136f0d9cef40b2ae5cd825b3c6e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1897912701}
   m_SourcePrefab: {fileID: 100100000, guid: 88cf7136f0d9cef40b2ae5cd825b3c6e, type: 3}
 --- !u!4 &1897912695 stripped
 Transform:
@@ -33939,6 +34233,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.30976036, y: 0.15514323, z: 0.14270775}
   m_Center: {x: 2.2468568e-17, y: -5.3379116e-17, z: 0.071353704}
+--- !u!114 &1897912701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1897912696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &1900349558
 GameObject:
   m_ObjectHideFlags: 0
@@ -34195,6 +34502,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     - target: {fileID: 1088619777609266644, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       propertyPath: m_LocalPosition.y
       value: 14.41
@@ -34217,6 +34528,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1923344521}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1923344526}
     - targetCorrespondingSourceObject: {fileID: 1188256223936568184, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1923344520}
@@ -34305,6 +34619,19 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1923344526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1923344519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &1923347250
 GameObject:
   m_ObjectHideFlags: 0
@@ -34614,9 +34941,10 @@ MonoBehaviour:
   roomScenes:
   - RoomVisual
   - RoomVisual2
-  autoChange: 1
+  autoChange: 0
   intervalRange: {x: 10, y: 15}
   unscaledTimer: 0
+  running: 0
 --- !u!4 &1935377581
 Transform:
   m_ObjectHideFlags: 0

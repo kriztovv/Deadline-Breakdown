@@ -50,7 +50,6 @@ public class investit : minigameController
     private void BeginGame()
     {
         _running = true;
-        _endRoutine = StartCoroutine(End(gameTime));
         _spawner.enabled = true;
     }
 
@@ -74,7 +73,7 @@ public class investit : minigameController
         UpdateBar();
 
         // reached early: no need to wait for the timer
-        if (requiredMoney > 0 && collectedMoney >= requiredMoney) Finish();
+        if ((requiredMoney > 0 && collectedMoney >= requiredMoney) || _elapsed >= gameTime) _endRoutine = StartCoroutine(Finish());
     }
 
     private void InitBar()
@@ -109,21 +108,16 @@ public class investit : minigameController
         moneyCounterText.text = collectedMoney.ToString() + "/" + requiredMoney.ToString();
     }
 
-    private IEnumerator End(float timer)
+    // Grades and closes the minigame, once (from the timer or from reaching the required amount)
+    private IEnumerator Finish()
     {
-        yield return new WaitForSeconds(timer - 3);
+        if (_ended) StopCoroutine(_endRoutine);
+     
         _spawner.enabled = false;
         yield return new WaitForSeconds(2);
-        Finish();
-    }
-
-    // Grades and closes the minigame, once (from the timer or from reaching the required amount)
-    private void Finish()
-    {
-        if (_ended) return;
+        
         _ended = true;
         _running = false;
-        if (_endRoutine != null) StopCoroutine(_endRoutine);
         _spawner.enabled = false;
 
         // ANIMATION: success feedback, if an early finish should wait a moment before closing
