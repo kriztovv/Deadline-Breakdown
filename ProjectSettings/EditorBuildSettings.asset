@@ -41,17 +41,20 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/geography.unity
     guid: fc94f5ec79a34fa309dd156fa65a8f65
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TestVisual.unity
     guid: ad20ea2e8b2322e7c819afcf4ad9f2dc
   - enabled: 1
     path: Assets/Scenes/RoomVisual2.unity
     guid: ea9e36ffb4f7d4c998726082c7a3b908
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/RoomVisual2Late.unity
     guid: 4ef33010f33e3304ca5487cc5c180233
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/RoomVisualLate.unity
     guid: 46cb25f1346a1bd4680c1e1f08149b98
+  - enabled: 1
+    path: Assets/Scenes/RoomVisual3.unity
+    guid: 2406a16cd75afdf8d81e8370c177b17d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
