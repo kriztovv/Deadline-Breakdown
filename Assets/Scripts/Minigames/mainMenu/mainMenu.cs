@@ -14,14 +14,14 @@ public class mainMenu : minigameController
     public void Awake()
     {
         sceneController = FindFirstObjectByType<sceneController>();
-        int start = Random.Range(1, 3);
+        int start = Random.Range(1, 4);
         if (randomizer == true)
         {
             sceneController.StartMinigame("RoomVisual" + start);
         }
         else
         {
-            sceneController.StartMinigame("RoomVisual1");
+            sceneController.StartMinigame("RoomVisual2");
         }
         
     }
