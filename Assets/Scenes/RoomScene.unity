@@ -1377,6 +1377,7 @@ MonoBehaviour:
   onBurned:
     m_PersistentCalls:
       m_Calls: []
+  arrowSmoothTime: 0.3
 --- !u!65 &65676563
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10462,7 +10463,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
-  m_CollisionDetection: 1
+  m_CollisionDetection: 0
 --- !u!65 &554899381
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -34973,7 +34974,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomItemSets
   sets:
-  - roomSceneName: RoomVisual
+  - roomSceneName: RoomVisual1
     items: {fileID: 1145829809}
   - roomSceneName: RoomVisual2
     items: {fileID: 1761640340}

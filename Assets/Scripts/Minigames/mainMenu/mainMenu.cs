@@ -4,6 +4,7 @@ public class mainMenu : minigameController
 {
     [SerializeField] private float recoverTime = 1f;
     [SerializeField] private GameObject luckyObj;
+    [SerializeField] private bool randomizer;
     private bool _wasHeld;
     private float _pausedUntil;
     private Rigidbody2D _rb;
@@ -13,7 +14,16 @@ public class mainMenu : minigameController
     public void Awake()
     {
         sceneController = FindFirstObjectByType<sceneController>();
-        sceneController.StartMinigame("RoomVisual2");
+        int start = Random.Range(1, 3);
+        if (randomizer == true)
+        {
+            sceneController.StartMinigame("RoomVisual" + start);
+        }
+        else
+        {
+            sceneController.StartMinigame("RoomVisual1");
+        }
+        
     }
 
     protected override void MgStart()
