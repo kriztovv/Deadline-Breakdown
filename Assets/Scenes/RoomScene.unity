@@ -5660,8 +5660,8 @@ MonoBehaviour:
   atMonitor: 0
   realCamera: {fileID: 330585545}
   reservedKeys: 
-  flipU: 0
-  flipV: 0
+  monitorCollider: {fileID: 482090292}
+  edgeInsetPixels: 1
 --- !u!114 &313473853
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -34258,7 +34258,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6d8887f5c8d9c44a39d55dc3473c59a7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.15
+      value: 4.137
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6d8887f5c8d9c44a39d55dc3473c59a7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -35871,11 +35871,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1796691398}
   m_SourcePrefab: {fileID: 100100000, guid: 905012261009ca2478c5deed1c46f625, type: 3}
---- !u!4 &1452992077 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 905012261009ca2478c5deed1c46f625, type: 3}
-  m_PrefabInstance: {fileID: 1452992076}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1452992078 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4473648026085507243, guid: 905012261009ca2478c5deed1c46f625, type: 3}
@@ -36005,15 +36000,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133fe5eba93e30d65b22df98efaefc1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadiatorAction
-  title: Radiator
-  description: Steam pressure high
-  timeLimit: 60
-  weight: 1
-  player: {fileID: 0}
-  doorPoint: {fileID: 1452992077}
-  prompt: {fileID: 0}
-  highlight: {fileID: 1452992088}
-  interactRange: 2.5
 --- !u!1 &1453313373
 GameObject:
   m_ObjectHideFlags: 0
@@ -40557,6 +40543,7 @@ MonoBehaviour:
   onBurned:
     m_PersistentCalls:
       m_Calls: []
+  arrowSmoothTime: 0.3
 --- !u!114 &1620620831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40576,6 +40563,8 @@ MonoBehaviour:
   fuelTimeRange: {x: 60, y: 90}
   lowFuelThreshold: 40
   overheatValue: 180
+  logPrefab: {fileID: 5011504741770171542, guid: 80735c966017770ce9c6118c850795cb, type: 3}
+  logSpawnPlace: {fileID: 1750014624}
   onOutOfFuel:
     m_PersistentCalls:
       m_Calls: []
@@ -45331,6 +45320,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1748779567}
   m_Mesh: {fileID: 650805507242756491, guid: b0f37591ba6f76f4a968821752ec01ea, type: 3}
+--- !u!1 &1750014624
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1750014625}
+  m_Layer: 0
+  m_Name: logSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1750014625
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1750014624}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.406, y: 7.321, z: 2.874}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1752503456
 GameObject:
   m_ObjectHideFlags: 0
@@ -55153,3 +55173,4 @@ SceneRoots:
   - {fileID: 2034351521}
   - {fileID: 538396970}
   - {fileID: 991681382}
+  - {fileID: 1750014625}

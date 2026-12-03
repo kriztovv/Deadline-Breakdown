@@ -13,7 +13,9 @@ public class FurnaceAction : RoomAction
     [SerializeField] private Vector2 fuelTimeRange = new Vector2(60f, 90f);   // the value at the start of a game, random in this range
     [SerializeField] private float lowFuelThreshold = 40f;                    // at or below this the low fuel action starts
     [SerializeField] private float overheatValue = 180f;                      // reaching this is a game over
-
+    [SerializeField] private GameObject logPrefab;
+    [SerializeField] private GameObject logSpawnPlace;
+    
     [Header("Game over (hook the game over up here)")]
     [SerializeField] private UnityEvent onOutOfFuel;
     [SerializeField] private UnityEvent onOverheat;
@@ -32,9 +34,22 @@ public class FurnaceAction : RoomAction
     {
         if (TimeLimit > 0f)
             Debug.LogWarning("FurnaceAction: set the Time Limit to 0. The game over now comes from the fuel value reaching 0, not from the manager's timer", this);
-        // ANIMATION: the fire starts to die down
+        
+        if (!_finished) SpawnLog();
     }
 
+    private void SpawnLog()
+    {
+        if (logPrefab == null || logSpawnPlace == null)
+        {
+            Debug.LogWarning("FurnaceAction: assign the log prefab and the log spawn place", this);
+            return;
+        }
+
+        Transform place = logSpawnPlace.transform;
+        Instantiate(logPrefab, place.position, place.rotation, place);   // child of the spawn place, so it lands in the right scene
+    }
+    
     protected override void OnEnd()
     {
         // ANIMATION: the fire is back to normal

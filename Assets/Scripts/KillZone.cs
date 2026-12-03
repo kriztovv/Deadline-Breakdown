@@ -35,6 +35,10 @@ public class KillZone : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float soundVolume = 0.6f;
     [SerializeField] private UnityEvent onBurned;
 
+    [SerializeField] private float arrowSmoothTime = 0.3f;   // roughly how long the arrow takes to catch up
+    private float _arrowAngle, _arrowVelocity;
+    private bool _arrowReady;
+    
     private class Entry { public int colliders; public float timer; }
 
     private readonly Dictionary<Rigidbody, Entry> _inside = new Dictionary<Rigidbody, Entry>();
@@ -96,14 +100,14 @@ public class KillZone : MonoBehaviour
             furnace = FindFirstObjectByType<FurnaceAction>();
             if (furnace == null) return;
         }
-
-        float value = furnace.FuelTimeLeft;
-        if (Mathf.Approximately(value, _lastGaugeValue)) return;   // only when the value changed
-        _lastGaugeValue = value;
-
         if (arrowObject == null) return;
-        float t = Mathf.Clamp01(value / furnace.OverheatValue);
-        arrowObject.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(angleAtEmpty, angleAtMax, t));
+
+        float t = Mathf.Clamp01(furnace.FuelTimeLeft / furnace.OverheatValue);
+        float target = Mathf.Lerp(angleAtEmpty, angleAtMax, t);
+
+        if (!_arrowReady) { _arrowAngle = target; _arrowReady = true; }   // first frame: start in place, no sweep from 0
+        _arrowAngle = Mathf.SmoothDamp(_arrowAngle, target, ref _arrowVelocity, arrowSmoothTime);   // not SmoothDampAngle: the range 110 to -110 must not take the short way through 180
+        arrowObject.transform.localRotation = Quaternion.Euler(0f, 0f, _arrowAngle);
     }
     
     private bool ShouldAffect(Rigidbody rb, GameObject collider)
