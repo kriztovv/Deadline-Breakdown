@@ -5403,6 +5403,7 @@ MonoBehaviour:
     option: 2
   recoverTime: 1
   luckyObj: {fileID: 1150539110}
+  randomizer: 1
 --- !u!1 &1989187151
 GameObject:
   m_ObjectHideFlags: 0

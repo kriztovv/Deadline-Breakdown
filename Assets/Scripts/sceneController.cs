@@ -12,7 +12,7 @@ public class sceneController : MonoBehaviour
 
     public void StartMinigame(string sceneName)
     {
-        bool keepLoaded = _currentGame == "monitor" ||  _currentGame == "RoomVisual2" || _currentGame == "RoomVisual";  // we dont gotta change ts anymore
+        bool keepLoaded = _currentGame == "monitor" ||  _currentGame == "RoomVisual2" || _currentGame == "RoomVisual1";  // we dont gotta change ts anymore
         if (_currentGame != null && !keepLoaded) StopMinigame();
 
         _currentGame = sceneName;
