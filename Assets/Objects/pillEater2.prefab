@@ -287,6 +287,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e00a92a64973448428a0c782e25c0c7b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1830656329933083664}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e00a92a64973448428a0c782e25c0c7b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8207443955825122668}
   m_SourcePrefab: {fileID: 100100000, guid: e00a92a64973448428a0c782e25c0c7b, type: 3}
 --- !u!1 &4251259593203105271 stripped
 GameObject:
@@ -356,6 +359,8 @@ MonoBehaviour:
   moveSpeed: 1.5
   acceleration: 20
   turnSpeed: 8
+  requireNavMesh: 0
+  debugNavMesh: 0
   lungeRange: 3
   heightTolerance: 0.4
   lungeArcHeight: 1.5
@@ -399,6 +404,19 @@ MonoBehaviour:
   repathInterval: 0.5
   cornerReachDistance: 0.4
   navSnapDistance: 1.5
+--- !u!114 &8207443955825122668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4251259593203105271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 10
 --- !u!4 &4697947659720630238 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -644967731239837832, guid: e00a92a64973448428a0c782e25c0c7b, type: 3}
