@@ -1366,6 +1366,9 @@ MonoBehaviour:
   affectedTags: []
   isFurnaceKillzone: 0
   furnace: {fileID: 0}
+  arrowObject: {fileID: 0}
+  angleAtEmpty: 110
+  angleAtMax: -110
   burnDelay: 0
   skipHeldItems: 0
   effectPrefab: {fileID: 0}
@@ -34935,7 +34938,7 @@ MonoBehaviour:
   roomScenes:
   - RoomVisual
   - RoomVisual2
-  autoChange: 1
+  autoChange: 0
   intervalRange: {x: 10, y: 15}
   unscaledTimer: 0
   running: 0
