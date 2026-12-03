@@ -369,7 +369,7 @@ MonoBehaviour:
   lungeCooldown: 3
   chargeTime: 0.6
   minLungeDistance: 0.8
-  backOffDistance: 1.5
+  backOffDistance: 2
   backOffMaxTime: 1.5
   backOffSpeedMultiplier: 1
   stuckCheckTime: 1.2
