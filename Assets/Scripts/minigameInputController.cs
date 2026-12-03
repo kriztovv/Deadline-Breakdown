@@ -8,15 +8,23 @@ public class minigameInputController : MonoBehaviour
     [SerializeField] private Camera realCamera;
     [SerializeField] private KeyCode[] reservedKeys;
 
-    [Header("Cursor outside the monitor (assumes the built-in Quad)")]
-    [SerializeField] private bool flipU;
-    [SerializeField] private bool flipV;
+    [Header("Monitor")]
+    [Tooltip("Optional. Left empty, the collider of the object tagged \"Monitor\" is used. It must be a MeshCollider so the UV can be read")]
+    [SerializeField] private Collider monitorCollider;
+    [Tooltip("Screen pixels the cursor sits inside the monitor's edge while the mouse is outside of it")]
+    [SerializeField] private float edgeInsetPixels = 1f;
+
+    private const float MaxRayDistance = 100f;
+
+    // The monitor's outline in local space, walked as a loop (assumes the mesh lies in its local XY plane, like the built-in Quad)
+    private static readonly float[] CornerX = { -1f,  1f, 1f, -1f };
+    private static readonly float[] CornerY = { -1f, -1f, 1f,  1f };
 
     private static readonly KeyCode[] AllKeys =
         ((KeyCode[])Enum.GetValues(typeof(KeyCode))).Distinct().ToArray();
 
-    private bool _leftDown, _rightDown;   // presses that were sent to the minigame and haven't been released yet
-    private Transform _monitor;           // the monitor object, remembered from the last raycast hit
+    private bool _leftDown, _rightDown;                 // presses that were sent to the minigame and haven't been released yet
+    private readonly Vector2[] _corners = new Vector2[4];   // the monitor's outline in screen pixels, refreshed when needed
 
     private void ForwardKeys()
     {
@@ -62,9 +70,10 @@ public class minigameInputController : MonoBehaviour
         ForwardKeys();
 
         Ray ray = realCamera.ScreenPointToRay(Input.mousePosition);
-        if (Physics.Raycast(ray, out RaycastHit hit, 10f) && hit.transform.CompareTag("Monitor"))
+
+        // Collider.Raycast only tests the monitor itself, so nothing else in the 3D scene can interfere
+        if (FindMonitor() && monitorCollider.Raycast(ray, out RaycastHit hit, MaxRayDistance))
         {
-            _monitor = hit.transform;
             MonitorInput.CursorOnScreen = true;
             MonitorInput.CursorUV = hit.textureCoord;
 
@@ -75,7 +84,7 @@ public class minigameInputController : MonoBehaviour
         else
         {
             MonitorInput.CursorOnScreen = false;
-            ClampToMonitor(ray);   // the cursor sticks to the nearest edge instead of freezing
+            if (TryGetEdgeUV(out Vector2 edgeUV)) MonitorInput.CursorUV = edgeUV;   // otherwise keep the last position
         }
 
         // Releases count everywhere, for every press that was sent, even outside the monitor.
@@ -84,21 +93,80 @@ public class minigameInputController : MonoBehaviour
         if (_rightDown && !Input.GetMouseButton(1)) { _rightDown = false; MonitorInput.FireInput(MonitorInteraction.SecondaryUp); }
     }
 
-    // Where the mouse points on the monitor's plane, clamped to the screen's edges
-    private void ClampToMonitor(Ray ray)
+    // Uses the assigned collider, or looks up the object tagged "Monitor" (also covers the monitor being loaded later)
+    private bool FindMonitor()
     {
-        if (_monitor == null) return;   // never pointed at the monitor yet
+        if (monitorCollider != null) return true;
 
-        Plane plane = new Plane(_monitor.forward, _monitor.position);
-        if (!plane.Raycast(ray, out float distance)) return;   // looking away from the monitor's plane: keep the last position
+        GameObject monitor = GameObject.FindWithTag("Monitor");
+        if (monitor != null) monitorCollider = monitor.GetComponentInChildren<Collider>();
+        return monitorCollider != null;
+    }
 
-        // The built-in Quad spans -0.5 to 0.5 in its local space, which maps to UV 0 to 1
-        Vector3 local = _monitor.InverseTransformPoint(ray.GetPoint(distance));
-        float u = Mathf.Clamp01(local.x + 0.5f);
-        float v = Mathf.Clamp01(local.y + 0.5f);
-        if (flipU) u = 1f - u;
-        if (flipV) v = 1f - v;
+    // Cursor for a mouse that is outside the monitor: the point of the monitor's on-screen outline closest to the mouse.
+    // Done in screen space, so it can't blow up at steep viewing angles, and the UV comes from a real raycast, so no flipping is needed
+    private bool TryGetEdgeUV(out Vector2 uv)
+    {
+        uv = default;
+        if (!FindMonitor() || !UpdateScreenCorners()) return false;
 
-        MonitorInput.CursorUV = new Vector2(u, v);
+        Vector2 mouse = Input.mousePosition;
+        Vector2 closest = default;
+        float closestDist = float.MaxValue;
+        for (int i = 0; i < 4; i++)
+        {
+            Vector2 p = ClosestOnSegment(mouse, _corners[i], _corners[(i + 1) % 4]);
+            float dist = (p - mouse).sqrMagnitude;
+            if (dist < closestDist) { closestDist = dist; closest = p; }
+        }
+
+        // Nudge the point inward, a ray exactly on the edge can slip past the collider
+        Vector2 center = (_corners[0] + _corners[1] + _corners[2] + _corners[3]) * 0.25f;
+        Vector2 toCenter = center - closest;
+        float length = toCenter.magnitude;
+        if (length > 0.0001f) closest += toCenter / length * Mathf.Min(edgeInsetPixels, length);
+
+        Ray edgeRay = realCamera.ScreenPointToRay(closest);
+        if (!monitorCollider.Raycast(edgeRay, out RaycastHit hit, MaxRayDistance)) return false;
+
+        uv = hit.textureCoord;
+        return true;
+    }
+
+    // Projects the monitor's four corners to screen pixels
+    private bool UpdateScreenCorners()
+    {
+        MeshCollider meshCollider = monitorCollider as MeshCollider;
+        if (meshCollider == null || meshCollider.sharedMesh == null) return false;
+
+        Bounds bounds = meshCollider.sharedMesh.bounds;   // local space
+        Vector3 extents = bounds.extents;
+
+        // The screen is flat, so its thinnest axis is the normal and the other two axes span the outline
+        int thin = extents.x <= extents.y ? (extents.x <= extents.z ? 0 : 2) : (extents.y <= extents.z ? 1 : 2);
+        int axisA = (thin + 1) % 3;
+        int axisB = (thin + 2) % 3;
+
+        Transform t = monitorCollider.transform;
+        for (int i = 0; i < 4; i++)
+        {
+            Vector3 local = bounds.center;
+            local[axisA] += CornerX[i] * extents[axisA];
+            local[axisB] += CornerY[i] * extents[axisB];
+
+            Vector3 screen = realCamera.WorldToScreenPoint(t.TransformPoint(local));
+            if (screen.z <= 0f) return false;   // a corner is behind the camera, the outline would be wrong
+            _corners[i] = screen;
+        }
+        return true;
+    }
+
+    private static Vector2 ClosestOnSegment(Vector2 point, Vector2 a, Vector2 b)
+    {
+        Vector2 ab = b - a;
+        float sqrLength = ab.sqrMagnitude;
+        if (sqrLength < 0.0001f) return a;
+        float t = Mathf.Clamp01(Vector2.Dot(point - a, ab) / sqrLength);
+        return a + ab * t;
     }
 }
