@@ -15,6 +15,7 @@ public class PickupController : MonoBehaviour
     [SerializeField] private float grabRadius = 0.15f;      // thickness of the ray
     [SerializeField] private LayerMask pickupMask = ~0;     // set to your pickup layer if you like
     [SerializeField] private LayerMask interactableStaticMask = ~0; 
+    [SerializeField] private LayerMask blockerMask = 0;   // doors (and anything else that hides pills)
 
     [Header("Crosshair")]
     [SerializeField] private RectTransform crosshair;
@@ -100,13 +101,21 @@ public class PickupController : MonoBehaviour
     // SphereCast is a "fat" raycast, so small objects are much easier to hit
     private Rigidbody FindTargetRb()
     {
-        if (Physics.SphereCast(transform.position, grabRadius, transform.forward,
+        if (!Physics.SphereCast(transform.position, grabRadius, transform.forward,
                 out RaycastHit hit, pickupRange, pickupMask, QueryTriggerInteraction.Ignore))
-        {
-            Rigidbody rb = hit.collider.attachedRigidbody;
-            if (rb != null && !rb.isKinematic) return rb;
-        }
-        return null;
+            return null;
+
+        Rigidbody rb = hit.collider.attachedRigidbody;
+        if (rb == null || rb.isKinematic) return null;
+
+        // Something like a door in front of the pill hides it
+        if (blockerMask.value != 0 &&
+            Physics.Raycast(transform.position, transform.forward, out RaycastHit block,
+                hit.distance, blockerMask, QueryTriggerInteraction.Ignore)
+            && block.collider.attachedRigidbody != rb)
+            return null;
+
+        return rb;
     }
 
     private GameObject FindTargetStatic()

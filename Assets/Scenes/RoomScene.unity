@@ -6673,6 +6673,9 @@ MonoBehaviour:
   interactableStaticMask:
     serializedVersion: 2
     m_Bits: 1024
+  blockerMask:
+    serializedVersion: 2
+    m_Bits: 512
   crosshair: {fileID: 2146234350}
   crosshairImage: {fileID: 2146234351}
   normalSize: 8
