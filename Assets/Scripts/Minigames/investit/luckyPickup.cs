@@ -63,7 +63,6 @@ public class luckyPickup : MonoBehaviour
             case "bad(Clone)":
                 _controllerScript.collectedMoney -= 10;
                 Play(badSound, badVolume);
-                AssignmentManager.Instance.Worsen(CurrentSubject());
                 break;
             case "money(Clone)":
                 _controllerScript.collectedMoney++;
