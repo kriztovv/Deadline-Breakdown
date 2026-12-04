@@ -143,6 +143,14 @@ namespace EasyPeasyFirstPersonController
             UpdateVisuals();
         }
 
+        public void ResetLook()
+        {
+            xRotation = 0f;
+            currentTilt = 0f;
+            tiltVelocity = 0f;
+            playerCamera.localRotation = Quaternion.identity;
+        }
+
         private void HandleRotation()
         {
             float mouseX = input.lookInput.x * mouseSensitivity;
