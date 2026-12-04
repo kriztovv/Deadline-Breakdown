@@ -6716,8 +6716,8 @@ MonoBehaviour:
   controller: {fileID: 313473850}
   eatSound: {fileID: 8300000, guid: c750dcb5c5fa42abdba087a7cb141b4a, type: 3}
   gulpSound: {fileID: 8300000, guid: 57205c3fa7072fe28bb30be411df4c2d, type: 3}
-  startMusic: {fileID: 8300000, guid: 4773fc2ceb5bc1f83bd360bd9787bda0, type: 3}
-  loopMusic: {fileID: 8300000, guid: 4773fc2ceb5bc1f83bd360bd9787bda0, type: 3}
+  startMusic: {fileID: 8300000, guid: 816a42af2b042c1ad90e8af05e9ca8db, type: 3}
+  loopMusic: {fileID: 8300000, guid: a2ca1426007b531d3bd05d99d0a3bf27, type: 3}
   loopSource: {fileID: 297013539}
 --- !u!114 &330585550
 MonoBehaviour:
@@ -34940,11 +34940,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomSceneChanger
   roomScenes:
-  - RoomVisual
+  - RoomVisual1
   - RoomVisual2
+  - RoomVisual3
   autoChange: 0
   intervalRange: {x: 10, y: 15}
   unscaledTimer: 0
+  music:
+  - {fileID: 8300000, guid: a2ca1426007b531d3bd05d99d0a3bf27, type: 3}
+  - {fileID: 8300000, guid: 860a2014438948e038d5bf91ed3c636a, type: 3}
+  - {fileID: 8300000, guid: 860a2014438948e038d5bf91ed3c636a, type: 3}
+  musicSource: {fileID: 297013539}
   running: 0
 --- !u!4 &1935377581
 Transform:

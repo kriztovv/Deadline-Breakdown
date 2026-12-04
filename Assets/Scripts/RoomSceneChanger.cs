@@ -21,6 +21,9 @@ public class RoomSceneChanger : MonoBehaviour
     [Tooltip("Off: the timer follows game time, so slowed time slows it too.")]
     [SerializeField] bool unscaledTimer = false;
 
+    [SerializeField] List<AudioClip> music;
+    [SerializeField] AudioSource musicSource;
+    
     public bool running = false;
 
     /// <summary>Set to false to pause room changes (e.g. in your death sequence, or during a cutscene).</summary>
@@ -136,13 +139,29 @@ public class RoomSceneChanger : MonoBehaviour
         // Switch the new room on.
         load.allowSceneActivation = true;
         while (!load.isDone) yield return null;
-
-        //marker
         
         Scene newRoom = SceneManager.GetSceneByName(nextName);
         SceneManager.SetActiveScene(newRoom);   // lighting settings and new objects follow the active scene
         CurrentRoom = newRoom;
 
+        //Change music
+        Debug.Log(CurrentRoom.name);
+        switch (CurrentRoom.name)
+        {
+            case "RoomVisual1":
+                musicSource.clip = music[0];
+                musicSource.Play();
+                break;
+            case "RoomVisual2":
+                musicSource.clip = music[1];
+                musicSource.Play();
+                break;
+            case "RoomVisual3":
+                musicSource.clip = music[2];
+                musicSource.Play();
+                break;
+        }
+        
         // Remove the old room.
         if (oldRoom.IsValid() && oldRoom.isLoaded)
             yield return SceneManager.UnloadSceneAsync(oldRoom);
