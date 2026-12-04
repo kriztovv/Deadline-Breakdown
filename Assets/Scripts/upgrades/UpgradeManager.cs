@@ -20,7 +20,11 @@ public class UpgradeManager : MonoBehaviour
     private readonly Dictionary<string, float> adds = new Dictionary<string, float>();
     private readonly Dictionary<string, float> mults = new Dictionary<string, float>();
     private float timer;
-    
+
+    [Header("Notification")]
+    [SerializeField] private NotificationItem notificationPrefab;   // the upgrade notification prefab
+    private NotificationItem offerNotification;
+
     //xtra xtra lives
     [Header("Extra life")]
     [SerializeField] private AudioClip extraLifeSound;
@@ -63,6 +67,7 @@ public class UpgradeManager : MonoBehaviour
             Offer[i] = candidates[k];
             candidates.RemoveAt(k);
         }
+        ShowOfferNotification();
         Changed?.Invoke();
     }
 
@@ -72,10 +77,33 @@ public class UpgradeManager : MonoBehaviour
 
         Upgrade u = Offer[index];
         Offer = new Upgrade[0];       // the other one disappears
+        DismissOfferNotification();
         owned.Add(u);
         u.OnAcquire(this);
         timer = interval;             // the timer restarts after the pick
         Changed?.Invoke();
+    }
+
+    // ---- notification ----
+    private const string NotificationTitle = "Upgrade";
+    private const string NotificationText = "new upgrade available";
+
+    private void ShowOfferNotification()
+    {
+        DismissOfferNotification();   // never leave two up
+        if (NotificationManager.Instance == null) return;
+
+        // Stays on screen until the player picks an upgrade
+        offerNotification = NotificationManager.Instance.Push(notificationPrefab, NotificationTitle, NotificationText);
+    }
+
+    private void DismissOfferNotification()
+    {
+        if (offerNotification == null) return;   // also true if it was already destroyed (e.g. cleared on death)
+
+        if (NotificationManager.Instance != null)
+            NotificationManager.Instance.Dismiss(offerNotification);
+        offerNotification = null;
     }
 
     // ---- stats ----

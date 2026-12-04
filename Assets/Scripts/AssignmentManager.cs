@@ -56,6 +56,7 @@ public class AssignmentManager : MonoBehaviour
     
     [Header("Notification look")]
     [SerializeField] private NotificationItem notificationPrefab;   // the AssignmentNotification prefab
+    [SerializeField] private float notificationSeconds = 3f;        // how long it stays on screen
 
     [SerializeField] private GameObject workPrompt;
     [SerializeField] private GameObject crosshair;
@@ -243,8 +244,8 @@ public class AssignmentManager : MonoBehaviour
         DismissNotification(id);   // replaces a leftover one if the assignment was restarted
         if (Dead || NotificationManager.Instance == null) return;
 
-        // Stays on screen until the assignment is submitted or missed
-        notifications[id] = NotificationManager.Instance.Push(notificationPrefab, id, "New assignment");
+        // Disappears by itself after a few seconds (or sooner if the assignment ends first)
+        notifications[id] = NotificationManager.Instance.Push(notificationPrefab, id, "New assignment", notificationSeconds);
     }
 
     private void DismissNotification(string id)

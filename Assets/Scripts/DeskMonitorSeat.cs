@@ -6,6 +6,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using TMPro;
+using EasyPeasyFirstPersonController;
 
 public class DeskMonitorSeat : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class DeskMonitorSeat : MonoBehaviour
     [SerializeField] private Transform playerCamera;
     [SerializeField] private Transform viewPoint;            // empty in front of the monitor, facing it
     [SerializeField] private minigameInputController monitorInput;
+    [SerializeField] private FirstPersonController fpc;      // the player's FirstPersonController (auto-found if left empty)
     [SerializeField] private GameObject prompt;              // optional "Press E" UI object
     [SerializeField] private GameObject crosshair;
     [SerializeField] private GameObject tutorial;
@@ -32,6 +34,7 @@ public class DeskMonitorSeat : MonoBehaviour
     private enum State { Away, Seated }
     private State state = State.Away;
     private bool busy;
+    private bool initialEnter = true;
 
     private Transform originalParent;
     private Vector3 originalLocalPos;
@@ -48,8 +51,10 @@ public class DeskMonitorSeat : MonoBehaviour
     private void Start()
     {
         firstBoot = true;
+        initialEnter = true;
         effect = controller.GetComponent<ScreenPopController>();
         sceneController = FindFirstObjectByType<sceneController>();
+        if (fpc == null) fpc = player.GetComponentInChildren<FirstPersonController>(true);
         if (prompt != null) prompt.SetActive(false);
         sceneController.StartMinigame("mainMenu");
 
@@ -132,6 +137,14 @@ public class DeskMonitorSeat : MonoBehaviour
         heldText.SetActive(false);
 
         effect.Trigger();
+
+        // On the very first sit the camera may already be tilted by startup mouse input.
+        // Reset the look state so that tilt isn't saved as the "home" pose.
+        if (initialEnter)
+        {
+            if (fpc != null) fpc.ResetLook();
+            initialEnter = false;
+        }
 
         originalParent = playerCamera.parent;
         originalLocalPos = playerCamera.localPosition;
