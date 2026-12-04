@@ -26099,7 +26099,8 @@ MonoBehaviour:
   spawnPoints:
   - {fileID: 570260067}
   - {fileID: 1945757274}
-  spawnsExplosives: 0
+  explosiveChance: 0
+  maxExplosivesArmed: 3
   durationRange: {x: 30, y: 60}
   waitForEntitiesToClear: 1
   firstSpawnDelay: 1
