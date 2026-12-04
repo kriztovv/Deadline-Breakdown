@@ -28,6 +28,8 @@ public class Explosive : RoomAction
     private bool _defused;
     private float _nextTickTime;
 
+    [SerializeField] private ShaderPulseHighlight highlight;
+
     // The manager never picks this one randomly, it starts itself when it spawns
     public override bool CanTrigger() => false;
 
@@ -92,6 +94,7 @@ public class Explosive : RoomAction
         if ((defuseLayers.value & (1 << other.gameObject.layer)) == 0) return;
 
         _defused = true;
+        highlight.SetActive(false);
 
         if (defusedSound != null && SFXManager.instance != null)
             SFXManager.instance.PlaySFX(defusedSound, transform, defusedSoundVolume);

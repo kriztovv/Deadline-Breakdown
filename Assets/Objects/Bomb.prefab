@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7635826562936255635, guid: 61cb1b34335e7cb469196aa2768ea714, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: 567b9b988f7350a499bec88f30e78da0, type: 3}
     - target: {fileID: 919132149155446097, guid: 61cb1b34335e7cb469196aa2768ea714, type: 3}
       propertyPath: m_Name
       value: Bomb
@@ -95,6 +99,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 61cb1b34335e7cb469196aa2768ea714, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4378921013915163887}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 61cb1b34335e7cb469196aa2768ea714, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9007896818540140119}
   m_SourcePrefab: {fileID: 100100000, guid: 61cb1b34335e7cb469196aa2768ea714, type: 3}
 --- !u!1 &5026929013335063728 stripped
 GameObject:
@@ -156,6 +163,7 @@ MonoBehaviour:
   explodeSoundVolume: 1
   defusedSound: {fileID: 8300000, guid: 31720580c71ce164099d836056323a7a, type: 3}
   defusedSoundVolume: 0.7
+  highlight: {fileID: 9007896818540140119}
 --- !u!135 &4743873800912597547
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -219,3 +227,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.29044914, y: 0.8552594, z: 0.25836086}
   m_Center: {x: -0.05, y: 1.4340765, z: -0.0448699}
+--- !u!114 &9007896818540140119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5026929013335063728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9975a60df9792af9cb6df209b93adbad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShaderPulseHighlight
+  propertyReference: _Active
+  fadeSpeed: 4
+  targets:
+  - {fileID: 6848370496385092236}
+  startActive: 1
+--- !u!23 &6848370496385092236 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7635826562936255635, guid: 61cb1b34335e7cb469196aa2768ea714, type: 3}
+  m_PrefabInstance: {fileID: 5260860344300847585}
+  m_PrefabAsset: {fileID: 0}

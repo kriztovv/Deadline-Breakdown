@@ -1362,7 +1362,7 @@ MonoBehaviour:
   affectEaterEntities: 1
   affectedLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   affectedTags: []
   isFurnaceKillzone: 0
   furnace: {fileID: 0}
@@ -11774,6 +11774,7 @@ MonoBehaviour:
   fadeSpeed: 4
   targets:
   - {fileID: 632961432}
+  startActive: 0
 --- !u!114 &632961435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34949,7 +34950,7 @@ MonoBehaviour:
   music:
   - {fileID: 8300000, guid: a2ca1426007b531d3bd05d99d0a3bf27, type: 3}
   - {fileID: 8300000, guid: 860a2014438948e038d5bf91ed3c636a, type: 3}
-  - {fileID: 8300000, guid: 860a2014438948e038d5bf91ed3c636a, type: 3}
+  - {fileID: 8300000, guid: d14cccd8d9a4fb9f08e75c710fb301f8, type: 3}
   musicSource: {fileID: 297013539}
   running: 0
 --- !u!4 &1935377581
@@ -42984,6 +42985,7 @@ MonoBehaviour:
   fadeSpeed: 4
   targets:
   - {fileID: 2397587468872008639}
+  startActive: 0
 --- !u!4 &1074990720566786830
 Transform:
   m_ObjectHideFlags: 0

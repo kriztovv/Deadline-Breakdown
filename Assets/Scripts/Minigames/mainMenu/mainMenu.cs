@@ -21,7 +21,7 @@ public class mainMenu : minigameController
         }
         else
         {
-            sceneController.StartMinigame("RoomVisual2");
+            sceneController.StartMinigame("RoomVisual3");
         }
         
     }

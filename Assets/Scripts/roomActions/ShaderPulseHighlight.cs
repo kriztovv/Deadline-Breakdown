@@ -20,6 +20,8 @@ public class ShaderPulseHighlight : MonoBehaviour
     float current;
     float goal;
 
+    [SerializeField] private bool startActive = false;
+
     void Awake()
     {
         propertyId = Shader.PropertyToID(propertyReference);
@@ -46,7 +48,11 @@ public class ShaderPulseHighlight : MonoBehaviour
         if (pulsing.Count == 0)
             Debug.LogWarning($"{name}: no renderer found with property '{propertyReference}'.", this);
 
-        Apply(0f);
+        if (!startActive)
+        {
+            Apply(0f);
+        }
+        
         enabled = false; // Update only runs while fading
     }
 

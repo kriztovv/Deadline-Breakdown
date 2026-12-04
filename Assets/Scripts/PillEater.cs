@@ -66,7 +66,7 @@ public class PillEater : MonoBehaviour
             _mainMenuScript.TutAdvance();
             loopSource.clip = startMusic; 
             loopSource.Play();
-            loopSource.volume = 0.25f;
+            loopSource.volume = 0.2f;
         }
     }
 }

@@ -3,7 +3,27 @@ guid: 12706326793bed242b2a41f039c10b85
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WPCFrame_worn
+    second: {fileID: 2100000, guid: f5120dc884753c54299349284c0e284a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WPCShelves_worn
+    second: {fileID: 2100000, guid: bc70dda5c2c71ec459e2c7820cdac0ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WPCSplit.001
+    second: {fileID: 2100000, guid: 976de7f2584469448b4232f5accb2509, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WPClegs_worn
+    second: {fileID: 2100000, guid: db196a565e5af1144bfc8747f0ae8eb0, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
