@@ -19705,7 +19705,7 @@ MonoBehaviour:
   timeLimit: 0
   weight: 1
   entityPrefab: {fileID: 8026307728251958694, guid: f4901341ae1b43deb9713cd644c8d489, type: 3}
-  explosivePrefab: {fileID: 7271289312938922726, guid: 9aa09033ea3a59590b2f21fb721aa207, type: 3}
+  explosivePrefab: {fileID: 7413885383160462803, guid: a22330e1fe1f9f747b4dd1657e469bff, type: 3}
   spawnPoints:
   - {fileID: 302939430}
   - {fileID: 994058859}
