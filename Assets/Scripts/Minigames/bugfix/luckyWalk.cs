@@ -1,19 +1,17 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
 public class luckyWalk : MonoBehaviour
 {
-    private enum State { Idle, Walk }
-
-    [SerializeField] private Transform center;                 // leave empty to use his starting position
+    [SerializeField] private Transform center;
     [SerializeField] private float walkSpeed = 1.2f;
-    [SerializeField] private float steering = 10f;             // how quickly his speed follows the wanted speed
-    [SerializeField] private float startWalkDistance = 0.3f;   // how far from the center before he walks back
-    [SerializeField] private float stopDistance = 0.1f;        // how close counts as "there" (keep it below the start distance)
+    [SerializeField] private float startWalkDistance = 0.3f;
+
+    private const float steering = 10f;
+    private const float stopDistance = 0.1f;
 
     private Rigidbody2D _rb;
     private Animator animator;
-    private State _state;
+    private bool _walking;
     private float _homeX;
 
     private float CenterX => center != null ? center.position.x : _homeX;
@@ -27,46 +25,35 @@ public class luckyWalk : MonoBehaviour
 
     private void FixedUpdate()
     {
-        // While minigame0 drags him (it adds a TargetJoint2D), he stands still instead of fighting the cursor
+        //Dragged
         if (TryGetComponent<TargetJoint2D>(out _))
         {
-            SetState(State.Idle);
+            SetWalking(false);
             return;
         }
 
-        float dx = CenterX - _rb.position.x;   // only the horizontal distance matters
-        float dist = Mathf.Abs(dx);
+        //Walking
+        float dx = CenterX - _rb.position.x;
+        float distance = Mathf.Abs(dx);
 
-        // Two distances (start and stop) so he doesn't flicker between walking and idle at the edge
-        State wanted = _state == State.Walk
-            ? (dist <= stopDistance ? State.Idle : State.Walk)
-            : (dist > startWalkDistance ? State.Walk : State.Idle);
-        SetState(wanted);
+        if (_walking && distance <= stopDistance) SetWalking(false);
+        else if (!_walking && distance > startWalkDistance) SetWalking(true);
 
-        // ANIMATION: face the direction of travel (flip the sprite, or set scale.x to the sign of dx)
-        transform.localScale = new Vector3(Mathf.Sign(dx), 1f, 1f);
-        // Only a horizontal force, so gravity keeps full control of the vertical movement
-        float targetSpeed = _state == State.Walk ? Mathf.Sign(dx) * walkSpeed : 0f;
-        float error = targetSpeed - _rb.linearVelocity.x;   // 'velocity' before Unity 6
+        // ANIMATION: face the direction of travel
+        float direction = Mathf.Sign(dx);
+        transform.localScale = new Vector3(direction, 1f, 1f);
+
+        float targetSpeed = _walking ? direction * walkSpeed : 0f;
+        float error = targetSpeed - _rb.linearVelocity.x;
         _rb.AddForce(new Vector2(error * _rb.mass * steering, 0f));
     }
 
-    private void SetState(State next)
+    private void SetWalking(bool walking)
     {
-        if (next == _state) return;
-        _state = next;
+        if (_walking == walking) return;
+        _walking = walking;
 
-        switch (next)
-        {
-            case State.Idle:
-                // ANIMATION: idle loop (breathing, looking around)
-                animator.SetBool("walking", false);
-                break;
-
-            case State.Walk:
-                // ANIMATION: walk cycle
-                animator.SetBool("walking", true);
-                break;
-        }
+        // ANIMATION: idle / walk
+        animator.SetBool("walking", walking);
     }
 }
