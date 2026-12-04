@@ -27484,11 +27484,14 @@ MonoBehaviour:
   timeLimit: 0
   weight: 1
   entityPrefab: {fileID: 1830656329933083664, guid: 68255bb68d2433ec9accf8ac695f5a4c, type: 3}
+  explosivePrefab: {fileID: 0}
   spawnPoints:
   - {fileID: 1201810977}
   - {fileID: 97896358}
   - {fileID: 48822496}
   - {fileID: 1280366379}
+  explosiveChance: 0
+  maxExplosivesArmed: 3
   durationRange: {x: 30, y: 60}
   waitForEntitiesToClear: 1
   firstSpawnDelay: 1
