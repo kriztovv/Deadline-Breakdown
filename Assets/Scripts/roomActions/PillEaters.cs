@@ -7,7 +7,13 @@ public class PillEaters : RoomAction
 {
     [Header("Entities")]
     [SerializeField] private PillEaterActionEntity entityPrefab;
+
+    [SerializeField] private Explosive explosivePrefab;
     [SerializeField] private Transform[] spawnPoints;   // they appear here, launched along each point's forward direction
+    [SerializeField, Range(0f, 1f)] private float explosiveChance;   // chance that a spawn is an explosive instead of an entity (0 = never, 1 = only explosives)
+    [SerializeField] private int maxExplosivesArmed = 3;                     // armed (counting down) at the same time, 0 = no limit
+
+    private readonly List<Explosive> _explosives = new List<Explosive>();
 
     [Header("Duration")]
     [SerializeField] private Vector2 durationRange = new Vector2(20f, 40f);   // how long entities keep spawning
@@ -31,7 +37,11 @@ public class PillEaters : RoomAction
     // The manager skips the event when there's nothing for the entities to eat
     public override bool CanTrigger()
     {
-        return base.CanTrigger() && entityPrefab != null && RandomSpawnPoint() != null && PillCount() > 0;
+        if (!base.CanTrigger() || RandomSpawnPoint() == null) return false;
+
+        bool entities = entityPrefab != null && PillCount() > 0;
+        bool explosives = explosivePrefab != null && explosiveChance > 0f;
+        return entities || explosives;
     }
 
     protected override void OnBegin()
@@ -41,6 +51,7 @@ public class PillEaters : RoomAction
         _spawnTimer = firstSpawnDelay;
         _spawnedCount = 0;
         _entities.Clear();
+        _explosives.Clear();
     }
 
     protected override void OnEnd()
@@ -53,6 +64,7 @@ public class PillEaters : RoomAction
         if (!IsActive) return;
 
         _entities.RemoveAll(e => e == null);
+        _explosives.RemoveAll(b => b == null);
 
         if (_spawning)
         {
@@ -79,8 +91,19 @@ public class PillEaters : RoomAction
     {
         if (!_spawning) return;
         if (maxTotal > 0 && _spawnedCount >= maxTotal) { _spawning = false; return; }   // that was the last one
-        if (_entities.Count >= maxAlive) return;
-        if (PillCount() == 0) return;   // nothing to eat, nothing spawns
+
+        // Each spawn is an explosive or an entity. If the picked kind can't spawn right now, this spawn is skipped
+        bool explosive = Random.value < explosiveChance;
+        if (explosive)
+        {
+            if (explosivePrefab == null) return;
+            if (maxExplosivesArmed > 0 && ArmedExplosives() >= maxExplosivesArmed) return;
+        }
+        else
+        {
+            if (entityPrefab == null || _entities.Count >= maxAlive) return;
+            if (PillCount() == 0) return;   // nothing to eat, no entities spawn
+        }
 
         Transform point = RandomSpawnPoint();
         if (point == null) return;
@@ -90,10 +113,21 @@ public class PillEaters : RoomAction
         if (forward.sqrMagnitude < 0.001f) forward = Vector3.forward;
         forward.Normalize();
 
-        PillEaterActionEntity e = Instantiate(entityPrefab, point.position, Quaternion.LookRotation(forward, Vector3.up));
-        e.Spawn(forward * launchSpeed + Vector3.up * launchUp, speedMultiplier);
+        Quaternion rotation = Quaternion.LookRotation(forward, Vector3.up);
+        Vector3 launch = forward * launchSpeed + Vector3.up * launchUp;
 
-        _entities.Add(e);
+        if (explosive)
+        {
+            Explosive bomb = Instantiate(explosivePrefab, point.position, rotation);
+            if (bomb.TryGetComponent(out Rigidbody rb)) rb.linearVelocity = launch;
+            _explosives.Add(bomb);
+        }
+        else
+        {
+            PillEaterActionEntity e = Instantiate(entityPrefab, point.position, rotation);
+            e.Spawn(launch, speedMultiplier);
+            _entities.Add(e);
+        }
         _spawnedCount++;
     }
 
@@ -109,6 +143,15 @@ public class PillEaters : RoomAction
         return null;
     }
 
+    // Explosives that are counting down right now (a defused one doesn't count)
+    private int ArmedExplosives()
+    {
+        int count = 0;
+        foreach (Explosive b in _explosives)
+            if (b != null && b.IsActive) count++;
+        return count;
+    }
+    
     private static int PillCount()
     {
         return FindObjectsByType<Pill>(FindObjectsSortMode.None).Length;

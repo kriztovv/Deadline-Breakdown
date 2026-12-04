@@ -34942,6 +34942,7 @@ MonoBehaviour:
   roomScenes:
   - RoomVisual
   - RoomVisual2
+  - RoomVisual3
   autoChange: 0
   intervalRange: {x: 10, y: 15}
   unscaledTimer: 0

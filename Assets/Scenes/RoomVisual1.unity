@@ -14045,7 +14045,7 @@ GameObject:
   m_Component:
   - component: {fileID: 570260067}
   m_Layer: 0
-  m_Name: spawn
+  m_Name: spawn1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24928,7 +24928,7 @@ GameObject:
   - component: {fileID: 996470139}
   - component: {fileID: 996470138}
   - component: {fileID: 996470137}
-  m_Layer: 0
+  m_Layer: 4
   m_Name: waer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26095,9 +26095,11 @@ MonoBehaviour:
   timeLimit: 0
   weight: 1
   entityPrefab: {fileID: 8026307728251958694, guid: f4901341ae1b43deb9713cd644c8d489, type: 3}
+  explosivePrefab: {fileID: 0}
   spawnPoints:
   - {fileID: 570260067}
   - {fileID: 1945757274}
+  spawnsExplosives: 0
   durationRange: {x: 30, y: 60}
   waitForEntitiesToClear: 1
   firstSpawnDelay: 1
@@ -48289,7 +48291,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1945757274}
   m_Layer: 0
-  m_Name: Cube (1)
+  m_Name: spawn2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
