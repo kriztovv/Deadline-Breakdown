@@ -30435,7 +30435,7 @@ MonoBehaviour:
   debrisLifetime: 0
   action: {fileID: 2122013194}
   bangSound: {fileID: 8300000, guid: d0e545679db64314c8c585580458e366, type: 3}
-  bangSoundVolume: 1
+  bangSoundVolume: 0.6
   placeSound: {fileID: 8300000, guid: 604900329ff71f560bb61c2d41701609, type: 3}
   placeSoundVolume: 1
 --- !u!65 &2122013196

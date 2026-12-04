@@ -62,10 +62,11 @@ public class PillEater : MonoBehaviour
         SFXManager.instance.PlaySFX(gulpSound, transform, 1);
         if (!_start)
         {
-            _mainMenuScript.TutAdvance();
-            Timed("music",    () => { loopSource.Stop(); loopSource.clip = startMusic; loopSource.Play(); });
-            loopSource.volume = 0.2f;
             _start = true;
+            _mainMenuScript.TutAdvance();
+            loopSource.clip = startMusic; 
+            loopSource.Play();
+            loopSource.volume = 0.25f;
         }
     }
 }
