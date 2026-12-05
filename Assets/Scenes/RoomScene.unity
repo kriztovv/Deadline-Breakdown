@@ -6855,7 +6855,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 68be5594fde4ccc418e079a15d06ac9d, type: 2}
   - {fileID: 11400000, guid: be83eb9dcd540b64ab5df459504247ff, type: 2}
   - {fileID: 11400000, guid: 80447569c8bc5de45a639d94140bc798, type: 2}
-  interval: 100
+  interval: 1
   notificationPrefab: {fileID: 546171452409475748, guid: bc5e3ca5fa27339ab8c6bff232938783, type: 3}
   sceneObjects:
   - key: boosterpack
@@ -13139,7 +13139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomActionManager
   minDelay: 30
   maxDelay: 60
-  perActionCooldown: 1
+  perActionCooldown: 25
   maxConcurrent: 10
   actions: []
   notificationPrefab: {fileID: 546171452409475748, guid: 2b360507ff35900dc970341da5d45b4e, type: 3}

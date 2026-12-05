@@ -23678,7 +23678,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorKnockAction
   title: Rent's due
   description: The landlord is here. Slide him money under the door.
-  timeLimit: 60
+  timeLimit: 30
   weight: 1
   moneySpawnPoints:
   - {fileID: 1994948405}
@@ -34969,7 +34969,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverflowAction
   title: Overflow
-  description: Your radiator's water broke! Fix it or your computer will short out
+  description: Your radiator's water broke! Fix it before your computer shorts out
   timeLimit: 30
   weight: 1
   water: {fileID: 996470139}
@@ -34998,7 +34998,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  drainDuration: 1
+  drainDuration: 3
   highlight: {fileID: 1452992088}
 --- !u!65 &1452992092
 BoxCollider:

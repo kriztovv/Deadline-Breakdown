@@ -476,7 +476,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e75a25ad7e9b1b1c180cc2f663c4a1d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NotificationItem
-  titleText: {fileID: 0}
-  descriptionText: {fileID: 0}
+  titleText: {fileID: 8095317725624104172}
+  descriptionText: {fileID: 1356862681309055606}
   smoothTime: 0.15
   hiddenMargin: 50

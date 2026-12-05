@@ -14671,8 +14671,8 @@ MonoBehaviour:
   maxExplosivesArmed: 5
   durationRange: {x: 10, y: 30}
   waitForEntitiesToClear: 1
-  firstSpawnDelay: 1
-  spawnIntervalRange: {x: 8, y: 15}
+  firstSpawnDelay: 15
+  spawnIntervalRange: {x: 5, y: 10}
   maxAlive: 5
   maxTotal: 0
   launchSpeed: 10
@@ -21283,7 +21283,7 @@ MonoBehaviour:
   - {fileID: 1040599200}
   - {fileID: 1647843998}
   firstBangDelay: 10
-  bangIntervalRange: {x: 5, y: 10}
+  bangIntervalRange: {x: 10, y: 20}
   launchPoint: {fileID: 523973816}
   halfSpeed: {x: 5, y: 10}
   halfUpward: 0.5

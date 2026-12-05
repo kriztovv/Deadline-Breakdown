@@ -12,7 +12,7 @@ public class AssignmentManager : MonoBehaviour
     [SerializeField] private List<string> subjectIds = new List<string>
         { "Geography", "Marketing", "PE", "History", "IT", "Finance", "Art", "Chemistry" };
     private float assignmentDuration = 180f;    // the 3:00 on the cards
-    private float newAssignmentInterval = 60f;  // a new subject every minute
+    private float newAssignmentInterval = 40f;  // a new subject every minute
     
     [Header("Grades")]
     [SerializeField] private string[] gradeLetters = { "A", "B", "C", "D", "F" }; // best to worst
@@ -106,7 +106,6 @@ public class AssignmentManager : MonoBehaviour
     {
         if (Running) return;
         Running = true;
-        spawnTimer = 5;
     }
 
     private void Update()
