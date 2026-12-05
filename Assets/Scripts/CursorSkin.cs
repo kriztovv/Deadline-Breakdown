@@ -4,26 +4,27 @@ public class CursorSkin : MonoBehaviour
 {
     public enum Mode { Default, Hand, HandClick }
 
-    [SerializeField] private Sprite defaultSprite;   // "default"
-    [SerializeField] private Sprite handSprite;      // "hand"
-    [SerializeField] private Sprite handClickSprite; // "hand-click"
+    private SpriteRenderer _renderer;
 
-    private SpriteRenderer sr;
+    [SerializeField] private Sprite defaultSprite;
+    [SerializeField] private Sprite handSprite;
+    [SerializeField] private Sprite handClickSprite;
 
     private void Awake()
     {
-        sr = GetComponent<SpriteRenderer>();
         Set(Mode.Default);
     }
 
+    //Sprite swapping
     public void Set(Mode mode)
     {
-        if (sr == null) sr = GetComponent<SpriteRenderer>();
-        switch (mode)
+        if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();   //can be called before Awake
+
+        _renderer.sprite = mode switch
         {
-            case Mode.Hand:      sr.sprite = handSprite; break;
-            case Mode.HandClick: sr.sprite = handClickSprite; break;
-            default:             sr.sprite = defaultSprite; break;
-        }
+            Mode.Hand => handSprite,
+            Mode.HandClick => handClickSprite,
+            _ => defaultSprite
+        };
     }
 }

@@ -27,7 +27,7 @@ public class geography : minigameController
     [SerializeField] private AudioClip overclockSound;
 
     private const float gameTime = 15f;
-    private const float endDelay = 15f;
+    private const float endDelay = 1.5f;
     private const string subjectId = "Geography";
     private const float spawnVolume = 0.5f;
     private const float blockVolume = 0.4f;
@@ -160,7 +160,6 @@ public class geography : minigameController
                 yield break;
             }
 
-            // ANIMATION: try again feedback
             yield return new WaitForSeconds(tutorialStepDelay);
         }
     }
@@ -299,7 +298,6 @@ public class geography : minigameController
 
     private IEnumerator Close()
     {
-        // ANIMATION: end feedback
         yield return new WaitForSecondsRealtime(endDelay);
         ClassroomInput.Instance.CloseMinigame(true);
     }

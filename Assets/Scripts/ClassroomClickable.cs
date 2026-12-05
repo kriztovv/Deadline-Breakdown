@@ -5,23 +5,31 @@ public class ClassroomClickable : MonoBehaviour
 {
     public UnityEvent onClick;
     public bool Interactable { get; set; } = true;
+    public bool Hovered { get; set; }
 
-    [SerializeField] private Transform visuals;      // child that scales on hover (not the one with the collider)
-    [SerializeField] private float hoverScale = 1.06f;
-    [SerializeField] private float hoverSpeed = 12f;
+    private const float HoverScale = 1.06f;
+    private const float HoverSpeed = 12f;
 
-    private Vector3 baseScale;
-    private bool hovered;
+    private Vector3 _baseScale;
 
-    private void Awake() { if (visuals == null) visuals = transform; baseScale = visuals.localScale; }
-    private void OnEnable() => hovered = false;
+    [SerializeField] private Transform visuals;
 
-    private void Update()
+    private void Awake()
     {
-        Vector3 target = baseScale * (hovered ? hoverScale : 1f);
-        visuals.localScale = Vector3.Lerp(visuals.localScale, target, hoverSpeed * Time.unscaledDeltaTime);
+        _baseScale = visuals.localScale;
     }
 
-    public void SetHovered(bool value) => hovered = value;
-    public void Click() => onClick.Invoke();
+    private void OnEnable()
+    {
+        Hovered = false;
+    }
+
+    //Hover animation
+    private void Update()
+    {
+        Vector3 target = _baseScale;
+        if (Hovered) target *= HoverScale;
+
+        visuals.localScale = Vector3.Lerp(visuals.localScale, target, HoverSpeed * Time.unscaledDeltaTime);
+    }
 }

@@ -2,10 +2,11 @@ using UnityEngine;
 
 public class HeldItemHints : MonoBehaviour
 {
+    private const float FadeSpeed = 8f;
+
     [SerializeField] private PickupController pickup;
     [SerializeField] private CanvasGroup heldGroup;
     [SerializeField] private GameObject eatLine;
-    [SerializeField] private float fadeSpeed = 8f;
 
     private void Start()
     {
@@ -13,15 +14,18 @@ public class HeldItemHints : MonoBehaviour
         eatLine.SetActive(false);
     }
 
+    //Hint fading
     private void Update()
     {
         Rigidbody held = pickup.Held;
-        bool holding = held != null;
+        float targetAlpha = 0f;
 
-        if (holding)
+        if (held != null)
+        {
+            targetAlpha = 1f;
             eatLine.SetActive(held.TryGetComponent(out Pill _));
+        }
 
-        float target = holding ? 1f : 0f;
-        heldGroup.alpha = Mathf.MoveTowards(heldGroup.alpha, target, fadeSpeed * Time.deltaTime);
+        heldGroup.alpha = Mathf.MoveTowards(heldGroup.alpha, targetAlpha, FadeSpeed * Time.deltaTime);
     }
 }

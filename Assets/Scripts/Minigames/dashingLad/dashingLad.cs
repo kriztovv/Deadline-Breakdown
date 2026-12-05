@@ -12,7 +12,7 @@ public class dashingLad : minigameController
         public float startX;
     }
 
-    public int segmentCount = 20;
+    public int segmentCount = 15;
     public float startSpeed = 1f;
 
     [SerializeField] private GameObject[] segmentPrefabs;

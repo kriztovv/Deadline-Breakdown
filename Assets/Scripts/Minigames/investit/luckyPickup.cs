@@ -8,9 +8,9 @@ public class luckyPickup : MonoBehaviour
     [SerializeField] private AudioClip moneySound;
     [SerializeField] private AudioClip goldSound;
 
-    private const float badVolume = 0.1f;
-    private const float moneyVolume = 0.3f;
-    private const float goldVolume = 1f;
+    private const float badVolume = 0.3f;
+    private const float moneyVolume = 0.25f;
+    private const float goldVolume = 0.8f;
 
     private investit _controllerScript;
     private readonly HashSet<GameObject> _collected = new HashSet<GameObject>();

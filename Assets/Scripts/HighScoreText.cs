@@ -1,21 +1,31 @@
 using TMPro;
 using UnityEngine;
 
-[RequireComponent(typeof(TMP_Text))]
 public class HighScoreText : MonoBehaviour
 {
-    [SerializeField] private string newBestSuffix = "  NEW!";   // leave empty to turn it off
+    private const string NewBestSuffix = "  NEW!";
 
-    private TMP_Text text;
+    private TMP_Text _text;
 
+    private void Awake()
+    {
+        _text = GetComponent<TMP_Text>();
+    }
+
+    //High score display
     private void OnEnable()
     {
-        if (text == null) text = GetComponent<TMP_Text>();
+        GameStats stats = GameStats.Instance;
 
-        var stats = GameStats.Instance;
-        if (stats == null) { text.text = PlayerPrefs.GetInt("highscore_v1", 0).ToString(); return; }
+        //No run yet, show the saved record
+        if (stats == null)
+        {
+            _text.text = PlayerPrefs.GetInt(GameStats.HighScoreKey, 0).ToString();
+            return;
+        }
 
-        bool newBest = stats.CommitHighScore();               // save first, then show
-        text.text = stats.HighScore + (newBest ? newBestSuffix : "");
+        bool newBest = stats.CommitHighScore();
+        _text.text = stats.HighScore.ToString();
+        if (newBest) _text.text += NewBestSuffix;
     }
 }

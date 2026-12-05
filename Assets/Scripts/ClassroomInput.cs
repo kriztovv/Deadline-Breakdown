@@ -1,53 +1,48 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Collections;
 
 public class ClassroomInput : MonoBehaviour
 {
     public static ClassroomInput Instance { get; private set; }
 
-    [Tooltip("Parent of the classroom camera, cursor, background and all cards")]
+    private const KeyCode QuitKey = KeyCode.Q;
+    private const float MinPlaySeconds = 10f;
+
+    private SubjectCard _hoveredCard;
+    private SubjectCard _pressedCard;
+    private ClassroomClickable _hoveredButton;
+    private ClassroomClickable _pressedButton;
+
+    private SubjectCard _openCard;
+    private string _openScene;
+    private float _openedAt;
+    private bool _playCounted;
+
+    private sceneController _sceneController;
+    private SpriteRenderer _cursorRenderer;
+    private CursorSkin _cursorSkin;
+
     [SerializeField] private GameObject classroomRoot;
-    [Tooltip("The camera that renders the classroom to the monitor")]
     [SerializeField] private Camera classroomCamera;
-    [SerializeField] private Transform cursorObject;   // the classroom's "cursor" sprite
+    [SerializeField] private Transform cursorObject;
 
-    private sceneController sceneController;
-    private SpriteRenderer cursorRenderer;
+    public bool MinigameOpen { get; private set; }
+    public bool InMinigame => MinigameOpen;
+    public string OpenSubject { get; private set; }
 
-    private SubjectCard hovered, pressed;
-    private bool minigameOpen;
-    private string openSubject;
-    
-    private ClassroomClickable hoveredC, pressedC;
-    
-    private CursorSkin cursorSkin;
-    
-    private string openScene;
-    
-    private void Awake() => Instance = this;
-    public bool MinigameOpen => minigameOpen;
-    
-    [SerializeField] private float minPlaySeconds = 10f;
-    private float openedAt;
-    private bool playCounted;
-    
-    public bool InMinigame => minigameOpen;
-    
-    private int gradeAtOpen;
-    private SubjectCard openCard;
-    
-    public string OpenSubject => openSubject;
+    //Setup
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     private void Start()
     {
-        sceneController = FindFirstObjectByType<sceneController>();
-        if (cursorObject != null) cursorRenderer = cursorObject.GetComponent<SpriteRenderer>();
-        if (cursorObject != null) cursorObject.TryGetComponent(out cursorSkin);
-        
+        _sceneController = FindFirstObjectByType<sceneController>();
+        _cursorRenderer = cursorObject.GetComponent<SpriteRenderer>();
+        _cursorSkin = cursorObject.GetComponent<CursorSkin>();
     }
-    
-    [SerializeField] private KeyCode quitKey = KeyCode.Escape;
 
     private void OnEnable()
     {
@@ -61,239 +56,234 @@ public class ClassroomInput : MonoBehaviour
         MonitorInput.OnKeyDown -= OnKey;
     }
 
-    private void OnKey(KeyCode key)
-    {
-        if (minigameOpen && key == quitKey)
-            CloseMinigame(false);   // quit without completing
-    }
-
-    private Vector2 CursorWorld() => classroomCamera.ViewportToWorldPoint(MonitorInput.CursorUV);
-
-    private SubjectCard CardUnderCursor()
-    {
-        if (!MonitorInput.CursorOnScreen) return null;
-        Collider2D col = classroomRoot.scene.GetPhysicsScene2D().OverlapPoint(CursorWorld());
-        return col != null ? col.GetComponentInParent<SubjectCard>() : null;
-    }
-
     private void Update()
     {
-        if (minigameOpen && !playCounted && Time.unscaledTime - openedAt >= minPlaySeconds)
+        if (MinigameOpen)
         {
-            playCounted = true;
-            GameStats.Instance.AddPlay(openSubject);
+            //Play count
+            if (!_playCounted && Time.unscaledTime - _openedAt >= MinPlaySeconds)
+            {
+                _playCounted = true;
+                GameStats.Instance.AddPlay(OpenSubject);
+            }
+            return;
         }
-        
-        if (minigameOpen) return;
 
-        if (cursorRenderer != null)
-        {
-            cursorRenderer.enabled = MonitorInput.CursorOnScreen;
-            if (MonitorInput.CursorOnScreen)
-                cursorObject.position = CursorWorld();
-        }
-        
-        ClassroomClickable c = ClickableUnderCursor();
-        if (c != hoveredC)
-        {
-            if (hoveredC != null) hoveredC.SetHovered(false);
-            hoveredC = c;
-        }
-        if (hoveredC != null) hoveredC.SetHovered(hoveredC.Interactable);
+        //Cursor position
+        _cursorRenderer.enabled = MonitorInput.CursorOnScreen;
+        if (MonitorInput.CursorOnScreen)
+            cursorObject.position = (Vector2)classroomCamera.ViewportToWorldPoint(MonitorInput.CursorUV);
 
-        SubjectCard card = CardUnderCursor();
-        if (card != hovered)
+        //Button hover
+        ClassroomClickable button = UnderCursor<ClassroomClickable>();
+        if (button != _hoveredButton)
         {
-            if (hovered != null) hovered.SetHovered(false);
-            hovered = card;
+            if (_hoveredButton != null) _hoveredButton.Hovered = false;
+            _hoveredButton = button;
         }
-        if (hovered != null) hovered.SetHovered(hovered.CanOpen);   // re-checked each frame, so a new assignment lights up while you hover
+        if (_hoveredButton != null) _hoveredButton.Hovered = _hoveredButton.Interactable;
 
-        RefreshCursor();
+        //Card hover
+        SubjectCard card = UnderCursor<SubjectCard>();
+        if (card != _hoveredCard)
+        {
+            if (_hoveredCard != null) _hoveredCard.SetHovered(false);
+            _hoveredCard = card;
+        }
+        if (_hoveredCard != null) _hoveredCard.SetHovered(_hoveredCard.CanOpen);
+
+        //Cursor sprite
+        bool overCard = _hoveredCard != null && _hoveredCard.CanOpen;
+        bool overButton = _hoveredButton != null && _hoveredButton.Interactable;
+        bool pressing = (overCard && _pressedCard == _hoveredCard) || (overButton && _pressedButton == _hoveredButton);
+
+        CursorSkin.Mode mode = CursorSkin.Mode.Default;
+        if (overCard || overButton) mode = CursorSkin.Mode.Hand;
+        if (pressing) mode = CursorSkin.Mode.HandClick;
+        _cursorSkin.Set(mode);
     }
 
-    private void RefreshCursor()
+    //Input
+    private void OnKey(KeyCode key)
     {
-        if (cursorSkin == null) return;
-
-        bool overCard = hovered != null && hovered.CanOpen;
-        bool overBtn = hoveredC != null && hoveredC.Interactable;
-        bool down = (overCard && pressed == hovered) || (overBtn && pressedC == hoveredC);
-
-        cursorSkin.Set(!(overCard || overBtn) ? CursorSkin.Mode.Default
-            : down ? CursorSkin.Mode.HandClick : CursorSkin.Mode.Hand);
+        if (MinigameOpen && key == QuitKey) CloseMinigame(false);
     }
 
-    private void OnInteraction(MonitorInteraction i)
+    private void OnInteraction(MonitorInteraction interaction)
     {
-        if (minigameOpen) return;
+        if (MinigameOpen) return;
 
-        if (i == MonitorInteraction.PrimaryDown)
+        if (interaction == MonitorInteraction.PrimaryDown)
         {
-            pressed = CardUnderCursor();
-            pressedC = ClickableUnderCursor();
-            
+            _pressedCard = UnderCursor<SubjectCard>();
+            _pressedButton = UnderCursor<ClassroomClickable>();
         }
-        else if (i == MonitorInteraction.PrimaryUp)
+        else if (interaction == MonitorInteraction.PrimaryUp)
         {
-            SubjectCard card = CardUnderCursor();
-            if (card != null && card == pressed && card.CanOpen) Open(card);
-            
-            ClassroomClickable c = ClickableUnderCursor();
-            if (c != null && c == pressedC && c.Interactable) c.Click();
-            pressedC = null;
-            
-            pressed = null;
+            SubjectCard card = UnderCursor<SubjectCard>();
+            if (card != null && card == _pressedCard && card.CanOpen) Open(card);
+
+            ClassroomClickable button = UnderCursor<ClassroomClickable>();
+            if (button != null && button == _pressedButton && button.Interactable) button.onClick.Invoke();
+
+            _pressedCard = null;
+            _pressedButton = null;
         }
     }
 
+    private T UnderCursor<T>() where T : Component
+    {
+        if (!MonitorInput.CursorOnScreen) return null;
+
+        Vector2 point = classroomCamera.ViewportToWorldPoint(MonitorInput.CursorUV);
+        Collider2D col = classroomRoot.scene.GetPhysicsScene2D().OverlapPoint(point);
+        if (col == null) return null;
+
+        return col.GetComponentInParent<T>();
+    }
+
+    //Opening minigames
     private void Open(SubjectCard card)
     {
-        minigameOpen = true;
-        openedAt = Time.unscaledTime;
-        playCounted = false;
-        
-        openSubject = card.SubjectId;
-        openScene = card.SceneName;
-        
-        openCard = card;
-        gradeAtOpen = AssignmentManager.Instance.GradeIndex(openSubject);
-        
-        if (cursorSkin != null) cursorSkin.Set(CursorSkin.Mode.Default);
-        if (hovered != null) hovered.SetHovered(false);
-        hovered = null;
+        MinigameOpen = true;
+        _openedAt = Time.unscaledTime;
+        _playCounted = false;
+
+        OpenSubject = card.SubjectId;
+        _openScene = card.SceneName;
+        _openCard = card;
+
+        _cursorSkin.Set(CursorSkin.Mode.Default);
+        if (_hoveredCard != null) _hoveredCard.SetHovered(false);
+        _hoveredCard = null;
 
         classroomRoot.SetActive(false);
-        sceneController.StartMinigame(openScene);
+        _sceneController.StartMinigame(_openScene);
         StartCoroutine(ConfigureMinigame());
     }
 
+    //Difficulty
     private IEnumerator ConfigureMinigame()
     {
-        Scene scene = SceneManager.GetSceneByName(openScene);
+        Scene scene = SceneManager.GetSceneByName(_openScene);
         yield return new WaitUntil(() => scene.isLoaded);
-        yield return null;   // one more frame, so Awake/OnEnable of everything in it have run
+        yield return null;   //let Awake and OnEnable run
 
-        int c = GameStats.Instance.Completions(openSubject);
-        switch (openScene)
+        int completions = GameStats.Instance.Completions(OpenSubject);
+        bool firstTime = completions == 0;
+
+        switch (_openScene)
         {
             case "bugfixing":
-                Debug.Log("Starting bugfixing. Completions: " + c);
-                bugfix bugfixScript = FindIn<bugfix>(scene);
-                if (c == 0) bugfixScript.tutorial = true; 
-                bugfixScript.spawnInterval = (float)(0.4 - c * 0.05);
-                bugfixScript.maxBugs = 10 + c * 2;
-                bugfixScript.StartGame();
+                bugfix bugs = FindIn<bugfix>(scene);
+                if (firstTime) bugs.tutorial = true;
+                bugs.spawnInterval = 0.4f - completions * 0.05f;
+                bugs.maxBugs = 10 + completions * 2;
+                bugs.StartGame();
                 break;
+
             case "pressBombardment":
-                Debug.Log("Starting press bombardment. Completions: " + c);
-                pressBombardment pressScript = FindIn<pressBombardment>(scene);
-                if (c == 0) pressScript.tutorial = true;
-                pressScript.startReadTime = (float)(4 - c * 0.25);
-                pressScript.startAnswerTime = (float)(6 - c * 0.25);
-                pressScript.StartGame();
+                pressBombardment press = FindIn<pressBombardment>(scene);
+                if (firstTime) press.tutorial = true;
+                press.startReadTime = 4f - completions * 0.25f;
+                press.startAnswerTime = 6f - completions * 0.25f;
+                press.StartGame();
                 break;
+
             case "investit":
-                Debug.Log("Starting invest-it. Completions: " + c);
-                minigameSpawner spawnScript = FindIn<minigameSpawner>(scene); 
-                investit investitScript = FindIn<investit>(scene);
-                if (c == 0) investitScript.tutorial = true;
-                spawnScript.startInterval = (float)(0.4 - c / 10f);
-                investitScript.requiredMoney = 10 +  c * 2;
-                investitScript.StartGame();
+                minigameSpawner spawner = FindIn<minigameSpawner>(scene);
+                investit invest = FindIn<investit>(scene);
+                if (firstTime) invest.tutorial = true;
+                spawner.startInterval = 0.4f - completions / 10f;
+                invest.requiredMoney = 10 + completions * 2;
+                invest.StartGame();
                 break;
+
             case "dashingLad":
-                Debug.Log("Starting dashing lad. Completions: " + c);
-                dashingLad ladScript = FindIn<dashingLad>(scene);
-                ladScript.segmentCount = 20 + c;
-                ladScript.startSpeed = 10 + c * 2;
-                ladScript.StartGame();
+                dashingLad lad = FindIn<dashingLad>(scene);
+                lad.segmentCount = 15 + completions;
+                lad.startSpeed = 10 + completions * 2;
+                lad.StartGame();
                 break;
+
             case "colorTheory":
-                Debug.Log("Starting color theory. Completions: " + c);
-                paintSpawner artScript = FindIn<paintSpawner>(scene);
-                if (c == 0) artScript.tutorial = true;
-                artScript.startPairs = 2 + c;
-                artScript.roundsToWin = 3 + c;
-                artScript.StartGame();
+                paintSpawner paint = FindIn<paintSpawner>(scene);
+                if (firstTime) paint.tutorial = true;
+                paint.startPairs = 2 + completions;
+                paint.roundsToWin = 3 + completions;
+                paint.StartGame();
                 break;
+
             case "mobliterator":
-                Debug.Log("Starting mobliterator. Completions: " + c);
-                mobliterator chemScript = FindIn<mobliterator>(scene);
-                if (c == 0) chemScript.tutorial = true;
-                chemScript.moleculeCount = 30 + 2 * c;
-                chemScript.StartGame();
+                mobliterator chemistry = FindIn<mobliterator>(scene);
+                if (firstTime) chemistry.tutorial = true;
+                chemistry.moleculeCount = 30 + completions * 2;
+                chemistry.StartGame();
                 break;
+
             case "geography":
-                Debug.Log("Starting geography. Completions: " + c);
-                geography geoScript = FindIn<geography>(scene);
-                if (c == 0) geoScript.tutorial = true;
-                geoScript.spawnDelay = (float)(1 - c * 0.05);
-                geoScript.projectileSpeed = (float)(4 + c * 0.2);
-                geoScript.StartGame();
+                geography geo = FindIn<geography>(scene);
+                if (firstTime) geo.tutorial = true;
+                geo.spawnDelay = 1f - completions * 0.05f;
+                geo.projectileSpeed = 4f + completions * 0.2f;
+                geo.StartGame();
                 break;
         }
-        
     }
 
     private static T FindIn<T>(Scene scene) where T : Component
     {
         foreach (GameObject root in scene.GetRootGameObjects())
         {
-            var found = root.GetComponentInChildren<T>(true);   // true = include inactive
+            T found = root.GetComponentInChildren<T>(true);
             if (found != null) return found;
         }
-        Debug.LogError($"{typeof(T).Name} not found in scene '{scene.name}'");
         return null;
     }
-    
+
+    //Closing minigames
     public void CloseMinigame(bool completed)
     {
-        if (!minigameOpen) return;        // also swallows the call coming back from StopMinigame()
-        minigameOpen = false;
+        if (!MinigameOpen) return;
+        MinigameOpen = false;
 
         if (completed)
         {
-            AssignmentManager.Instance.Complete(openSubject);
-            if (!playCounted) { playCounted = true; GameStats.Instance.AddPlay(openSubject); }
-            GameStats.Instance.AddCompletion(openSubject);
+            AssignmentManager.Instance.Complete(OpenSubject);
+            if (!_playCounted)
+            {
+                _playCounted = true;
+                GameStats.Instance.AddPlay(OpenSubject);
+            }
+            GameStats.Instance.AddCompletion(OpenSubject);
         }
+
         MonitorInput.Clear();
         StartCoroutine(CloseRoutine());
     }
 
     private IEnumerator CloseRoutine()
     {
-        if (SceneManager.GetSceneByName(openScene).isLoaded)
+        if (SceneManager.GetSceneByName(_openScene).isLoaded)
         {
-            sceneController.StopMinigame();
-            // wait until the scene is really gone, so its camera and cube never flash on the monitor
-            yield return new WaitUntil(() => !SceneManager.GetSceneByName(openScene).isLoaded);
-        }
-        else
-        {
-            Debug.LogWarning($"Scene '{openScene}' is not loaded; check the card's Scene Name.");
+            _sceneController.StopMinigame();
+            yield return new WaitUntil(() => !SceneManager.GetSceneByName(_openScene).isLoaded);
         }
         classroomRoot.SetActive(true);
-        var mgr = AssignmentManager.Instance;
-        int oldIdx = mgr.GradeIndex(openSubject);          // still the real, unchanged grade
-        int newIdx = mgr.PendingIndex(openSubject);
-        int delta = oldIdx - newIdx;                       // positive = improved
+
+        //Grade animation
+        AssignmentManager manager = AssignmentManager.Instance;
+        int oldIndex = manager.GradeIndex(OpenSubject);
+        int newIndex = manager.PendingIndex(OpenSubject);
+        int improvement = oldIndex - newIndex;
 
         float wait = 0f;
-        if (delta != 0 && openCard != null)
-            wait = openCard.PlayGradeChange(delta, mgr.LetterFor(oldIdx), mgr.LetterFor(newIdx));   // starts on the same frame, so no flash
+        if (improvement != 0)
+            wait = _openCard.PlayGradeChange(improvement, manager.LetterFor(oldIndex), manager.LetterFor(newIndex));
 
-        mgr.ApplyQueued();                                 // the manager now holds the new grades, but the card is holding the old letter
+        manager.ApplyQueued();
 
         if (wait > 0f) yield return new WaitForSecondsRealtime(wait);
-        mgr.ResolvePendingFail();                          // the banner, if a subject reached F
-    }
-    
-    private ClassroomClickable ClickableUnderCursor()
-    {
-        if (!MonitorInput.CursorOnScreen) return null;
-        Collider2D col = classroomRoot.scene.GetPhysicsScene2D().OverlapPoint(CursorWorld());
-        return col != null ? col.GetComponentInParent<ClassroomClickable>() : null;
+        manager.ResolvePendingFail();
     }
 }

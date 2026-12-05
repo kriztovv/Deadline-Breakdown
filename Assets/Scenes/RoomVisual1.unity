@@ -26244,10 +26244,10 @@ MonoBehaviour:
   - {fileID: 1945757274}
   explosiveChance: 0
   maxExplosivesArmed: 3
-  durationRange: {x: 30, y: 60}
+  durationRange: {x: 10, y: 25}
   waitForEntitiesToClear: 1
   firstSpawnDelay: 1
-  spawnIntervalRange: {x: 3, y: 8}
+  spawnIntervalRange: {x: 10, y: 15}
   maxAlive: 5
   maxTotal: 0
   launchSpeed: 3
@@ -45506,8 +45506,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 15.268357, y: 7.0764494, z: 1.5016108}
-  m_Center: {x: 2.9489427, y: 0.36755943, z: -3.465095}
+  m_Size: {x: 15.268357, y: 0.8239374, z: 1.9425087}
+  m_Center: {x: 2.9489427, y: -2.7586966, z: -3.685544}
 --- !u!1 &1819255594
 GameObject:
   m_ObjectHideFlags: 0

@@ -156,21 +156,19 @@ public class KillZone : MonoBehaviour
     {
         _inside.Remove(rb);
 
-        //Fuel feeds the furnace
-        if (isFurnaceKillzone && rb.TryGetComponent(out FurnaceFuel fuel))
-        {
-            if (!fuel.TryConsume()) return;
-            furnace.Burn(fuel.BurnValue);
-        }
-
         if (IsHeld(rb)) _pickup.ForgetHeld();
 
         Vector3 position = rb.position;
 
         if (rb.TryGetComponent(out PillEaterActionEntity eater)) eater.Despawn();
         else Destroy(rb.gameObject);
-
-        if (effectPrefab != null) Instantiate(effectPrefab, position, Quaternion.identity);
-        SFXManager.instance.PlaySFX(burnSound, transform, 0.6f);
+        
+        if (isFurnaceKillzone && rb.TryGetComponent(out FurnaceFuel fuel))
+        {
+            if (!fuel.TryConsume()) return;
+            furnace.Burn(fuel.BurnValue);
+            if (effectPrefab != null) Instantiate(effectPrefab, position, Quaternion.identity);
+            SFXManager.instance.PlaySFX(burnSound, transform, 0.6f);
+        }
     }
 }

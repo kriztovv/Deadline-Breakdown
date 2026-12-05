@@ -15,7 +15,7 @@ public class pressBombardment : minigameController
 
     [SerializeField] private businessQuestion[] questions;
     [SerializeField] private businessQuestion tutorialQuestion;
-    [SerializeField] private int questionCount = 10;
+    [SerializeField] private int questionCount = 5;
     [SerializeField] private bool shuffleAnswers = true;
     public bool tutorial;
 

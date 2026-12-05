@@ -27463,10 +27463,10 @@ MonoBehaviour:
   - {fileID: 1280366379}
   explosiveChance: 0
   maxExplosivesArmed: 3
-  durationRange: {x: 30, y: 60}
+  durationRange: {x: 10, y: 25}
   waitForEntitiesToClear: 1
   firstSpawnDelay: 1
-  spawnIntervalRange: {x: 3, y: 8}
+  spawnIntervalRange: {x: 5, y: 10}
   maxAlive: 5
   maxTotal: 0
   launchSpeed: 3

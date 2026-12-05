@@ -14,6 +14,10 @@ public class RoomSceneChanger : MonoBehaviour
     [Tooltip("Scene names of all rooms. They must be added to File > Build Profiles > Scene List.")]
     [SerializeField] string[] roomScenes;
 
+    [SerializeField] private GameObject transitionObject;
+    private RectTransform _transitionCanvas;
+    private CanvasGroup _transitionGroup;
+    
     [Header("Random timing")]
     [SerializeField] bool autoChange = true;
     [Tooltip("Seconds between room changes, picked at random from this range.")]
@@ -45,6 +49,9 @@ public class RoomSceneChanger : MonoBehaviour
 
     void Start()
     {
+        _transitionCanvas = transitionObject.GetComponent<RectTransform>();
+        _transitionGroup = transitionObject.GetComponent<CanvasGroup>();
+        
         // The room may already be loaded by now...
         for (int i = 0; i < SceneManager.sceneCount; i++)
         {
@@ -52,8 +59,25 @@ public class RoomSceneChanger : MonoBehaviour
             if (s.isLoaded && IsRoom(s.name)) { CurrentRoom = s; break; }
         }
         ScheduleNext();
+        StartCoroutine(StartTransition());
     }
 
+    private IEnumerator StartTransition()
+    {
+        yield return new WaitForSeconds(0.5f);
+        float angle = Mathf.DeltaAngle(0f, _transitionCanvas.localEulerAngles.x);
+
+        while (angle < 90f)
+        {
+            angle = Mathf.MoveTowards(angle, 90f, 120 * Time.deltaTime);
+            _transitionCanvas.localRotation = Quaternion.Euler(angle, 0f, 0f);
+            yield return null;
+        }
+        
+        _transitionCanvas.gameObject.SetActive(false);
+        _transitionGroup.alpha = 0f;
+    }
+    
     // ...or it may still be loading (e.g. another script starts it in Awake), so also listen for it.
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
