@@ -1,90 +1,81 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 public class geography : minigameController
 {
-    [Header("Spawning (follows timeScale)")]
-    public GameObject[] projectilePrefabs;      // each spawn picks one at random
-    public float spawnDelay = 1.5f;             // seconds between projectiles
-    public float spawnDelayRandomness = 0.5f;   // each delay is spawnDelay plus or minus up to this
-    public float projectileSpeed = 3f;          // units per second, not randomized
-    [SerializeField] private float spawnDistance = 7f;   // how far from the middle they appear (outside the visible area)
+    public GameObject[] projectilePrefabs;
+    public float spawnDelay = 1.5f;
+    public float spawnDelayRandomness = 0.5f;
+    public float projectileSpeed = 3f;
 
-    [Header("Tutorial (follows timeScale)")]
-    public bool tutorial;                          // true when the game starts = the scripted waves instead of the normal game
-    public float tutorialProjectileSpeed = 1.5f;   // slower than the normal ones
-    public float tutorialStepDelay = 1f;           // the pause between the groups (and before a repeat)
-    public float tutorialPairDelay = 0.4f;         // the short pause between the two of a pair (right/left, the diagonals)
+    public bool tutorial;
+    public float tutorialProjectileSpeed = 1.5f;
+    public float tutorialStepDelay = 1f;
+    public float tutorialPairDelay = 0.4f;
 
-    [Header("Shield (ignores timeScale)")]
-    [SerializeField] private Transform shield;           // a bar whose sprite faces up at the top position
-    [SerializeField] private float shieldRadius = 1.5f;  // distance of the shield from the middle
-    [SerializeField] private float snapSharpness = 18f;  // higher = snappier
+    [SerializeField] private float spawnDistance = 7f;
+    [SerializeField] private Transform shield;
+    [SerializeField] private float shieldRadius = 1.5f;
+    [SerializeField] private float snapSharpness = 18f;
+    [SerializeField] private Collider2D centerCollider;
+    [SerializeField] private Transform timerBar;
 
-    [Header("Middle")]
-    [SerializeField] private Collider2D centerCollider;  // the green dome, found on this object if empty
+    [SerializeField] private AudioClip spawnSound;
+    [SerializeField] private AudioClip blockSound;
+    [SerializeField] private AudioClip hitSound;
+    [SerializeField] private AudioClip overclockSound;
 
-    [Header("Counters")]
-    [SerializeField] private TMP_Text defendedText;
-    [SerializeField] private TMP_Text passedText;
+    private const float gameTime = 15f;
+    private const float endDelay = 15f;
+    private const string subjectId = "Geography";
+    private const float spawnVolume = 0.5f;
+    private const float blockVolume = 0.4f;
+    private const float hitVolume = 0.8f;
+    private const float overclockVolume = 1f;
+    private const int overclockChanges = 20;
+    private const float overclockWindow = 2f;
+    private const float overclockDuration = 3f;
 
-    [Header("Timer (ignores timeScale)")]
-    [SerializeField] private float gameTime = 60f;
-    [SerializeField] private Transform timerBar;         // scaled horizontally, runs out over gameTime, its left edge stays in place
-    [SerializeField] private float endDelay = 1.5f;      // real seconds between the end and closing the minigame
-
-    [Header("Grade")]
-    [SerializeField] private string subjectId = "Geography";
-    
-    [Header("Sounds")]
-    [SerializeField] private AudioClip spawnSound;       // a projectile appears
-    [SerializeField, Range(0f, 1f)] private float spawnVolume = 0.4f;
-    [SerializeField] private AudioClip blockSound;       // a projectile hits the shield
-    [SerializeField, Range(0f, 1f)] private float blockVolume = 0.8f;
-    [SerializeField] private AudioClip hitSound;         // a projectile goes through and hits the middle
-    [SerializeField, Range(0f, 1f)] private float hitVolume = 0.8f;
-
-    // The 5 directions, in degrees: 0 = right, 90 = top, 180 = left. Used for the spawns and the shield.
     private static readonly float[] Angles = { 0f, 45f, 90f, 135f, 180f };
 
     private readonly List<GameObject> _projectiles = new List<GameObject>();
-    private float _shieldAngle = 90f;
+    private Coroutine _tutorialRoutine;
     private float _spawnTimer;
     private float _elapsed;
     private bool _running;
-    private bool _tutorialMode;          // this run is the tutorial (no timer, no random spawns, no grade changes)
-    private Coroutine _tutorialRoutine;
+    private bool _tutorialMode;
     private int _defended, _passed;
+
+    private float _shieldAngle = 90f;
+    private float _lastInput = 90f;
+    private SpriteRenderer _shieldSprite;
+    private Color _shieldColor;
+    private readonly Queue<float> _directionChanges = new Queue<float>();
+    private bool _overclocked;
+    private float _overclockEnd;
 
     private bool _barReady;
     private Vector3 _barFullScale;
     private float _barLeftEdge;
     private float _barSpriteMinX;
 
-    public int Defended => _defended;   // for the grade conditions
+    public int Defended => _defended;
     public int Passed => _passed;
 
     protected override void MgAwake()
     {
-        if (centerCollider == null) centerCollider = GetComponent<Collider2D>();
+        _shieldSprite = shield.GetComponentInChildren<SpriteRenderer>();
+        _shieldColor = _shieldSprite.color;
     }
 
-    private void Play(AudioClip clip, float volume)
-    {
-        if (clip != null) SFXManager.instance.PlaySFX(clip, transform, volume);
-    }
-    
+    //Start
     public void StartGame()
     {
-        if (projectilePrefabs == null || projectilePrefabs.Length == 0)
-        {
-            Debug.LogWarning("geography: no projectile prefabs assigned", this);
-            return;
-        }
+        if (_tutorialRoutine != null) StopCoroutine(_tutorialRoutine);
 
-        if (_tutorialRoutine != null) { StopCoroutine(_tutorialRoutine); _tutorialRoutine = null; }
+        if (projectileSpeed > 9) projectileSpeed = 9;
+        if (spawnDelay < 0.2f) spawnDelay = 0.2f;
 
         ClearProjectiles();
         _defended = _passed = 0;
@@ -93,35 +84,41 @@ public class geography : minigameController
         _tutorialMode = tutorial;
         _running = true;
 
-        if (projectileSpeed > 9) projectileSpeed = 9;
-        if (spawnDelay < 0.2) spawnDelay = 0.2f;
+        _directionChanges.Clear();
+        _overclocked = false;
+        _shieldSprite.color = _shieldColor;
 
-        InitBar();
+        if (!_barReady)
+        {
+            _barReady = true;
+            _barFullScale = timerBar.localScale;
+            _barSpriteMinX = timerBar.GetComponent<SpriteRenderer>().sprite.bounds.min.x;
+            _barLeftEdge = timerBar.localPosition.x + _barSpriteMinX * _barFullScale.x;
+        }
+
         UpdateBar();
-        UpdateCounters();
-        SetBarVisible(!_tutorialMode);
+        timerBar.gameObject.SetActive(!_tutorialMode);
 
         if (_tutorialMode) _tutorialRoutine = StartCoroutine(TutorialRoutine());
     }
 
-    private void SetBarVisible(bool visible)
-    {
-        if (timerBar != null && timerBar.gameObject.activeSelf != visible)
-            timerBar.gameObject.SetActive(visible);
-    }
-    
+    //Update
     protected override void MgUpdate()
     {
-        UpdateShield();   // always, so it already follows the keys before the game starts
+        UpdateShield();
 
-        if (!_running || _tutorialMode) return;   // the tutorial has no timer and no random spawns
+        if (!_running || _tutorialMode) return;
 
-        // Timer: real time
+        //Timer, real time
         _elapsed += Time.unscaledDeltaTime;
         UpdateBar();
-        if (_elapsed >= gameTime) { EndGame(); return; }
+        if (_elapsed >= gameTime)
+        {
+            EndGame();
+            return;
+        }
 
-        // Spawning: world time
+        //Spawning, world time
         _spawnTimer -= Time.deltaTime;
         if (_spawnTimer <= 0f)
         {
@@ -130,27 +127,25 @@ public class geography : minigameController
         }
     }
 
-    // Tutorial: the same waves until the player lets nothing through, then the minigame ends
+    //Tutorial
     private IEnumerator TutorialRoutine()
     {
         while (_running)
         {
             _defended = _passed = 0;
-            UpdateCounters();
 
-            SpawnAt(90f, tutorialProjectileSpeed);    // 1 from the top
+            SpawnAt(90f, tutorialProjectileSpeed);
             yield return new WaitForSeconds(tutorialStepDelay);
 
-            SpawnAt(0f, tutorialProjectileSpeed);     // 1 from the right
+            SpawnAt(0f, tutorialProjectileSpeed);
             yield return new WaitForSeconds(tutorialPairDelay);
-            SpawnAt(180f, tutorialProjectileSpeed);   // then 1 from the left
+            SpawnAt(180f, tutorialProjectileSpeed);
             yield return new WaitForSeconds(tutorialStepDelay);
 
-            SpawnAt(45f, tutorialProjectileSpeed);    // 1 from each diagonal
+            SpawnAt(45f, tutorialProjectileSpeed);
             yield return new WaitForSeconds(tutorialPairDelay);
             SpawnAt(135f, tutorialProjectileSpeed);
 
-            // wait until the last ones were blocked or got through
             while (_running)
             {
                 _projectiles.RemoveAll(go => go == null);
@@ -161,94 +156,109 @@ public class geography : minigameController
 
             if (_passed == 0)
             {
-                EndGame();   // nothing got through
+                EndGame();
                 yield break;
             }
 
-            // something got through: from the start again
-            // ANIMATION: "try again" feedback
+            // ANIMATION: try again feedback
             yield return new WaitForSeconds(tutorialStepDelay);
         }
     }
 
-    // Shield
+    //Shield
     private float TargetAngle()
     {
-        Vector2 m = MovementInput;   // needs Use Horizontal Movement and Use Vertical Movement on
-        int x = m.x > 0.5f ? 1 : (m.x < -0.5f ? -1 : 0);
-        bool up = m.y > 0.5f;
+        Vector2 input = MovementInput;
+        bool up = input.y > 0.5f;
 
-        if (x == 0) return 90f;            // nothing, W, or A+D: top
-        if (x > 0) return up ? 45f : 0f;   // D: right, W+D: upper right
-        return up ? 135f : 180f;           // A: left, W+A: upper left
+        if (input.x > 0.5f) return up ? 45f : 0f;
+        if (input.x < -0.5f) return up ? 135f : 180f;
+        return 90f;
     }
 
     private void UpdateShield()
     {
-        if (shield == null) return;
+        float input = TargetAngle();
 
-        // eases toward the target: fast start, soft landing. The angle stays between 0 and 180, so right to left always sweeps over the top
+        //Overclock
+        if (_overclocked && Time.unscaledTime >= _overclockEnd)
+        {
+            _overclocked = false;
+            _shieldSprite.color = _shieldColor;
+        }
+
+        if (input != _lastInput)
+        {
+            _lastInput = input;
+
+            if (_running && !_overclocked)
+            {
+                _directionChanges.Enqueue(Time.unscaledTime);
+                while (_directionChanges.Peek() < Time.unscaledTime - overclockWindow) _directionChanges.Dequeue();
+
+                if (_directionChanges.Count >= overclockChanges)
+                {
+                    _directionChanges.Clear();
+                    _overclocked = true;
+                    _overclockEnd = Time.unscaledTime + overclockDuration;
+                    _shieldSprite.color = Color.red;
+                    SFXManager.instance.PlaySFX(overclockSound, transform, overclockVolume);
+                }
+            }
+        }
+
+        //Movement
+        float target = _overclocked ? 90f : input;
         float t = 1f - Mathf.Exp(-snapSharpness * Time.unscaledDeltaTime);
-        _shieldAngle = Mathf.Lerp(_shieldAngle, TargetAngle(), t);
+        _shieldAngle = Mathf.Lerp(_shieldAngle, target, t);
 
-        Vector2 pos = (Vector2)transform.position + Direction(_shieldAngle) * shieldRadius;
-        shield.position = new Vector3(pos.x, pos.y, shield.position.z);
-        shield.rotation = Quaternion.Euler(0f, 0f, _shieldAngle - 90f);   // faces away from the middle
+        Vector2 position = (Vector2)transform.position + Direction(_shieldAngle) * shieldRadius;
+        shield.position = new Vector3(position.x, position.y, shield.position.z);
+        shield.rotation = Quaternion.Euler(0f, 0f, _shieldAngle - 90f);
     }
 
-    // Projectiles
+    //Projectiles
     private void SpawnAt(float angle, float speed)
     {
         GameObject prefab = projectilePrefabs[Random.Range(0, projectilePrefabs.Length)];
-        if (prefab == null) return;
 
-        Vector2 dir = Direction(angle);
-        Vector2 pos = (Vector2)transform.position + dir * spawnDistance;
-
-        // as a child of this object, so it ends up in THIS scene (Instantiate alone uses the active scene)
-        GameObject go = Instantiate(prefab, new Vector3(pos.x, pos.y, transform.position.z), Quaternion.identity, transform);
-
-        if (!go.TryGetComponent(out geographyProjectile p)) p = go.AddComponent<geographyProjectile>();
-        p.Launch(this, -dir * speed);   // straight toward the middle
+        Vector2 direction = Direction(angle);
+        Vector2 position = (Vector2)transform.position + direction * spawnDistance;
+        GameObject go = Instantiate(prefab, new Vector3(position.x, position.y, transform.position.z), Quaternion.identity, transform);
+        go.GetComponent<geographyProjectile>().Launch(this, -direction * speed);
 
         _projectiles.Add(go);
-        Play(spawnSound, spawnVolume);
-        // ANIMATION: warning flash on the side it comes from
+        SFXManager.instance.PlaySFX(spawnSound, transform, spawnVolume);
+        // ANIMATION: warning flash on the spawn side
     }
 
-    // Called by the projectiles when they touch something
-    public void ProjectileTouched(geographyProjectile p, Collider2D other)
+    public void ProjectileTouched(geographyProjectile projectile, Collider2D other)
     {
-        if (!_running || p.Resolved) return;
+        if (!_running || projectile.Resolved) return;
 
-        if (shield != null && other.transform.IsChildOf(shield))
+        if (other.transform.IsChildOf(shield))
         {
-            p.Resolved = true;
+            projectile.Resolved = true;
             _defended++;
-            Play(blockSound, blockVolume);
-            // ANIMATION: block effect on the shield
+            SFXManager.instance.PlaySFX(blockSound, transform, blockVolume);
+            // ANIMATION: block effect
         }
         else if (other == centerCollider)
         {
-            p.Resolved = true;
+            projectile.Resolved = true;
             _passed++;
-            Play(hitSound, hitVolume);
-            if (!_tutorialMode && _passed % 2 == 0)   // the tutorial doesn't touch the grade
-            {
-                AssignmentManager.Instance.Worsen(subjectId);
-                Debug.Log("Grade worsened");
-            }
-            // ANIMATION: hit effect on the dome
+            SFXManager.instance.PlaySFX(hitSound, transform, hitVolume);
+            if (!_tutorialMode && _passed % 2 == 0) AssignmentManager.Instance.Worsen(subjectId);
+            // ANIMATION: hit effect
         }
-        
-        _projectiles.Remove(p.gameObject);
-        Destroy(p.gameObject);
-        UpdateCounters();
+
+        _projectiles.Remove(projectile.gameObject);
+        Destroy(projectile.gameObject);
     }
 
     private void ClearProjectiles()
     {
-        foreach (GameObject go in _projectiles) if (go != null) Destroy(go);
+        foreach (GameObject go in _projectiles) Destroy(go);
         _projectiles.Clear();
     }
 
@@ -259,80 +269,38 @@ public class geography : minigameController
 
     private static Vector2 Direction(float degrees)
     {
-        float rad = degrees * Mathf.Deg2Rad;
-        return new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
+        float radians = degrees * Mathf.Deg2Rad;
+        return new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
     }
 
-    private void UpdateCounters()
+    //Timer bar
+    private void UpdateBar()
     {
-        if (defendedText != null) defendedText.text = _defended.ToString();
-        if (passedText != null) passedText.text = _passed.ToString();
+        Vector3 scale = _barFullScale;
+        scale.x *= Mathf.Clamp01(1f - _elapsed / gameTime);
+        timerBar.localScale = scale;
+
+        Vector3 position = timerBar.localPosition;
+        position.x = _barLeftEdge - _barSpriteMinX * scale.x;
+        timerBar.localPosition = position;
     }
 
-    // End
+    //End
     private void EndGame()
     {
         if (!_running) return;
         _running = false;
-        ClearProjectiles();   // nothing may hit after the end
+        ClearProjectiles();
 
-        Debug.Log($"geography: defended {_defended}, passed {_passed}{(_tutorialMode ? " (tutorial)" : "")}");
+        if (!_tutorialMode && _passed == 0) AssignmentManager.Instance.Improve(subjectId);
 
-        if (!_tutorialMode && _passed == 0)
-        {
-            AssignmentManager.Instance.Improve(subjectId);
-        }
-
-        StartCoroutine(CloseRoutine());
+        StartCoroutine(Close());
     }
 
-    private IEnumerator CloseRoutine()
+    private IEnumerator Close()
     {
-        // ANIMATION: end feedback while the game waits to close
+        // ANIMATION: end feedback
         yield return new WaitForSecondsRealtime(endDelay);
         ClassroomInput.Instance.CloseMinigame(true);
-    }
-
-    // Timer bar (same as the other minigames)
-    private void InitBar()
-    {
-        if (timerBar == null || _barReady) return;
-        _barReady = true;
-
-        _barFullScale = timerBar.localScale;
-
-        // the bar shrinks towards its left edge, whatever the sprite's pivot is
-        var sr = timerBar.GetComponent<SpriteRenderer>();
-        _barSpriteMinX = (sr != null && sr.sprite != null) ? sr.sprite.bounds.min.x : 0f;
-        _barLeftEdge = timerBar.localPosition.x + _barSpriteMinX * _barFullScale.x;
-    }
-
-    private void UpdateBar()
-    {
-        if (timerBar == null || !_barReady) return;
-
-        float fraction = gameTime > 0f ? Mathf.Clamp01(1f - _elapsed / gameTime) : 0f;
-
-        Vector3 scale = _barFullScale;
-        scale.x = _barFullScale.x * fraction;
-        timerBar.localScale = scale;
-
-        Vector3 pos = timerBar.localPosition;
-        pos.x = _barLeftEdge - _barSpriteMinX * scale.x;
-        timerBar.localPosition = pos;
-    }
-
-    private void OnDrawGizmosSelected()   // shows the shield ring and the 5 spawn points in the Scene view
-    {
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, shieldRadius);
-
-        Gizmos.color = Color.red;
-        foreach (float a in Angles)
-        {
-            Vector3 p = transform.position + (Vector3)(Direction(a) * spawnDistance);
-            Gizmos.DrawWireSphere(p, 0.25f);
-            Gizmos.DrawLine(p, transform.position);
-        }
     }
 }
