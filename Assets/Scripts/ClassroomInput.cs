@@ -6,7 +6,7 @@ public class ClassroomInput : MonoBehaviour
 {
     public static ClassroomInput Instance { get; private set; }
 
-    private const KeyCode QuitKey = KeyCode.Escape;
+    private const KeyCode QuitKey = KeyCode.Q;
     private const float MinPlaySeconds = 10f;
 
     private SubjectCard _hoveredCard;

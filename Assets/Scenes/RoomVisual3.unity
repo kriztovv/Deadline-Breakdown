@@ -9186,6 +9186,7 @@ MonoBehaviour:
   excludedTags:
   - Window
   skipHeldItems: 1
+  movePlayer: 1
   destinations:
   - {fileID: 1546372836}
   - {fileID: 872855203}
@@ -9193,7 +9194,6 @@ MonoBehaviour:
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 1
 --- !u!65 &755905161
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9996,13 +9996,13 @@ MonoBehaviour:
     m_Bits: 4
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 1
   destinations:
   - {fileID: 336339051}
   - {fileID: 694716709}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 1
 --- !u!65 &879003070
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13829,12 +13829,12 @@ MonoBehaviour:
     m_Bits: 4
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 1
   destinations:
   - {fileID: 1019703296}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 1
 --- !u!65 &1159443581
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14746,12 +14746,12 @@ MonoBehaviour:
     m_Bits: 4
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 1
   destinations:
   - {fileID: 555187043}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 1
 --- !u!65 &1338801084
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16337,12 +16337,12 @@ MonoBehaviour:
     m_Bits: 4
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 1
   destinations:
   - {fileID: 555187043}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 1
 --- !u!65 &1494541384
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21293,7 +21293,7 @@ MonoBehaviour:
   debrisLifetime: 10
   action: {fileID: 2122013194}
   bangSound: {fileID: 8300000, guid: d0e545679db64314c8c585580458e366, type: 3}
-  bangSoundVolume: 0.6
+  bangSoundVolume: 0.3
   placeSound: {fileID: 8300000, guid: 604900329ff71f560bb61c2d41701609, type: 3}
   placeSoundVolume: 1
 --- !u!65 &2122013196

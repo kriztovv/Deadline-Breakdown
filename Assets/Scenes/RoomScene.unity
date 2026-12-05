@@ -6832,7 +6832,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 68be5594fde4ccc418e079a15d06ac9d, type: 2}
   - {fileID: 11400000, guid: be83eb9dcd540b64ab5df459504247ff, type: 2}
   - {fileID: 11400000, guid: 80447569c8bc5de45a639d94140bc798, type: 2}
-  interval: 1
+  interval: 100
   notificationPrefab: {fileID: 546171452409475748, guid: bc5e3ca5fa27339ab8c6bff232938783, type: 3}
   sceneObjects:
   - key: boosterpack
@@ -6869,8 +6869,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba2236de985aa2c4f8ffca9c08d3b71e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GradeRaiser
-  baseInterval: 10
-  minInterval: 5
+  baseInterval: 90
+  minInterval: 90
 --- !u!114 &313473880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11669,7 +11669,7 @@ MonoBehaviour:
     prefab: {fileID: 2261265432391458134, guid: 6bd85a826a133d44cba5c281c9e20396, type: 3}
     weight: 10
   intervalRange: {x: 15, y: 25}
-  maxActivePills: 10
+  maxActivePills: 5
   occupiedRadius: 0.3
 --- !u!1001 &523672866
 PrefabInstance:
