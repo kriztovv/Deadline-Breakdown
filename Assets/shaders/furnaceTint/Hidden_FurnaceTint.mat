@@ -25,7 +25,7 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Cold: 0
+    - _Cold: -0
     - _ColdSaturation: -0.25
     - _EdgeInner: 0.4
     - _EdgeStrength: 0.5
