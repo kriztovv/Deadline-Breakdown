@@ -6855,7 +6855,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 68be5594fde4ccc418e079a15d06ac9d, type: 2}
   - {fileID: 11400000, guid: be83eb9dcd540b64ab5df459504247ff, type: 2}
   - {fileID: 11400000, guid: 80447569c8bc5de45a639d94140bc798, type: 2}
-  interval: 1
+  interval: 100
   notificationPrefab: {fileID: 546171452409475748, guid: bc5e3ca5fa27339ab8c6bff232938783, type: 3}
   sceneObjects:
   - key: boosterpack
@@ -11696,8 +11696,8 @@ MonoBehaviour:
   - name: antipill
     prefab: {fileID: 2261265432391458134, guid: 6bd85a826a133d44cba5c281c9e20396, type: 3}
     weight: 10
-  intervalRange: {x: 1, y: 3}
-  maxActivePills: 6
+  intervalRange: {x: 15, y: 25}
+  maxActivePills: 10
   occupiedRadius: 0.3
 --- !u!1001 &523672866
 PrefabInstance:
@@ -13137,8 +13137,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58d688e47aa0571b58ede062d5f7d6e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomActionManager
-  minDelay: 5
-  maxDelay: 10
+  minDelay: 30
+  maxDelay: 60
   perActionCooldown: 1
   maxConcurrent: 10
   actions: []
@@ -40457,8 +40457,8 @@ MonoBehaviour:
   - RoomVisual2
   - RoomVisual3
   autoChange: 1
-  intervalRange: {x: 10, y: 15}
-  unscaledTimer: 0
+  intervalRange: {x: 90, y: 130}
+  unscaledTimer: 1
   music:
   - {fileID: 8300000, guid: a2ca1426007b531d3bd05d99d0a3bf27, type: 3}
   - {fileID: 8300000, guid: 860a2014438948e038d5bf91ed3c636a, type: 3}
