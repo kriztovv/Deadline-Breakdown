@@ -3,186 +3,148 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// Randomly swaps the room scene while the player and items stay in the main scene.
-/// The next room is loaded in the background (inactive) while the transition builds up,
-/// then switched in at the transition's peak. Call ChangeRoom() to trigger one manually.
-/// </summary>
 public class RoomSceneChanger : MonoBehaviour
 {
-    [Header("Rooms")]
-    [Tooltip("Scene names of all rooms. They must be added to File > Build Profiles > Scene List.")]
-    [SerializeField] string[] roomScenes;
-
-    [Header("Random timing")]
-    [SerializeField] bool autoChange = true;
-    [Tooltip("Seconds between room changes, picked at random from this range.")]
-    [SerializeField] Vector2 intervalRange = new Vector2(30f, 90f);
-    [Tooltip("Off: the timer follows game time, so slowed time slows it too.")]
-    [SerializeField] bool unscaledTimer = false;
-
-    [SerializeField] List<AudioClip> music;
-    [SerializeField] AudioSource musicSource;
-    
     public bool running = false;
-
-    /// <summary>Set to false to pause room changes (e.g. in your death sequence, or during a cutscene).</summary>
-    public bool AllowChanges { get; set; } = true;
-
-    /// <summary>Fired once the new room is active and the old one is gone, while the screen is still covered.
-    /// Use it to reposition the player or re-seed your pill spawn points.</summary>
     public event System.Action<Scene> RoomChanged;
 
+    private float _timer;
+
+    [SerializeField] private string[] roomScenes;
+    [SerializeField] private bool autoChange = true;
+    [SerializeField] private Vector2 intervalRange = new Vector2(30f, 90f);
+    [SerializeField] private bool unscaledTimer = false;
+
+    [SerializeField] private List<AudioClip> music;
+    [SerializeField] private AudioSource musicSource;
+
+    public bool AllowChanges { get; set; } = true;
     public Scene CurrentRoom { get; private set; }
     public bool IsChanging { get; private set; }
 
-    float timer;
-    float missingTime;
-    bool warnedMissing;
-
-    void OnEnable()  => SceneManager.sceneLoaded += OnSceneLoaded;
-    void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
-
-    void Start()
+    //Finding the starting room
+    private void OnEnable()
     {
-        // The room may already be loaded by now...
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void Start()
+    {
         for (int i = 0; i < SceneManager.sceneCount; i++)
         {
-            Scene s = SceneManager.GetSceneAt(i);
-            if (s.isLoaded && IsRoom(s.name)) { CurrentRoom = s; break; }
+            Scene scene = SceneManager.GetSceneAt(i);
+            if (!scene.isLoaded || System.Array.IndexOf(roomScenes, scene.name) < 0) continue;
+
+            CurrentRoom = scene;
+            break;
         }
-        ScheduleNext();
+        _timer = Random.Range(intervalRange.x, intervalRange.y);
     }
 
-    // ...or it may still be loading (e.g. another script starts it in Awake), so also listen for it.
-    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (IsChanging) return;   // rooms we load ourselves are handled in SwapRooms
-        if (IsRoom(scene.name)) CurrentRoom = scene;
+        if (!IsChanging && System.Array.IndexOf(roomScenes, scene.name) >= 0) CurrentRoom = scene;
     }
 
-    void Update()
+    //Timer
+    private void Update()
     {
-        if (!autoChange || !AllowChanges || IsChanging || !running) return;
+        if (!running || !autoChange || !AllowChanges || IsChanging || !CurrentRoom.IsValid()) return;
 
-        // Wait until a listed room scene has actually loaded; warn once if it never does.
-        if (!CurrentRoom.IsValid())
-        {
-            missingTime += Time.unscaledDeltaTime;
-            if (missingTime > 5f && !warnedMissing)
-            {
-                warnedMissing = true;
-                Debug.LogWarning("RoomSceneChanger: still no listed room scene loaded after 5 s. " +
-                                 "Check that the names in 'Room Scenes' match the loaded scene exactly.");
-            }
-            return;
-        }
+        float step = Time.deltaTime;
+        if (unscaledTimer) step = Time.unscaledDeltaTime;
+        _timer -= step;
 
-        timer -= unscaledTimer ? Time.unscaledDeltaTime : Time.deltaTime;
-        if (timer <= 0f)
-        {
-            if (!ChangeRoom()) timer = 1f;   // couldn't start (e.g. transition busy): retry shortly
-        }
+        if (_timer <= 0f && !ChangeRoom()) _timer = 1f;   //retry shortly
     }
 
-    /// <summary>Starts a room change now. Returns false if one can't start.</summary>
-    [ContextMenu("Change Room Now")]
+    //Room changing
     public bool ChangeRoom()
     {
-        if (IsChanging || roomScenes == null || roomScenes.Length < 2 || !CurrentRoom.IsValid()) return false;
+        if (IsChanging || roomScenes.Length < 2 || !CurrentRoom.IsValid()) return false;
         if (SceneTransition.Instance != null && SceneTransition.Instance.IsPlaying) return false;
 
-        string next = PickNextRoom();
-        if (next == null) return false;
+        //Never the same room twice in a row
+        var pool = new List<string>();
+        foreach (string room in roomScenes)
+        {
+            if (room != CurrentRoom.name) pool.Add(room);
+        }
+        if (pool.Count == 0) return false;
 
-        StartCoroutine(ChangeRoutine(next));
+        StartCoroutine(ChangeRoutine(pool[Random.Range(0, pool.Count)]));
         return true;
     }
 
-    IEnumerator ChangeRoutine(string nextName)
+    private IEnumerator ChangeRoutine(string nextName)
     {
         IsChanging = true;
 
-        // 1) Start loading the next room in the background. It stays inactive until we allow it.
+        //Load in the background
         AsyncOperation load = SceneManager.LoadSceneAsync(nextName, LoadSceneMode.Additive);
         load.allowSceneActivation = false;
 
-        // 2) Play the transition. SwapRooms() runs at its peak.
-        Coroutine playing = SceneTransition.Instance != null
-            ? SceneTransition.Instance.Play(() => SwapRooms(load, nextName))
-            : null;
+        //Swap at the peak of the transition
+        Coroutine transition = null;
+        if (SceneTransition.Instance != null)
+            transition = SceneTransition.Instance.Play(() => SwapRooms(load, nextName));
 
-        if (playing != null)
-            yield return playing;
-        else
-            yield return SwapRooms(load, nextName);   // no transition available: swap immediately
+        if (transition != null) yield return transition;
+        else yield return SwapRooms(load, nextName);
 
         IsChanging = false;
-        ScheduleNext();
+        _timer = Random.Range(intervalRange.x, intervalRange.y);
     }
 
-    // =====================================================================================
-    //  THE SPOT: this runs at the peak of the transition, while the screen is covered.
-    //  Put anything that must happen "during the cut" here (or hook RoomChanged).
-    // =====================================================================================
-    IEnumerator SwapRooms(AsyncOperation load, string nextName)
+    private IEnumerator SwapRooms(AsyncOperation load, string nextName)
     {
-        // Wait until the new room has finished loading. With activation blocked it stops at 0.9.
-        while (load.progress < 0.9f) yield return null;
+        while (load.progress < 0.9f) yield return null;   //stops at 0.9 until activated
 
+        //Hide the old room
         Scene oldRoom = CurrentRoom;
-
-        // Hide the old room right away so the two rooms never show at the same time.
         if (oldRoom.IsValid() && oldRoom.isLoaded)
-            foreach (GameObject go in oldRoom.GetRootGameObjects()) go.SetActive(false);
+        {
+            foreach (GameObject root in oldRoom.GetRootGameObjects()) root.SetActive(false);
+        }
 
-        // Switch the new room on.
+        //Activate the new room
         load.allowSceneActivation = true;
         while (!load.isDone) yield return null;
-        
+
         Scene newRoom = SceneManager.GetSceneByName(nextName);
-        SceneManager.SetActiveScene(newRoom);   // lighting settings and new objects follow the active scene
+        SceneManager.SetActiveScene(newRoom);
         CurrentRoom = newRoom;
 
-        //Change music
-        Debug.Log(CurrentRoom.name);
-        switch (CurrentRoom.name)
+        //Music
+        int track = -1;
+        switch (newRoom.name)
         {
             case "RoomVisual1":
-                musicSource.clip = music[0];
-                musicSource.Play();
+                track = 0;
                 break;
+
             case "RoomVisual2":
-                musicSource.clip = music[1];
-                musicSource.Play();
+                track = 1;
                 break;
+
             case "RoomVisual3":
-                musicSource.clip = music[2];
-                musicSource.Play();
+                track = 2;
                 break;
         }
-        
-        // Remove the old room.
-        if (oldRoom.IsValid() && oldRoom.isLoaded)
-            yield return SceneManager.UnloadSceneAsync(oldRoom);
+
+        if (track >= 0)
+        {
+            musicSource.clip = music[track];
+            musicSource.Play();
+        }
+
+        if (oldRoom.IsValid() && oldRoom.isLoaded) yield return SceneManager.UnloadSceneAsync(oldRoom);
 
         RoomChanged?.Invoke(newRoom);
     }
-
-    string PickNextRoom()
-    {
-        var pool = new List<string>();
-        foreach (string n in roomScenes)
-            if (!string.IsNullOrEmpty(n) && n != CurrentRoom.name) pool.Add(n);   // never the same room twice in a row
-        return pool.Count > 0 ? pool[Random.Range(0, pool.Count)] : null;
-    }
-
-    bool IsRoom(string sceneName)
-    {
-        if (roomScenes == null) return false;
-        foreach (string n in roomScenes) if (n == sceneName) return true;
-        return false;
-    }
-
-    void ScheduleNext() => timer = Random.Range(intervalRange.x, intervalRange.y);
 }

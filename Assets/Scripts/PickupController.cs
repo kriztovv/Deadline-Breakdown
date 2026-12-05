@@ -4,195 +4,153 @@ using UnityEngine.UI;
 
 public class PickupController : MonoBehaviour
 {
-    [Header("Pickup Settings")]
+    public Rigidbody heldRB;
+    public event System.Action<Rigidbody> Grabbed;
+    public event System.Action<Rigidbody, bool> Released;   //bool = thrown
+
+    private Rigidbody _hoveredRb;
+    private GameObject _hoveredStatic;
+
+    private Collider[] _heldColliders;
+    private Quaternion _heldRotation;
+    private float _heldTimer;
+
     [SerializeField] private Transform holdArea;
     [SerializeField] private Collider playerCollider;
-    [SerializeField] private AudioClip pickupSound;
-    [SerializeField] private AudioClip throwSound;
-
-    [Header("Targeting")]
-    [SerializeField] private float pickupRange = 5f;
-    [SerializeField] private float grabRadius = 0.15f;      // thickness of the ray
-    [SerializeField] private LayerMask pickupMask = ~0;     // set to your pickup layer if you like
-    [SerializeField] private LayerMask interactableStaticMask = ~0; 
-    [SerializeField] private LayerMask blockerMask = 0;   // doors (and anything else that hides pills)
-
-    [Header("Crosshair")]
+    [SerializeField] private DoorInteractor doors;
     [SerializeField] private RectTransform crosshair;
     [SerializeField] private Image crosshairImage;
+    [SerializeField] private AudioClip throwSound;
+
+    [SerializeField] private float pickupRange = 5f;
+    [SerializeField] private float grabRadius = 0.15f;
+    [SerializeField] private LayerMask pickupMask = ~0;
+    [SerializeField] private LayerMask interactableStaticMask = ~0;
+    [SerializeField] private LayerMask blockerMask = 0;
+
     [SerializeField] private float normalSize = 8f;
     [SerializeField] private float hoverSize = 18f;
     [SerializeField] private float heldSize = 12f;
+    [SerializeField] private float crosshairLerp = 14f;
     [SerializeField] private Color normalColor = new Color(1f, 1f, 1f, 0.6f);
     [SerializeField] private Color hoverColor = new Color(1f, 1f, 1f, 1f);
     [SerializeField] private Color staticInteractableColor = new Color(1f, 1f, 1f, 1f);
-    [SerializeField] private float crosshairLerp = 14f;
+    [SerializeField] private Color doorHoverColor = new Color(1f, 0.85f, 0.2f, 1f);
 
-    [Header("Physics Parameters")]
     [SerializeField] private float followSpeed = 14f;
     [SerializeField] private float maxSpeed = 10f;
     [SerializeField] private float rotateSpeed = 10f;
+    [SerializeField] private float rotateSensitivity = 0.3f;
     [SerializeField] private float throwForce = 8f;
     [SerializeField] private float dropSpeedLimit = 3f;
     [SerializeField] private float swoopTime = 0.25f;
-
-    [Header("Held Pose")]
-    //[SerializeField] private Vector3 heldEulerOffset = Vector3.zero;
     [SerializeField] private bool faceCamera = true;
-    
-    [Header("Rotation While Held")]
-    [SerializeField] private float rotateSensitivity = 0.3f;
-    [SerializeField] private bool resetRotationOnPickup = true;
-    
-    [Header("Doors")]
-    [SerializeField] private DoorInteractor doors;
-    [SerializeField] private Color doorHoverColor = new Color(1f, 0.85f, 0.2f, 1f);   // yellow
-
-    private Quaternion heldRotation;   // item's rotation relative to the way you're facing
-    private Quaternion CameraYaw => Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
     [SerializeField] private Vector3 heldEulerOffset = Vector3.zero;
-    
-    public bool IsRotating { get; private set; }
 
-    public Rigidbody heldRB;
-    private Collider[] heldColliders;
-    private float heldTimer;
-    private Rigidbody hoveredRB;
-    private GameObject _hoveredStatic;
-    public bool holding;
-    
+    public bool IsRotating { get; private set; }
     public Rigidbody Held => heldRB;
-    public event System.Action<Rigidbody> Grabbed;            // something was picked up
-    public event System.Action<Rigidbody, bool> Released;     // something was let go, bool = thrown
+    private Quaternion CameraYaw => Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
 
     private void Update()
     {
-        if (Mouse.current == null) return;
+        Mouse mouse = Mouse.current;
 
-        hoveredRB = heldRB == null ? FindTargetRb() : null;
-        _hoveredStatic = FindTargetStatic();
+        //Targeting
+        _hoveredRb = null;
+        if (heldRB == null) _hoveredRb = FindTargetRb();
 
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        _hoveredStatic = null;
+        if (Physics.SphereCast(transform.position, grabRadius, transform.forward,
+                out RaycastHit hit, pickupRange, interactableStaticMask, QueryTriggerInteraction.Ignore))
+            _hoveredStatic = hit.transform.gameObject;
+
+        //Input
+        if (mouse.leftButton.wasPressedThisFrame)
         {
-            if (heldRB == null) TryPickup(hoveredRB, _hoveredStatic);
+            if (heldRB == null) TryPickup();
             else Drop(false);
         }
 
-        if (heldRB != null && Mouse.current.rightButton.wasPressedThisFrame)
-            Drop(true);
-        
-        IsRotating = heldRB != null && Keyboard.current != null && Keyboard.current.rKey.isPressed;
+        if (heldRB != null && mouse.rightButton.wasPressedThisFrame) Drop(true);
 
+        //Rotating held item
+        IsRotating = heldRB != null && Keyboard.current.rKey.isPressed;
         if (IsRotating)
         {
-            Vector2 delta = Mouse.current.delta.ReadValue() * rotateSensitivity;
-            delta = Vector2.ClampMagnitude(delta, 60f);
+            Vector2 delta = Vector2.ClampMagnitude(mouse.delta.ReadValue() * rotateSensitivity, 60f);
 
             Quaternion next = Quaternion.AngleAxis(-delta.x, Vector3.up)
                               * Quaternion.AngleAxis(delta.y, transform.right)
-                              * (CameraYaw * heldRotation);
+                              * (CameraYaw * _heldRotation);
 
-            // keep the target at most 90 degrees ahead of the item
+            //Stay within 90 degrees of the item
             Quaternion limited = Quaternion.RotateTowards(heldRB.rotation, next, 90f);
-            heldRotation = Quaternion.Inverse(CameraYaw) * limited;
+            _heldRotation = Quaternion.Inverse(CameraYaw) * limited;
         }
 
         UpdateCrosshair();
     }
 
+    //Held item movement
     private void FixedUpdate()
     {
-        if (heldRB != null) MoveHeld();
+        if (heldRB == null) return;
+
+        _heldTimer += Time.fixedUnscaledDeltaTime;
+        float ease = Mathf.SmoothStep(0f, 1f, _heldTimer / swoopTime);
+
+        Vector3 toTarget = holdArea.position - heldRB.position;
+        heldRB.linearVelocity = Vector3.ClampMagnitude(toTarget * followSpeed, maxSpeed) * Mathf.Lerp(0.4f, 1f, ease);
+
+        Quaternion delta = CameraYaw * _heldRotation * Quaternion.Inverse(heldRB.rotation);
+        delta.ToAngleAxis(out float angle, out Vector3 axis);
+        if (angle > 180f) angle -= 360f;   //shortest way round
+
+        heldRB.angularVelocity = Vector3.zero;
+        if (Mathf.Abs(angle) > 0.1f) heldRB.angularVelocity = axis.normalized * (angle * Mathf.Deg2Rad * rotateSpeed);
     }
 
-    // SphereCast is a "fat" raycast, so small objects are much easier to hit
+    //Targeting (SphereCast makes small objects easier to hit)
     private Rigidbody FindTargetRb()
     {
         if (!Physics.SphereCast(transform.position, grabRadius, transform.forward,
                 out RaycastHit hit, pickupRange, pickupMask, QueryTriggerInteraction.Ignore))
+        {
             return null;
-
+        }
+        
         Rigidbody rb = hit.collider.attachedRigidbody;
-        if (rb == null || rb.isKinematic) return null;
+        if (rb == null || rb.isKinematic)
+        {
+            return null;
+        }
 
-        // Something like a door in front of the pill hides it
-        if (blockerMask.value != 0 &&
-            Physics.Raycast(transform.position, transform.forward, out RaycastHit block,
+        //Hidden behind a blocker
+        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit block,
                 hit.distance, blockerMask, QueryTriggerInteraction.Ignore)
             && block.collider.attachedRigidbody != rb)
+        {
             return null;
+        }
 
         return rb;
     }
 
-    private GameObject FindTargetStatic()
+    //Picking up and dropping
+    private void TryPickup()
     {
-        if (Physics.SphereCast(transform.position, grabRadius, transform.forward,
-                out RaycastHit hit, pickupRange, interactableStaticMask, QueryTriggerInteraction.Ignore))
+        if (_hoveredStatic != null)
         {
-            return hit.transform.gameObject;
-        }
-        return null;
-    }
-    
-    public void ForgetHeld()
-    {
-        heldRB = null;
-    }
-
-    private void UpdateCrosshair()
-    {
-        if (crosshair == null) return;
-
-        bool doorHover = doors != null && heldRB == null && doors.IsHovering;
-
-        float targetSize = normalSize;
-        Color targetColor = normalColor;
-        
-        if (heldRB != null)
-        {
-            targetSize = heldSize;
-            targetColor = hoverColor;
-        } else if (_hoveredStatic != null)
-        {
-            targetColor = staticInteractableColor;
-            targetSize = hoverSize;
-        }
-        else if (hoveredRB != null)
-        {
-            targetSize = hoverSize;
-            targetColor = hoverColor;
-        }
-        else if (doorHover)
-        {
-            targetSize = hoverSize;
-            targetColor = doorHoverColor;
-        }
-
-        float size = Mathf.Lerp(crosshair.sizeDelta.x, targetSize, crosshairLerp * Time.deltaTime);
-        crosshair.sizeDelta = new Vector2(size, size);
-
-        if (crosshairImage != null)
-            crosshairImage.color = Color.Lerp(crosshairImage.color, targetColor, crosshairLerp * Time.deltaTime);
-    }
-
-    private void TryPickup(Rigidbody rb, GameObject staticInteractable)
-    {
-        if (rb == null && staticInteractable == null) return;
-
-        if (staticInteractable != null)
-        {
-            if (staticInteractable.TryGetComponent(out IRoomInteractable interactable))
-                interactable.Interact();
+            if (_hoveredStatic.TryGetComponent(out IRoomInteractable interactable)) interactable.Interact();
             return;
         }
-        
-        heldRotation = faceCamera
-            ? Quaternion.Euler(0f, 180f, 0f) * Quaternion.Euler(heldEulerOffset)    // preset pose, facing you
-            : Quaternion.Inverse(CameraYaw) * Quaternion.Euler(heldEulerOffset);    // preset world pose at pickup
-        
-        heldRB = rb;
-        heldTimer = 0f;
+        if (_hoveredRb == null) return;
+
+        _heldRotation = Quaternion.Inverse(CameraYaw) * Quaternion.Euler(heldEulerOffset);
+        if (faceCamera) _heldRotation = Quaternion.Euler(0f, 180f, 0f) * Quaternion.Euler(heldEulerOffset);
+
+        heldRB = _hoveredRb;
+        _heldTimer = 0f;
         heldRB.useGravity = false;
         heldRB.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
         heldRB.maxAngularVelocity = 20f;
@@ -200,34 +158,13 @@ public class PickupController : MonoBehaviour
         heldRB.angularDamping = 8f;
         heldRB.interpolation = RigidbodyInterpolation.Interpolate;
 
-        //SFXManager.instance.PlaySFX(pickupSound, transform, 0.5f);
-        
-        heldColliders = heldRB.GetComponentsInChildren<Collider>();
-        if (playerCollider != null)
-            foreach (var c in heldColliders)
-                Physics.IgnoreCollision(c, playerCollider, true);
-        
-        Grabbed?.Invoke(rb);
-    }
+        _heldColliders = heldRB.GetComponentsInChildren<Collider>();
+        foreach (Collider col in _heldColliders) Physics.IgnoreCollision(col, playerCollider, true);
 
-    private void MoveHeld()
-    {
-        heldTimer += Time.fixedUnscaledDeltaTime;
-        float ease = Mathf.SmoothStep(0f, 1f, heldTimer / swoopTime);
-
-        Vector3 toTarget = holdArea.position - heldRB.position;
-        Vector3 vel = Vector3.ClampMagnitude(toTarget * followSpeed, maxSpeed) * Mathf.Lerp(0.4f, 1f, ease);
-        heldRB.linearVelocity = vel;
-
-        Quaternion target = CameraYaw * heldRotation;
-
-        Quaternion delta = target * Quaternion.Inverse(heldRB.rotation);
-        delta.ToAngleAxis(out float angle, out Vector3 axis);
-        if (angle > 180f) angle -= 360f;   // take the shortest way round
-
-        heldRB.angularVelocity = Mathf.Abs(angle) > 0.1f
-            ? axis.normalized * (angle * Mathf.Deg2Rad * rotateSpeed)
-            : Vector3.zero;
+        if (Grabbed != null)
+        {
+            Grabbed(heldRB);
+        }
     }
 
     private void Drop(bool throwIt)
@@ -243,16 +180,54 @@ public class PickupController : MonoBehaviour
             heldRB.angularVelocity = Random.insideUnitSphere * 4f;
             SFXManager.instance.PlaySFX(throwSound, transform, 0.5f);
         }
-        else
+        else heldRB.linearVelocity = Vector3.ClampMagnitude(heldRB.linearVelocity, dropSpeedLimit);
+
+        foreach (Collider col in _heldColliders)
         {
-            heldRB.linearVelocity = Vector3.ClampMagnitude(heldRB.linearVelocity, dropSpeedLimit);
+            if (col != null) Physics.IgnoreCollision(col, playerCollider, false);
         }
 
-        if (playerCollider != null)
-            foreach (var c in heldColliders)
-                if (c != null) Physics.IgnoreCollision(c, playerCollider, false);
-
         heldRB = null;
-        Released?.Invoke(dropped, throwIt);   // after the velocities are set, so listeners see the final state
+        if (Released != null)
+        {
+            Released(dropped, throwIt);
+        }
+    }
+
+    public void ForgetHeld()
+    {
+        heldRB = null;
+    }
+
+    //Crosshair
+    private void UpdateCrosshair()
+    {
+        float targetSize = normalSize;
+        Color targetColor = normalColor;
+
+        if (heldRB != null)
+        {
+            targetSize = heldSize;
+            targetColor = hoverColor;
+        }
+        else if (_hoveredStatic != null)
+        {
+            targetSize = hoverSize;
+            targetColor = staticInteractableColor;
+        }
+        else if (_hoveredRb != null)
+        {
+            targetSize = hoverSize;
+            targetColor = hoverColor;
+        }
+        else if (doors.IsHovering)
+        {
+            targetSize = hoverSize;
+            targetColor = doorHoverColor;
+        }
+
+        float size = Mathf.Lerp(crosshair.sizeDelta.x, targetSize, crosshairLerp * Time.deltaTime);
+        crosshair.sizeDelta = new Vector2(size, size);
+        crosshairImage.color = Color.Lerp(crosshairImage.color, targetColor, crosshairLerp * Time.deltaTime);
     }
 }

@@ -13,7 +13,10 @@ public class sceneController : MonoBehaviour
     public void StartMinigame(string sceneName)
     {
         bool keepLoaded = _currentGame == "monitor" ||  _currentGame == "RoomVisual2" || _currentGame == "RoomVisual1" || _currentGame == "RoomVisual3";  // we dont gotta change ts anymore
-        if (_currentGame != null && !keepLoaded) StopMinigame();
+        if (_currentGame != null && !keepLoaded)
+        {
+            StopMinigame();
+        }
 
         _currentGame = sceneName;
         SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
@@ -26,13 +29,19 @@ public class sceneController : MonoBehaviour
         SceneManager.UnloadSceneAsync(_currentGame);
         _currentGame = null;
 
-        if (ClassroomInput.Instance != null) ClassroomInput.Instance.CloseMinigame(true);
+        if (ClassroomInput.Instance != null)
+        {
+            ClassroomInput.Instance.CloseMinigame(true);
+        }
     }
 
     // unload the main menu scene (called when the first pill is eaten)
     public void CloseMainMenu()
     {
         Scene menu = SceneManager.GetSceneByName("mainMenu");
-        if (menu.isLoaded) SceneManager.UnloadSceneAsync(menu);
+        if (menu.isLoaded)
+        {
+            SceneManager.UnloadSceneAsync(menu);
+        }
     }
 }

@@ -1,164 +1,222 @@
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class SubjectCard : MonoBehaviour
 {
-    [Header("Subject")]
+    private Vector3 _baseScale;
+    private Vector3 _basePosition;
+    private bool _shown;
+
+    private SpriteRenderer[] _sprites;
+    private Color[] _spriteColors;
+    private TMP_Text[] _texts;
+    private Color[] _textColors;
+    private Color _timerBaseColor;
+    private bool _greyed;
+    private bool _holdGrade;
+    private int _shownGrade = -1;   //-1 = update without popup
+    private Vector3 _deltaStartPosition;
+
     [SerializeField] private string subjectId = "Math";
     [SerializeField] private string sceneName;
 
-    [Header("Parts")]
     [SerializeField] private Transform visuals;
     [SerializeField] private TMP_Text newAssignmentText;
     [SerializeField] private GameObject assignmentName;
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private TMP_Text gradeText;
+    [SerializeField] private TMP_Text deltaText;
 
-    [Header("Effects")]
     [SerializeField] private float hoverScale = 1.06f;
     [SerializeField] private float hoverLift = 0.05f;
     [SerializeField] private float hoverSpeed = 12f;
     [SerializeField] private float blinkInterval = 0.5f;
-    
-    [Header("Grade change popup")]
-    [SerializeField] private TMP_Text deltaText;          // a TMP child next to the grade letter, disabled by default
+    [SerializeField] private float gradeAnimTime = 1.6f;
+    [SerializeField] private float disabledBrightness = 0.45f;
     [SerializeField] private Color gainColor = new Color(0.2f, 0.75f, 0.3f);
     [SerializeField] private Color lossColor = new Color(0.9f, 0.2f, 0.2f);
-    [SerializeField] private float gradeAnimTime = 1.6f;
-    private bool holdGrade;
+    [SerializeField] private Color bonusTimerColor = new Color(0.3f, 0.9f, 0.4f);
 
+    public bool Hovered { get; set; }
     public string SubjectId => subjectId;
     public string SceneName => sceneName;
     public bool CanOpen => AssignmentManager.Instance != null && AssignmentManager.Instance.IsActive(subjectId);
 
-    private Vector3 baseScale, basePos;
-    private bool hovered, shown;
-    
-    //more time perk
-    private Color timerBaseColor;
-    [SerializeField] private Color bonusTimerColor = new Color(0.3f, 0.9f, 0.4f);   // green
-    
-    //disable class perk
-    [Header("Disabled look")]
-    [SerializeField, Range(0.1f, 1f)] private float disabledBrightness = 0.45f;
+    //Setup
+    private void Awake()
+    {
+        _baseScale = visuals.localScale;
+        _basePosition = visuals.localPosition;
+        _timerBaseColor = timerText.color;
+        _deltaStartPosition = deltaText.transform.localPosition;
+        DeathSequence.Respawned += OnRespawned;
 
-    private SpriteRenderer[] sprites;
-    private Color[] spriteColors;
-    private TMP_Text[] texts;
-    private Color[] textColors;
-    private bool greyed;
-    
+        //Original colors
+        _sprites = visuals.GetComponentsInChildren<SpriteRenderer>(true);
+        _spriteColors = new Color[_sprites.Length];
+        for (int i = 0; i < _sprites.Length; i++) _spriteColors[i] = _sprites[i].color;
+
+        var texts = new List<TMP_Text>(visuals.GetComponentsInChildren<TMP_Text>(true));
+        if (!texts.Contains(gradeText))
+        {
+            texts.Add(gradeText);
+        }
+        texts.Remove(deltaText);
+        texts.Remove(timerText);
+        _texts = texts.ToArray();
+        _textColors = new Color[_texts.Length];
+        for (int i = 0; i < _texts.Length; i++) _textColors[i] = _texts[i].color;
+
+        ApplyState(false);
+    }
+
+    private void OnEnable()
+    {
+        Hovered = false;
+
+        //Clear a popup that was cut off
+        _holdGrade = false;
+        deltaText.gameObject.SetActive(false);
+        deltaText.transform.localPosition = _deltaStartPosition;
+        gradeText.transform.localScale = Vector3.one;
+    }
+
+    private void OnDestroy()
+    {
+        DeathSequence.Respawned -= OnRespawned;
+    }
+
+    private void OnRespawned()
+    {
+        _shownGrade = -1;
+    }
+
+    private void Update()
+    {
+        AssignmentManager manager = AssignmentManager.Instance;
+        bool active = false;
+        bool disabled = false;
+
+        //Grade
+        if (manager != null)
+        {
+            active = manager.IsActive(subjectId);
+            disabled = !active && manager.IsDisabled(subjectId);
+
+            if (!_holdGrade)
+            {
+                int grade = manager.GradeIndex(subjectId);
+
+                if (_shownGrade >= 0 && grade != _shownGrade)
+                {
+                    PlayGradeChange(_shownGrade - grade, manager.LetterFor(_shownGrade), manager.LetterFor(grade));
+                }
+                else
+                {
+                    gradeText.text = manager.GradeLetter(subjectId);
+                }
+                
+                _shownGrade = grade;
+            }
+        }
+
+        //Disabled look
+        if (disabled != _greyed)
+        {
+            _greyed = disabled;
+
+            float brightness = 1f;
+            if (_greyed) brightness = disabledBrightness;
+            Color tint = new Color(brightness, brightness, brightness, 1f);
+
+            for (int i = 0; i < _sprites.Length; i++) _sprites[i].color = _spriteColors[i] * tint;
+            for (int i = 0; i < _texts.Length; i++) _texts[i].color = _textColors[i] * tint;
+        }
+
+        //Timer
+        if (active != _shown) ApplyState(active);
+        if (active)
+        {
+            int seconds = Mathf.CeilToInt(manager.TimeLeft(subjectId));
+            timerText.text = $"{seconds / 60}:{seconds % 60:00}";
+            timerText.color = _timerBaseColor;
+            if (manager.IsBonus(subjectId))
+            {
+                timerText.color = bonusTimerColor;
+            }
+            newAssignmentText.enabled = Mathf.Repeat(Time.unscaledTime, blinkInterval * 2f) < blinkInterval;
+        }
+
+        //Hover
+        Vector3 targetScale = _baseScale;
+        Vector3 targetPosition = _basePosition;
+        if (Hovered)
+        {
+            targetScale *= hoverScale;
+            targetPosition += Vector3.up * hoverLift;
+        }
+
+        float step = hoverSpeed * Time.unscaledDeltaTime;
+        visuals.localScale = Vector3.Lerp(visuals.localScale, targetScale, step);
+        visuals.localPosition = Vector3.Lerp(visuals.localPosition, targetPosition, step);
+    }
+
+    private void ApplyState(bool active)
+    {
+        _shown = active;
+        newAssignmentText.gameObject.SetActive(active);
+        assignmentName.SetActive(active);
+        timerText.gameObject.SetActive(active);
+    }
+
+    //Grade change popup
     public float PlayGradeChange(int delta, string oldLetter, string newLetter)
     {
+        _shownGrade -= delta;   //stops Update playing it twice
         StartCoroutine(GradeRoutine(delta, oldLetter, newLetter));
         return gradeAnimTime;
     }
-    
-    private System.Collections.IEnumerator GradeRoutine(int delta, string oldLetter, string newLetter)
+
+    private IEnumerator GradeRoutine(int delta, string oldLetter, string newLetter)
     {
-        holdGrade = true;
+        _holdGrade = true;
         gradeText.text = oldLetter;
 
+        Color color = lossColor;
+        string label = delta.ToString();
+        if (delta > 0)
+        {
+            color = gainColor;
+            label = $"+{delta}";
+        }
+
         deltaText.gameObject.SetActive(true);
-        deltaText.text = delta > 0 ? $"+{delta}" : delta.ToString();   // a minus sign is already in the number
-        Color c = delta > 0 ? gainColor : lossColor;
-        Vector3 start = deltaText.transform.localPosition;
+        deltaText.text = label;
         bool swapped = false;
 
         for (float t = 0f; t < gradeAnimTime; t += Time.unscaledDeltaTime)
         {
-            float k = t / gradeAnimTime;
-            deltaText.transform.localPosition = start + Vector3.up * (0.4f * k);
-            c.a = k < 0.7f ? 1f : 1f - (k - 0.7f) / 0.3f;
-            deltaText.color = c;
+            float progress = t / gradeAnimTime;
+            deltaText.transform.localPosition = _deltaStartPosition + Vector3.up * (0.4f * progress);
+            color.a = Mathf.Clamp01(1f - (progress - 0.7f) / 0.3f);   //fade near the end
+            deltaText.color = color;
 
-            if (!swapped && k > 0.35f)
+            //Swap letter with a pop
+            if (!swapped && progress > 0.35f)
             {
                 swapped = true;
                 gradeText.text = newLetter;
-                gradeText.transform.localScale = Vector3.one * 1.4f;   // little pop
+                gradeText.transform.localScale = Vector3.one * 1.4f;
             }
             gradeText.transform.localScale = Vector3.Lerp(gradeText.transform.localScale, Vector3.one, 10f * Time.unscaledDeltaTime);
             yield return null;
         }
 
         deltaText.gameObject.SetActive(false);
-        deltaText.transform.localPosition = start;
+        deltaText.transform.localPosition = _deltaStartPosition;
         gradeText.transform.localScale = Vector3.one;
-        holdGrade = false;
+        _holdGrade = false;
     }
-
-    private void Awake()
-    {
-        baseScale = visuals.localScale;
-        basePos = visuals.localPosition;
-        timerBaseColor = timerText.color;      // add this line
-        
-        sprites = visuals.GetComponentsInChildren<SpriteRenderer>(true);
-        spriteColors = new Color[sprites.Length];
-        for (int i = 0; i < sprites.Length; i++) spriteColors[i] = sprites[i].color;
-
-        var list = new System.Collections.Generic.List<TMP_Text>(visuals.GetComponentsInChildren<TMP_Text>(true));
-        if (gradeText != null && !list.Contains(gradeText)) list.Add(gradeText);
-        list.Remove(deltaText);     // these two are animated or coloured by other code
-        list.Remove(timerText);
-        texts = list.ToArray();
-        textColors = new Color[texts.Length];
-        for (int i = 0; i < texts.Length; i++) textColors[i] = texts[i].color;
-        
-        ApplyState(false);
-    }
-
-    private void OnEnable() => hovered = false;
-
-    private void Update()
-    {
-        var mgr = AssignmentManager.Instance;
-        
-        if (mgr != null && gradeText != null && !holdGrade)
-        {
-            string g = mgr.GradeLetter(subjectId);
-            if (gradeText.text != g) gradeText.text = g;
-        }
-        
-        bool active = mgr != null && mgr.IsActive(subjectId);
-        SetGreyed(mgr != null && mgr.IsDisabled(subjectId) && !active);
-        
-        if (active != shown) ApplyState(active);
-
-        if (active)
-        {
-            int t = Mathf.CeilToInt(mgr.TimeLeft(subjectId));
-            timerText.text = $"{t / 60}:{t % 60:00}";
-            timerText.color = mgr.IsBonus(subjectId) ? bonusTimerColor : timerBaseColor;   // add this line
-            newAssignmentText.enabled = Mathf.Repeat(Time.unscaledTime, blinkInterval * 2f) < blinkInterval;
-        }
-
-        float k = hoverSpeed * Time.unscaledDeltaTime;
-        visuals.localScale = Vector3.Lerp(visuals.localScale, baseScale * (hovered ? hoverScale : 1f), k);
-        visuals.localPosition = Vector3.Lerp(visuals.localPosition, basePos + Vector3.up * (hovered ? hoverLift : 0f), k);
-    }
-
-    private void ApplyState(bool active)
-    {
-        shown = active;
-        newAssignmentText.gameObject.SetActive(active);
-        assignmentName.SetActive(active);
-        timerText.gameObject.SetActive(active);
-    }
-
-    public void SetHovered(bool value) => hovered = value;
-    
-    private void SetGreyed(bool on)
-    {
-        if (on == greyed) return;
-        greyed = on;
-
-        for (int i = 0; i < sprites.Length; i++)
-            sprites[i].color = on ? Dim(spriteColors[i]) : spriteColors[i];
-        for (int i = 0; i < texts.Length; i++)
-            texts[i].color = on ? Dim(textColors[i]) : textColors[i];
-    }
-
-    private Color Dim(Color c) => new Color(c.r * disabledBrightness, c.g * disabledBrightness, c.b * disabledBrightness, c.a);
 }

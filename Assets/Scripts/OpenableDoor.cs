@@ -2,109 +2,132 @@ using UnityEngine;
 
 public class OpenableDoor : MonoBehaviour
 {
-    [Header("Hinge")]
-    [SerializeField] private Transform hinge;   // empty marker on the hinge edge; empty = rotate around this object's pivot
+    private Vector3 _pivot;
+    private Vector3 _startPosition;
+    private Quaternion _startRotation;
 
-    [Header("Limits (door's local Y rotation in degrees, negatives allowed)")]
+    private float _minLimit;
+    private float _maxLimit;
+    private float _closedAngle;
+    private float _angle;
+    private float _targetAngle;
+    private float _velocity;
+    private bool _wasClosed = true;
+
+    private bool _grabbed;
+    private Vector3 _grabVector;
+    private float _grabDistance;
+    private float _grabAngle;
+    private float _lastDelta;
+    private float _unwrapped;
+
+    private Collider[] _colliders;
+    private Collider _player;
+    private bool _ignoringPlayer;
+
+    [SerializeField] private Transform hinge;
     [SerializeField] private float minAngle = 43.1f;
     [SerializeField] private float maxAngle = 141.146f;
 
-    [Header("Feel")]
     [SerializeField] private float followSpeed = 18f;
-    [SerializeField] private float maxSpeed = 400f;      // degrees per second while dragging
+    [SerializeField] private float maxSpeed = 400f;
     [SerializeField] private float friction = 3f;
 
-    [Header("Sound (optional)")]
     [SerializeField] private AudioClip openSound;
     [SerializeField] private AudioClip closeSound;
-    [SerializeField, Range(0f, 1f)] private float soundVolume = 0.6f;
+    [SerializeField] private float soundVolume = 0.6f;
 
-    private Vector3 _pivot, _startPos, _startVec;
-    private Quaternion _startRot;
-    private Collider[] _myColliders;
-    private Collider _player;
-    private float _lo, _hi, _closedAngle, _angle, _target, _startAngle, _velocity;
-    private float _grabDistance, _lastDelta, _unwrapped;
-    private bool _grabbed, _ignoring, _wasClosed = true;
-
+    //Setup
     private void Awake()
     {
-        _lo = Mathf.Min(minAngle, maxAngle);
-        _hi = Mathf.Max(minAngle, maxAngle);
+        _minLimit = Mathf.Min(minAngle, maxAngle);
+        _maxLimit = Mathf.Max(minAngle, maxAngle);
 
-        _startPos = transform.position;
-        _startRot = transform.rotation;
-        _pivot = hinge != null ? hinge.position : transform.position;
-        _myColliders = GetComponentsInChildren<Collider>();
+        _startPosition = transform.position;
+        _startRotation = transform.rotation;
+        _pivot = transform.position;
+        if (hinge != null) _pivot = hinge.position;   //hinge is optional
+        _colliders = GetComponentsInChildren<Collider>();
 
-        _closedAngle = MatchToLimits(transform.localEulerAngles.y);
-        _angle = _target = _closedAngle;
-    }
-
-    private float MatchToLimits(float y)
-    {
-        float best = y, bestDistance = float.MaxValue;
-        for (int i = -1; i <= 1; i++)
+        //Match the starting angle to the limits
+        float startY = transform.localEulerAngles.y;
+        float bestDistance = float.MaxValue;
+        for (int turn = -1; turn <= 1; turn++)
         {
-            float c = y + 360f * i;
-            float d = c < _lo ? _lo - c : (c > _hi ? c - _hi : 0f);
-            if (d < bestDistance) { bestDistance = d; best = c; }
+            float candidate = startY + 360f * turn;
+            float distance = Mathf.Abs(candidate - Mathf.Clamp(candidate, _minLimit, _maxLimit));
+            if (distance >= bestDistance) continue;
+
+            bestDistance = distance;
+            _closedAngle = candidate;
         }
-        return best;
+        _angle = _targetAngle = _closedAngle;
     }
 
+    //Grabbing
     public void BeginGrab(Ray lookRay, Vector3 hitPoint, Collider player)
     {
         _grabbed = true;
         _grabDistance = Vector3.Distance(lookRay.origin, hitPoint);
-        _startVec = Flat(hitPoint - _pivot);
-        _startAngle = _angle;
-        _target = _angle;
+        _grabVector = Vector3.ProjectOnPlane(hitPoint - _pivot, Vector3.up);
+        _grabAngle = _angle;
+        _targetAngle = _angle;
         _velocity = 0f;
         _lastDelta = 0f;
         _unwrapped = 0f;
 
         _player = player;
-        SetIgnorePlayer(true);   // the door can't shove the player around while it's being dragged
+        SetIgnorePlayer(true);
     }
 
     public void UpdateGrab(Ray lookRay)
     {
-        // the point you're "holding": same distance as when you grabbed it, along where you're looking now
-        Vector3 vec = Flat(lookRay.GetPoint(_grabDistance) - _pivot);
-        if (vec.sqrMagnitude < 0.0025f || _startVec.sqrMagnitude < 0.0025f) return;   // too close to the hinge axis
+        Vector3 current = Vector3.ProjectOnPlane(lookRay.GetPoint(_grabDistance) - _pivot, Vector3.up);
+        if (current.sqrMagnitude < 0.0025f || _grabVector.sqrMagnitude < 0.0025f) return;   //too close to the hinge
 
-        float delta = Vector3.SignedAngle(_startVec, vec, Vector3.up);
-        _unwrapped += Mathf.DeltaAngle(_lastDelta, delta);   // continuous, no jump at +-180
+        float delta = Vector3.SignedAngle(_grabVector, current, Vector3.up);
+        _unwrapped += Mathf.DeltaAngle(_lastDelta, delta);   //no jump at 180
         _lastDelta = delta;
 
-        _target = Mathf.Clamp(_startAngle + _unwrapped, _lo, _hi);
+        _targetAngle = Mathf.Clamp(_grabAngle + _unwrapped, _minLimit, _maxLimit);
     }
 
-    public void EndGrab() => _grabbed = false;
+    public void EndGrab()
+    {
+        _grabbed = false;
+    }
 
     private void Update()
     {
-        // turn collisions with the player back on once they no longer overlap
-        if (_ignoring && !_grabbed && !OverlapsPlayer()) SetIgnorePlayer(false);
+        //Restore player collision once clear
+        if (_ignoringPlayer && !_grabbed)
+        {
+            bool overlapping = false;
+            foreach (Collider col in _colliders)
+            {
+                if (col.bounds.Intersects(_player.bounds)) overlapping = true;
+            }
+            if (!overlapping) SetIgnorePlayer(false);
+        }
 
-        float dt = Time.unscaledDeltaTime;
+        //Movement
+        float deltaTime = Time.unscaledDeltaTime;
         float previous = _angle;
 
         if (_grabbed)
         {
-            float smoothed = Mathf.Lerp(_angle, _target, 1f - Mathf.Exp(-followSpeed * dt));
-            _angle = Mathf.MoveTowards(_angle, smoothed, maxSpeed * dt);   // a flick can't teleport the door
-            _velocity = (_angle - previous) / Mathf.Max(dt, 0.0001f);
+            float smoothed = Mathf.Lerp(_angle, _targetAngle, 1f - Mathf.Exp(-followSpeed * deltaTime));
+            _angle = Mathf.MoveTowards(_angle, smoothed, maxSpeed * deltaTime);
+            _velocity = (_angle - previous) / Mathf.Max(deltaTime, 0.0001f);
         }
         else if (Mathf.Abs(_velocity) > 0.5f)
         {
-            _angle += _velocity * dt;
-            _velocity *= Mathf.Exp(-friction * dt);
+            _angle += _velocity * deltaTime;
+            _velocity *= Mathf.Exp(-friction * deltaTime);
 
-            if (_angle <= _lo || _angle >= _hi)
+            if (_angle <= _minLimit || _angle >= _maxLimit)
             {
-                _angle = Mathf.Clamp(_angle, _lo, _hi);
+                _angle = Mathf.Clamp(_angle, _minLimit, _maxLimit);
                 _velocity = 0f;
             }
         }
@@ -112,34 +135,24 @@ public class OpenableDoor : MonoBehaviour
 
         if (Mathf.Approximately(_angle, previous)) return;
 
-        Quaternion q = Quaternion.AngleAxis(_angle - _closedAngle, Vector3.up);
-        transform.SetPositionAndRotation(_pivot + q * (_startPos - _pivot), q * _startRot);
+        Quaternion swing = Quaternion.AngleAxis(_angle - _closedAngle, Vector3.up);
+        transform.SetPositionAndRotation(_pivot + swing * (_startPosition - _pivot), swing * _startRotation);
 
+        //Sound
         bool closed = Mathf.Abs(_angle - _closedAngle) < 0.5f;
-        if (closed != _wasClosed)
-        {
-            _wasClosed = closed;
-            AudioClip clip = closed ? closeSound : openSound;
-            if (clip != null && SFXManager.instance != null)
-                SFXManager.instance.PlaySFX(clip, transform, soundVolume);
-        }
+        if (closed == _wasClosed) return;
+        _wasClosed = closed;
+
+        AudioClip clip = openSound;
+        if (closed) clip = closeSound;
+        if (clip != null) SFXManager.instance.PlaySFX(clip, transform, soundVolume);   //sounds are optional
     }
 
     private void SetIgnorePlayer(bool ignore)
     {
-        if (_player == null || ignore == _ignoring) return;
-        foreach (Collider c in _myColliders)
-            if (c != null) Physics.IgnoreCollision(c, _player, ignore);
-        _ignoring = ignore;
-    }
+        if (ignore == _ignoringPlayer) return;
 
-    private bool OverlapsPlayer()
-    {
-        if (_player == null) return false;
-        foreach (Collider c in _myColliders)
-            if (c != null && c.bounds.Intersects(_player.bounds)) return true;
-        return false;
+        foreach (Collider col in _colliders) Physics.IgnoreCollision(col, _player, ignore);
+        _ignoringPlayer = ignore;
     }
-
-    private Vector3 Flat(Vector3 v) => Vector3.ProjectOnPlane(v, Vector3.up);
 }

@@ -3,34 +3,43 @@ using UnityEngine.InputSystem;
 
 public class TutorialUI : MonoBehaviour
 {
+    private float _timer;
+    private bool _visible = true;
+
     [SerializeField] private CanvasGroup tutorialGroup;
     [SerializeField] private float showDuration = 15f;
     [SerializeField] private float fadeSpeed = 3f;
 
-    private float timer;
-    private bool visible = true;
-
     private void Start()
     {
-        timer = showDuration;
+        _timer = showDuration;
         tutorialGroup.alpha = 0f;
     }
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
+        //Toggle
+        if (Keyboard.current.hKey.wasPressedThisFrame)
         {
-            visible = !visible;
-            timer = visible ? showDuration : 0f;
+            _visible = !_visible;
+            _timer = showDuration;
+        }
+        //Auto hide
+        if (_visible)
+        {
+            _timer -= Time.deltaTime;
+            if (_timer <= 0f)
+            {
+                _visible = false;
+            }
         }
 
-        if (visible)
+        //Fade
+        float targetAlpha = 0f;
+        if (_visible)
         {
-            timer -= Time.deltaTime;
-            if (timer <= 0f) visible = false;
+            targetAlpha = 1f;
         }
-
-        float target = visible ? 1f : 0f;
-        tutorialGroup.alpha = Mathf.MoveTowards(tutorialGroup.alpha, target, fadeSpeed * Time.deltaTime);
+        tutorialGroup.alpha = Mathf.MoveTowards(tutorialGroup.alpha, targetAlpha, fadeSpeed * Time.deltaTime);
     }
 }
