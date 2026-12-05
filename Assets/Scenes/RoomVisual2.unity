@@ -27451,7 +27451,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PillEaters
   title: Pill Eaters
-  description: <i>They</i> are coming for your pills! Get rid of them!
+  description: The room is infested! Use your axe or furnace to save your pills
   timeLimit: 0
   weight: 1
   entityPrefab: {fileID: 1830656329933083664, guid: 68255bb68d2433ec9accf8ac695f5a4c, type: 3}
@@ -41171,17 +41171,10 @@ MonoBehaviour:
   isFurnaceKillzone: 1
   furnace: {fileID: 1620620831}
   arrowObject: {fileID: 1711406409}
-  angleAtEmpty: -90
-  angleAtMax: 90
   burnDelay: 2
   skipHeldItems: 0
   effectPrefab: {fileID: 0}
   burnSound: {fileID: 8300000, guid: aa194f5ef4a927165a0d7a30b4ebbcc1, type: 3}
-  soundVolume: 0.6
-  onBurned:
-    m_PersistentCalls:
-      m_Calls: []
-  arrowSmoothTime: 0.3
 --- !u!114 &1620620831
 MonoBehaviour:
   m_ObjectHideFlags: 0
