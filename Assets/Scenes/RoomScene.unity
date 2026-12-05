@@ -6807,11 +6807,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f95274d058f3f92459c0222ed0c4b864, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStats
-  pointsPerMinute: 500
-  pointsPerCompletion: 250
-  pillWeight: 60
-  pointsPerGradeStep: 100
-  worstGradeIndex: 4
 --- !u!114 &313473873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12205,7 +12200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
-  burnValue: 100
+  burnValue: 20
 --- !u!1001 &556860420
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12802,7 +12797,6 @@ MonoBehaviour:
   pickup: {fileID: 330585548}
   heldGroup: {fileID: 818320647}
   eatLine: {fileID: 1450969533}
-  fadeSpeed: 8
 --- !u!114 &578350368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40826,7 +40820,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69d7d5ac4a1113242aeb1000d3b7fea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HighScoreText
-  newBestSuffix: '  NEW!'
 --- !u!1 &1929307879 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6992934203264113924, guid: 2d33f66f7b859b744a38abe1e46e485e, type: 3}
