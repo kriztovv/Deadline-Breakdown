@@ -6721,8 +6721,8 @@ MonoBehaviour:
   heldText: {fileID: 462987027}
   tutText: {fileID: 818320645}
   workPrompt: {fileID: 315930850}
-  deathSound: {fileID: 8300000, guid: 14e6a5d286b52b5a1aeb36c0eb795609, type: 3}
   audioSource: {fileID: 297013539}
+  deathSound: {fileID: 8300000, guid: 14e6a5d286b52b5a1aeb36c0eb795609, type: 3}
   menuMusic: {fileID: 8300000, guid: c8e7c2c7cc4da1c4682396b318a507c2, type: 3}
 --- !u!114 &313473854 stripped
 MonoBehaviour:
@@ -7798,12 +7798,12 @@ MonoBehaviour:
   throwForce: 8
   dropSpeedLimit: 3
   swoopTime: 0.25
-  heldEulerOffset: {x: 0, y: 0, z: 0}
   faceCamera: 1
   rotateSensitivity: 0.3
   resetRotationOnPickup: 1
   doors: {fileID: 330585550}
   doorHoverColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  heldEulerOffset: {x: 0, y: 0, z: 0}
   heldRB: {fileID: 0}
   holding: 0
 --- !u!114 &330585549
@@ -10627,7 +10627,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 3eec094329628644283537c6e4ab43aa, type: 2}
+      objectReference: {fileID: 2100000, guid: 89718d0f3f5d6e14eba3f33a25936e31, type: 2}
     - target: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       propertyPath: m_Name
       value: a soft toy 1
@@ -13141,7 +13141,7 @@ MonoBehaviour:
   minDelay: 5
   maxDelay: 10
   perActionCooldown: 1
-  maxConcurrent: 47
+  maxConcurrent: 10
   actions: []
   notificationPrefab: {fileID: 546171452409475748, guid: 2b360507ff35900dc970341da5d45b4e, type: 3}
   running: 0
@@ -48841,7 +48841,7 @@ MonoBehaviour:
   description: someone's at the door
   timeLimit: 60
   weight: 1
-  pillSpawner: {fileID: 0}
+  moneySpawnPoints: []
   moneyPrefab: {fileID: 0}
   dropZone: {fileID: 0}
   highlight: {fileID: 1069714181677855692}
