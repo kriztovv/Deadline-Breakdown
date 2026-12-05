@@ -90,7 +90,10 @@ public class AssignmentManager : MonoBehaviour
             if (_timers[id] > 0f) continue;
 
             _timers.Remove(id);
-            if (_notifications.Remove(id, out var item)) NotificationManager.Instance.Dismiss(item);
+            if (_notifications.Remove(id, out var item))
+            {
+                NotificationManager.Instance.Dismiss(item);
+            }
             Worsen(id);
         }
 
@@ -99,7 +102,7 @@ public class AssignmentManager : MonoBehaviour
         if (_spawnTimer <= 0f)
         {
             ActivateRandom();
-            _spawnTimer = Random.Range(5, 20) + UpgradeManager.Get("assignmentGap", 0f);
+            _spawnTimer = Random.Range(8, 20) + UpgradeManager.Get("assignmentGap", 0f);
         }
     }
 
@@ -139,7 +142,10 @@ public class AssignmentManager : MonoBehaviour
     public void Complete(string id)
     {
         _timers.Remove(id);
-        if (_notifications.Remove(id, out var item)) NotificationManager.Instance.Dismiss(item);
+        if (_notifications.Remove(id, out var item))
+        {
+            NotificationManager.Instance.Dismiss(item);
+        }
     }
 
     private void ActivateRandom()
@@ -159,7 +165,10 @@ public class AssignmentManager : MonoBehaviour
         if (IsBonus(pick)) duration += _bonusSeconds;
 
         _timers[pick] = duration;
-        if (_notifications.Remove(pick, out var oldItem)) NotificationManager.Instance.Dismiss(oldItem);
+        if (_notifications.Remove(pick, out var oldItem))
+        {
+            NotificationManager.Instance.Dismiss(oldItem);
+        }
         if (Dead) return;
 
         _notifications[pick] = NotificationManager.Instance.Push(notificationPrefab, pick, "New assignment", NotificationSeconds);
@@ -168,7 +177,10 @@ public class AssignmentManager : MonoBehaviour
     //Notifications
     private void ClearNotifications()
     {
-        foreach (var item in _notifications.Values) NotificationManager.Instance.Dismiss(item);
+        foreach (var item in _notifications.Values)
+        {
+            NotificationManager.Instance.Dismiss(item);
+        }
         _notifications.Clear();
     }
 

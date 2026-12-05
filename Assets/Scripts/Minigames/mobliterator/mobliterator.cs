@@ -260,16 +260,18 @@ public class mobliterator : minigameController
     //End
     private IEnumerator EndGame()
     {
-        if (_ended) yield break;
-        _ended = true;
-        _running = false;
-        if (_respawn != null) StopCoroutine(_respawn);
+        if (!_ended)
+        {
+            _ended = true;
+            _running = false;
+            if (_respawn != null) StopCoroutine(_respawn);
 
-        yield return new WaitForSecondsRealtime(endDelay);
+            yield return new WaitForSecondsRealtime(endDelay);
 
-        if (_popped < _required) AssignmentManager.Instance.Worsen(assignmentName);
-        else if (_popped <= _maxRequired) AssignmentManager.Instance.Improve(assignmentName);
+            if (_popped < _required) AssignmentManager.Instance.Worsen(assignmentName);
+            else if (_popped >= _maxRequired) AssignmentManager.Instance.Improve(assignmentName);
 
-        ClassroomInput.Instance.CloseMinigame(true);
+            ClassroomInput.Instance.CloseMinigame(true);
+        }
     }
 }

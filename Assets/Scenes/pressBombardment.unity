@@ -702,48 +702,34 @@ MonoBehaviour:
     m_Bits: 0
   dragThreshold: 0.01
   selection: {fileID: 0}
-  dragFrequency: 5
+  dragFrequency: 4
   dragDampingRatio: 1
   keyBindings: []
   tickLoopSound: {fileID: 8300000, guid: e8d16f15ef002a57d901dce4236eed57, type: 3}
-  tickVolume: 0.8
   correctSound: {fileID: 8300000, guid: 31720580c71ce164099d836056323a7a, type: 3}
-  correctVolume: 0.7
   wrongSound: {fileID: 8300000, guid: 6e689a9dae663697ab6780c8be3ab22f, type: 3}
-  wrongVolume: 1
   moveSound: {fileID: 8300000, guid: 2579b68a92f290d6d92a64e016fd3d5a, type: 3}
-  moveVolume: 0.5
-  resourcesFolder: BusinessQuestions
   questions: []
-  questionCount: 5
+  tutorialQuestion: {fileID: 11400000, guid: 176e58ec6adf744678d3f33c66dc81ac, type: 2}
+  questionCount: 4
+  shuffleAnswers: 1
+  tutorial: 0
   questionText: {fileID: 2092708271}
   answerObjects:
   - {fileID: 2143222112}
   - {fileID: 810017890}
   - {fileID: 1629164655}
   - {fileID: 1869369081}
+  timerBar: {fileID: 178154122}
   hoverTint: {r: 1, g: 0.92, b: 0.5, a: 1}
   correctColor: {r: 0.3, g: 0.85, b: 0.3, a: 1}
   wrongColor: {r: 0.9, g: 0.25, b: 0.25, a: 1}
-  feedbackTime: 1
-  flashInterval: 0.15
   backgroundObject: {fileID: 1236831256}
   neutralBackground: {fileID: 1641238843184420617, guid: 4636cbc21ee549b67984c32231952627, type: 3}
   correctBackground: {fileID: 4429159073238224315, guid: dd69fac37cb54fc4fbd242819f487ef7, type: 3}
   wrongBackground: {fileID: -2686734828078855950, guid: 873ba0dbe6190a47d931c14bc4e66d4d, type: 3}
-  backgroundHoldTime: 1.5
-  timerBar: {fileID: 178154122}
-  startReadTime: 3
-  readTimeStep: 0.25
-  minReadTime: 0.5
-  startAnswerTime: 4
-  answerTimeStep: 0.25
-  minAnswerTime: 1.5
-  timersIgnoreTimeScale: 0
   confirmKey: 32
-  tutorial: 0
-  tutorialQuestion: {fileID: 11400000, guid: 176e58ec6adf744678d3f33c66dc81ac, type: 2}
-  shuffleAnswers: 1
+  timersIgnoreTimeScale: 0
 --- !u!114 &824656301
 MonoBehaviour:
   m_ObjectHideFlags: 0
