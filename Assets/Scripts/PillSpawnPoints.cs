@@ -13,12 +13,18 @@ public class PillSpawnPoints : MonoBehaviour
         foreach (Transform child in transform)
         {
             Transform point = child.Find(spawnPointName);
-            if (point != null) _points.Add(point);
+            if (point != null)
+            {
+                _points.Add(point);
+            }
         }
         Register();
     }
 
-    private void Start() => Register();   // in case the spawner wasn't ready yet during OnEnable
+    private void Start()
+    {
+        Register();   // in case the spawner wasn't ready yet during OnEnable
+    } 
 
     private void OnDisable()
     {

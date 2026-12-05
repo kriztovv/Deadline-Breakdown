@@ -30,7 +30,10 @@ public class GradeRaiser : MonoBehaviour
         //Raise a random grade that is below an A
         _candidates.Clear();
         foreach (string id in am.SubjectIds)
-            if (am.PendingIndex(id) > 0) _candidates.Add(id);
+            if (am.PendingIndex(id) > 0)
+            {
+                _candidates.Add(id);
+            }
 
         if (_candidates.Count == 0) return;
 

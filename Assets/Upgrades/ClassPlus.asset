@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ClassPlus
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
   displayName: Crutch
-  description: Pick a class and raise your grade by 1, Neat!
+  description: Randomly picks a class and raises your grade by 1, Neat!
   icon: {fileID: 21300000, guid: ef26f6f4a3c1eb644b68c3de9d0cc2d5, type: 3}
   statKey: gradeRaise
   add: 1

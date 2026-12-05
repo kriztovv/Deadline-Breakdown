@@ -17,4 +17,4 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 3478c9f790258a3489a7c575239a364d, type: 3}
   statKey: walkSpeed
   add: 0
-  multiply: 3
+  multiply: 1.5

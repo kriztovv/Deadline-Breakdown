@@ -2049,16 +2049,16 @@ MonoBehaviour:
   assignmentName: {fileID: 1994194573}
   timerText: {fileID: 793550693}
   gradeText: {fileID: 1195242587}
+  deltaText: {fileID: 752698052}
   hoverScale: 1.06
   hoverLift: 0.05
   hoverSpeed: 12
   blinkInterval: 0.5
-  deltaText: {fileID: 752698052}
+  gradeAnimTime: 1
+  disabledBrightness: 0.45
   gainColor: {r: 0.44114524, g: 0.7490196, b: 0.2, a: 1}
   lossColor: {r: 0.9019608, g: 0.39348885, b: 0.19999999, a: 1}
-  gradeAnimTime: 1
   bonusTimerColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
-  disabledBrightness: 0.45
 --- !u!61 &173011610
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2553,16 +2553,16 @@ MonoBehaviour:
   assignmentName: {fileID: 1079144002}
   timerText: {fileID: 1625882507}
   gradeText: {fileID: 1769088323}
+  deltaText: {fileID: 1863368529}
   hoverScale: 1.06
   hoverLift: 0.05
   hoverSpeed: 12
   blinkInterval: 0.5
-  deltaText: {fileID: 1863368529}
+  gradeAnimTime: 1
+  disabledBrightness: 0.45
   gainColor: {r: 0.44114524, g: 0.7490196, b: 0.2, a: 1}
   lossColor: {r: 0.9019608, g: 0.39348885, b: 0.19999999, a: 1}
-  gradeAnimTime: 1
   bonusTimerColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
-  disabledBrightness: 0.45
 --- !u!61 &238797565
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4992,16 +4992,16 @@ MonoBehaviour:
   assignmentName: {fileID: 1750343608}
   timerText: {fileID: 313721350}
   gradeText: {fileID: 941775605}
+  deltaText: {fileID: 873985202}
   hoverScale: 1.06
   hoverLift: 0.05
   hoverSpeed: 12
   blinkInterval: 0.5
-  deltaText: {fileID: 873985202}
+  gradeAnimTime: 1
+  disabledBrightness: 0.45
   gainColor: {r: 0.44114524, g: 0.7490196, b: 0.2, a: 1}
   lossColor: {r: 0.9019608, g: 0.39348885, b: 0.19999999, a: 1}
-  gradeAnimTime: 1
   bonusTimerColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
-  disabledBrightness: 0.45
 --- !u!61 &617114799
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5572,16 +5572,16 @@ MonoBehaviour:
   assignmentName: {fileID: 662443912}
   timerText: {fileID: 1543183377}
   gradeText: {fileID: 1041636444}
+  deltaText: {fileID: 1181340883}
   hoverScale: 1.06
   hoverLift: 0.05
   hoverSpeed: 12
   blinkInterval: 0.5
-  deltaText: {fileID: 1181340883}
+  gradeAnimTime: 1
+  disabledBrightness: 0.45
   gainColor: {r: 0.44114524, g: 0.7490196, b: 0.2, a: 1}
   lossColor: {r: 0.9019608, g: 0.39348885, b: 0.19999999, a: 1}
-  gradeAnimTime: 1
   bonusTimerColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
-  disabledBrightness: 0.45
 --- !u!61 &673560573
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6263,16 +6263,16 @@ MonoBehaviour:
   assignmentName: {fileID: 1483129187}
   timerText: {fileID: 869683796}
   gradeText: {fileID: 212381064}
+  deltaText: {fileID: 213513954}
   hoverScale: 1.06
   hoverLift: 0.05
   hoverSpeed: 12
   blinkInterval: 0.5
-  deltaText: {fileID: 213513954}
+  gradeAnimTime: 1
+  disabledBrightness: 0.45
   gainColor: {r: 0.44114524, g: 0.7490196, b: 0.2, a: 1}
   lossColor: {r: 0.9019608, g: 0.39348885, b: 0.19999999, a: 1}
-  gradeAnimTime: 1
   bonusTimerColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
-  disabledBrightness: 0.45
 --- !u!61 &779802047
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6926,8 +6926,6 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   visuals: {fileID: 431366775}
-  hoverScale: 1.06
-  hoverSpeed: 12
 --- !u!61 &852186270
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7287,8 +7285,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   visuals: {fileID: 866915824}
-  hoverScale: 1.06
-  hoverSpeed: 12
 --- !u!1 &869683794
 GameObject:
   m_ObjectHideFlags: 0
@@ -8227,8 +8223,6 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   visuals: {fileID: 1507118381}
-  hoverScale: 1.06
-  hoverSpeed: 12
 --- !u!61 &940864113
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11757,16 +11751,16 @@ MonoBehaviour:
   assignmentName: {fileID: 583404157}
   timerText: {fileID: 1932536502}
   gradeText: {fileID: 704421868}
+  deltaText: {fileID: 442922716}
   hoverScale: 1.06
   hoverLift: 0.05
   hoverSpeed: 12
   blinkInterval: 0.5
-  deltaText: {fileID: 442922716}
+  gradeAnimTime: 1
+  disabledBrightness: 0.45
   gainColor: {r: 0.44114524, g: 0.7490196, b: 0.2, a: 1}
   lossColor: {r: 0.9019608, g: 0.39348885, b: 0.19999999, a: 1}
-  gradeAnimTime: 1
   bonusTimerColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
-  disabledBrightness: 0.45
 --- !u!61 &1230784118
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11862,8 +11856,6 @@ MonoBehaviour:
   classroomRoot: {fileID: 400556165}
   classroomCamera: {fileID: 1136881898}
   cursorObject: {fileID: 1018327103}
-  minPlaySeconds: 10
-  quitKey: 113
 --- !u!114 &1275016187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11892,7 +11884,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FailBanner
   banner: {fileID: 1912904532}
-  delay: 0.2
 --- !u!1 &1275312669
 GameObject:
   m_ObjectHideFlags: 0
@@ -12201,16 +12192,16 @@ MonoBehaviour:
   assignmentName: {fileID: 29330547}
   timerText: {fileID: 1213444522}
   gradeText: {fileID: 2131618536}
+  deltaText: {fileID: 1914338212}
   hoverScale: 1.06
   hoverLift: 0.05
   hoverSpeed: 12
   blinkInterval: 0.5
-  deltaText: {fileID: 1914338212}
+  gradeAnimTime: 1
+  disabledBrightness: 0.45
   gainColor: {r: 0.44114524, g: 0.7490196, b: 0.2, a: 1}
   lossColor: {r: 0.9019608, g: 0.39348885, b: 0.19999999, a: 1}
-  gradeAnimTime: 1
   bonusTimerColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
-  disabledBrightness: 0.45
 --- !u!61 &1334535811
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12310,16 +12301,16 @@ MonoBehaviour:
   assignmentName: {fileID: 1732712280}
   timerText: {fileID: 1852308362}
   gradeText: {fileID: 1699386998}
+  deltaText: {fileID: 363652106}
   hoverScale: 1.06
   hoverLift: 0.05
   hoverSpeed: 12
   blinkInterval: 0.5
-  deltaText: {fileID: 363652106}
+  gradeAnimTime: 1
+  disabledBrightness: 0.45
   gainColor: {r: 0.44114524, g: 0.7490196, b: 0.2, a: 1}
   lossColor: {r: 0.9019608, g: 0.39348885, b: 0.19999999, a: 1}
-  gradeAnimTime: 1
   bonusTimerColor: {r: 0.3, g: 0.9, b: 0.4, a: 1}
-  disabledBrightness: 0.45
 --- !u!61 &1344663953
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -15621,8 +15612,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   visuals: {fileID: 1509682022}
-  hoverScale: 1.06
-  hoverSpeed: 12
 --- !u!1 &1732712280
 GameObject:
   m_ObjectHideFlags: 0
@@ -18372,7 +18361,7 @@ MonoBehaviour:
     clickable: {fileID: 1724178747}
   ownedSlotPrefab: {fileID: 3766865825398100756, guid: 97e6d3cf6daa8934b9cd377d43284d82, type: 3}
   ownedContainer: {fileID: 1100211398}
-  columns: 8
+  columns: 20
   slotSpacing: {x: 1, y: 1}
 --- !u!1 &2030335939
 GameObject:

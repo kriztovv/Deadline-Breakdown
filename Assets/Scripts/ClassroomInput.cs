@@ -87,10 +87,10 @@ public class ClassroomInput : MonoBehaviour
         SubjectCard card = UnderCursor<SubjectCard>();
         if (card != _hoveredCard)
         {
-            if (_hoveredCard != null) _hoveredCard.SetHovered(false);
+            if (_hoveredCard != null) _hoveredCard.Hovered = false;
             _hoveredCard = card;
         }
-        if (_hoveredCard != null) _hoveredCard.SetHovered(_hoveredCard.CanOpen);
+        if (_hoveredCard != null) _hoveredCard.Hovered = _hoveredCard.CanOpen;
 
         //Cursor sprite
         bool overCard = _hoveredCard != null && _hoveredCard.CanOpen;
@@ -154,7 +154,7 @@ public class ClassroomInput : MonoBehaviour
         _openCard = card;
 
         _cursorSkin.Set(CursorSkin.Mode.Default);
-        if (_hoveredCard != null) _hoveredCard.SetHovered(false);
+        if (_hoveredCard != null) _hoveredCard.Hovered = false;
         _hoveredCard = null;
 
         classroomRoot.SetActive(false);
@@ -201,7 +201,7 @@ public class ClassroomInput : MonoBehaviour
 
             case "dashingLad":
                 dashingLad lad = FindIn<dashingLad>(scene);
-                lad.segmentCount = 15 + completions;
+                lad.segmentCount = 20 + completions;
                 lad.startSpeed = 10 + completions * 2;
                 lad.StartGame();
                 break;

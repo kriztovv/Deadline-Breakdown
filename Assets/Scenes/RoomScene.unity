@@ -3777,11 +3777,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatsScreen
   scoreText: {fileID: 1727684485}
   miscText: {fileID: 1204836963}
-  countUpTime: 1.5
   subjectNameText: {fileID: 423463253}
   subjectStatsText: {fileID: 1694349931}
-  leftArrow: {fileID: 693204212}
-  rightArrow: {fileID: 919536954}
+  countUpTime: 1.5
   leftKey: 15
   rightKey: 18
 --- !u!1 &157373365
@@ -6834,7 +6832,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 68be5594fde4ccc418e079a15d06ac9d, type: 2}
   - {fileID: 11400000, guid: be83eb9dcd540b64ab5df459504247ff, type: 2}
   - {fileID: 11400000, guid: 80447569c8bc5de45a639d94140bc798, type: 2}
-  interval: 1
+  interval: 100
   notificationPrefab: {fileID: 546171452409475748, guid: bc5e3ca5fa27339ab8c6bff232938783, type: 3}
   sceneObjects:
   - key: boosterpack
@@ -6871,8 +6869,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba2236de985aa2c4f8ffca9c08d3b71e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GradeRaiser
-  baseInterval: 10
-  minInterval: 5
+  baseInterval: 90
+  minInterval: 90
 --- !u!114 &313473880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7746,9 +7744,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a35ab3497597874490a1ff3ed19f41b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupController
+  heldRB: {fileID: 0}
   holdArea: {fileID: 1900349559}
   playerCollider: {fileID: 951720040}
-  pickupSound: {fileID: 0}
+  doors: {fileID: 330585550}
+  crosshair: {fileID: 2146234350}
+  crosshairImage: {fileID: 2146234351}
   throwSound: {fileID: 8300000, guid: a0b4bdf266773943ea4541cf9b4a0128, type: 3}
   pickupRange: 5
   grabRadius: 0.2
@@ -7761,29 +7762,23 @@ MonoBehaviour:
   blockerMask:
     serializedVersion: 2
     m_Bits: 512
-  crosshair: {fileID: 2146234350}
-  crosshairImage: {fileID: 2146234351}
   normalSize: 8
   hoverSize: 18
   heldSize: 12
+  crosshairLerp: 14
   normalColor: {r: 1, g: 1, b: 1, a: 0.6}
   hoverColor: {r: 0.6643087, g: 1, b: 0.33490568, a: 1}
   staticInteractableColor: {r: 0.9622642, g: 0.6725369, b: 0.37673548, a: 1}
-  crosshairLerp: 14
-  followSpeed: 30
+  doorHoverColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  followSpeed: 45
   maxSpeed: 8
   rotateSpeed: 10
+  rotateSensitivity: 0.3
   throwForce: 8
   dropSpeedLimit: 3
   swoopTime: 0.25
   faceCamera: 1
-  rotateSensitivity: 0.3
-  resetRotationOnPickup: 1
-  doors: {fileID: 330585550}
-  doorHoverColor: {r: 1, g: 0.85, b: 0.2, a: 1}
   heldEulerOffset: {x: 0, y: 0, z: 0}
-  heldRB: {fileID: 0}
-  holding: 0
 --- !u!114 &330585549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7798,11 +7793,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PillEater
   pickup: {fileID: 330585548}
   controller: {fileID: 313473850}
+  loopSource: {fileID: 297013539}
   eatSound: {fileID: 8300000, guid: c750dcb5c5fa42abdba087a7cb141b4a, type: 3}
   gulpSound: {fileID: 8300000, guid: 57205c3fa7072fe28bb30be411df4c2d, type: 3}
   startMusic: {fileID: 8300000, guid: 816a42af2b042c1ad90e8af05e9ca8db, type: 3}
   loopMusic: {fileID: 8300000, guid: a2ca1426007b531d3bd05d99d0a3bf27, type: 3}
-  loopSource: {fileID: 297013539}
 --- !u!114 &330585550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11674,7 +11669,7 @@ MonoBehaviour:
     prefab: {fileID: 2261265432391458134, guid: 6bd85a826a133d44cba5c281c9e20396, type: 3}
     weight: 10
   intervalRange: {x: 15, y: 25}
-  maxActivePills: 10
+  maxActivePills: 5
   occupiedRadius: 0.3
 --- !u!1001 &523672866
 PrefabInstance:
@@ -40909,11 +40904,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b7c7dd6c26f655bbbd1a6bc36051a1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomSceneChanger
+  running: 0
   roomScenes:
   - RoomVisual1
   - RoomVisual2
   - RoomVisual3
-  transitionObject: {fileID: 847812383}
   autoChange: 1
   intervalRange: {x: 90, y: 130}
   unscaledTimer: 1
@@ -40922,7 +40917,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 860a2014438948e038d5bf91ed3c636a, type: 3}
   - {fileID: 8300000, guid: d14cccd8d9a4fb9f08e75c710fb301f8, type: 3}
   musicSource: {fileID: 297013539}
-  running: 0
+  transitionObject: {fileID: 847812383}
 --- !u!4 &1935377581
 Transform:
   m_ObjectHideFlags: 0

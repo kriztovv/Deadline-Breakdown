@@ -8,10 +8,10 @@ public class GameStats : MonoBehaviour
     public event Action Changed;
     public const string HighScoreKey = "highscore_v1";
 
-    private const float PointsPerMinute = 100f;
-    private const float PointsPerCompletion = 250f;
-    private const float PillWeight = 60f;
-    private const float PointsPerGradeStep = 40f;
+    private const float PointsPerMinute = 1000f;
+    private const float PointsPerCompletion = 500f;
+    private const float PillWeight = 200f;
+    private const float PointsPerGradeStep = 60f;
     private const int WorstGradeIndex = 4;
 
     private readonly Dictionary<string, int> _plays = new Dictionary<string, int>();
@@ -147,7 +147,7 @@ public class GameStats : MonoBehaviour
 
             float survival = TimeSurvived / 60f * PointsPerMinute;
             float completed = TotalCompletions * PointsPerCompletion;
-            float pills = Mathf.Sqrt(PillsTaken) * PillWeight;   //diminishing returns
+            float pills = PillsTaken * PillWeight;   //diminishing returns
             float grades = gradePoints * PointsPerGradeStep;
 
             return survival + completed + pills + grades;
