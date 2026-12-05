@@ -205,7 +205,7 @@ public class AssignmentManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(failDelay);
 
         var dose = FindFirstObjectByType<doseController>();
-        if (dose != null) dose.Fail();                    // death + pixel sort start here
+        if (dose != null) dose.Fail("Failed assignment");                    // death + pixel sort start here
         
         minigameInputController.atMonitor = false;
         crosshair.SetActive(false);

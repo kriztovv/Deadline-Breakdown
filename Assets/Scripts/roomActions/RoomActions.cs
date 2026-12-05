@@ -34,12 +34,12 @@ protected virtual void OnDisable()
         RoomActionManager.Instance.Unregister(this);
 }
 
-    public void Fail()
+    public void Fail(string causeOfDeath = "Failed assignment")
     {
         if (!IsActive) return; // an action can only fail once per run
         End();
 
-        try { OnFailed(); }
+        try { OnFailed(causeOfDeath); }
         finally { Failed?.Invoke(this); } // always tell the manager, even if OnFailed throws
     }
 
@@ -59,12 +59,12 @@ protected virtual void OnDisable()
     /// Default consequence of ignoring an action: game over.
     /// Subclasses can override it, and call base.OnFailed() to keep this behaviour too.
     /// </summary>
-    protected virtual void OnFailed()
+    protected virtual void OnFailed(string causeOfDeath = "Failed assignment")
     {
         // Game over: stop spawning new actions and cancel any others in progress
         if (RoomActionManager.Instance != null)
             RoomActionManager.Instance.StopActions();
 
-        GameObject.Find("controller").GetComponent<doseController>().Fail();
+        GameObject.Find("controller").GetComponent<doseController>().Fail(causeOfDeath);
     }
 }

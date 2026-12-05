@@ -91,7 +91,7 @@ public class FurnaceAction : RoomAction
 
         // Fail() only works on an active action, and at 180 the low fuel notification isn't up
         if (!IsActive) RoomActionManager.Instance.StartAction(this);
-        Fail();   // stops the other actions and calls doseController.Fail()
+        Fail("furnace ran out of fuel");   // stops the other actions and calls doseController.Fail()
     }
 
     // Called by the KillZone when fuel is burned

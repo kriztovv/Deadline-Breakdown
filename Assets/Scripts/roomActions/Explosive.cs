@@ -46,14 +46,15 @@ public class Explosive : RoomAction
     }
 
     // The timer ran out. The manager calls Fail(), which ends up here
-    protected override void OnFailed()
+    protected override void OnFailed(string causeOfDeath = "Failed assignment")
     {
         if (explodeSound != null && SFXManager.instance != null)
             SFXManager.instance.PlaySFX(explodeSound, transform, explodeSoundVolume);
 
         // ANIMATION: the explosion at transform.position
 
-        base.OnFailed();   // game over
+        //GameObject.Find("controller").GetComponent<doseController>().Fail("bomb exploded");   // game over
+        base.OnFailed("bomb exploded");
     }
 
     protected override void OnDisable()

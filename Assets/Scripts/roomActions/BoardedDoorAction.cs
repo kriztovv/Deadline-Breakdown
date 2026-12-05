@@ -64,6 +64,6 @@ public class BoardedDoorAction : RoomAction
         // Fail() only works on an active action
         RoomActionManager manager = RoomActionManager.Instance;
         if (!IsActive && manager != null) manager.StartAction(this);
-        Fail();   // stops the other actions and calls doseController.Fail()
+        Fail("<i>they</i> got in");   // stops the other actions and calls doseController.Fail()
     }
 }

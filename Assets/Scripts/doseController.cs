@@ -82,7 +82,7 @@ public class doseController : MonoBehaviour
             yield return new WaitForSecondsRealtime(1);
         }
 
-        Fail();
+        Fail("Overdose!");
     }
     
     private IEnumerator SaveFromOverdose()
@@ -126,11 +126,11 @@ public class doseController : MonoBehaviour
         return Mathf.RoundToInt(dose);
     }
 
-    public void Fail()
+    public void Fail(string causeOfDeath = "Unknown")
     {
         
         Debug.Log("Game over");
-        deathSequence.TriggerDeath();
+        deathSequence.TriggerDeath(causeOfDeath);
 
         SFXManager.instance.PlaySFX(deathSound, transform, 1);
         if (NotificationManager.Instance != null)
