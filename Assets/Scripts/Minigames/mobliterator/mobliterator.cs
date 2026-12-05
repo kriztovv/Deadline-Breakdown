@@ -28,7 +28,7 @@ public class mobliterator : minigameController
 
     private const string assignmentName = "Chemistry";
     private const float maxAimAngle = 60f;
-    private const float secondsPerMolecule = 1f;
+    private const float secondsPerMolecule = 1.2f;
     private const float endDelay = 1.5f;
     private const float popPitchStep = 0.05f;
     private const float maxPopPitch = 2f;

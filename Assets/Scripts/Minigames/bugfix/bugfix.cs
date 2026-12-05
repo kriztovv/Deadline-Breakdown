@@ -19,7 +19,7 @@ public class bugfix : minigameController
     private const float rampDuration = 40f;
     private const int tutorialBugsRequired = 4;
     private const float maxTime = 20f;
-    private const float startTime = 20f;
+    private const float startTime = 15f;
 
     private readonly List<GameObject> _bugs = new List<GameObject>();
     private float _startTime;

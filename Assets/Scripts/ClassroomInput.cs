@@ -201,7 +201,7 @@ public class ClassroomInput : MonoBehaviour
 
             case "dashingLad":
                 dashingLad lad = FindIn<dashingLad>(scene);
-                lad.segmentCount = 20 + completions;
+                lad.segmentCount = 15 + completions;
                 lad.startSpeed = 10 + completions * 2;
                 lad.StartGame();
                 break;
