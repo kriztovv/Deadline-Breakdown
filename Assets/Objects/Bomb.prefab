@@ -2435,7 +2435,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Explosive
   title: Think fast!
   description: Extinguish the bomb in your bucket before it blows up
-  timeLimit: 10
+  timeLimit: 12
   weight: 1
   defuseLayers:
     serializedVersion: 2

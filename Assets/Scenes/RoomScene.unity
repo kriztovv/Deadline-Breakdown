@@ -1052,6 +1052,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 61b24d949dbfe1147bed7a2d6f4e3986, type: 3}
       insertIndex: -1
       addedObject: {fileID: 39110684}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 61b24d949dbfe1147bed7a2d6f4e3986, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 39110689}
   m_SourcePrefab: {fileID: 100100000, guid: 61b24d949dbfe1147bed7a2d6f4e3986, type: 3}
 --- !u!4 &39110682 stripped
 Transform:
@@ -1174,6 +1177,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.09435058, y: 0.096985094, z: 0.06707776}
   m_Center: {x: -0.003281566, y: 0.04781073, z: 0.061508343}
+--- !u!114 &39110689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39110683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 20
 --- !u!1001 &40585956
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4130,6 +4146,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       insertIndex: -1
       addedObject: {fileID: 188537864}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 188537866}
   m_SourcePrefab: {fileID: 100100000, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
 --- !u!4 &188537862 stripped
 Transform:
@@ -4189,6 +4208,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 19.885721, y: 15.548949, z: 39.73949}
   m_Center: {x: 0.15248907, y: 7.274469, z: -9.608808}
+--- !u!114 &188537866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188537863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &199734225 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4265775777577207968, guid: f6eb02a9eef43904aab660295b61a7e6, type: 3}
@@ -9663,6 +9695,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: syringe (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7529021241662111038, guid: bff80c08e97cf7d53b4dadac524df312, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     - target: {fileID: 7730306112953423580, guid: bff80c08e97cf7d53b4dadac524df312, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.026
@@ -11408,6 +11444,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 506106224}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 506106226}
   m_SourcePrefab: {fileID: 100100000, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
 --- !u!4 &506106222 stripped
 Transform:
@@ -11467,6 +11506,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75.55556, y: 38.888893, z: 61.111122}
   m_Center: {x: 0, y: 0, z: -0.000061035156}
+--- !u!114 &506106226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 506106223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &507326528
 GameObject:
   m_ObjectHideFlags: 0
@@ -17902,6 +17954,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 802033749}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 802033753}
   m_SourcePrefab: {fileID: 100100000, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
 --- !u!4 &802033747 stripped
 Transform:
@@ -18003,6 +18058,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.57541984, y: 0.45575985, z: 0.6120062}
   m_Center: {x: -0.011180328, y: -0.016172566, z: 0.018082775}
+--- !u!114 &802033753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802033748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 20
 --- !u!1 &805151135
 GameObject:
   m_ObjectHideFlags: 0
@@ -21116,6 +21184,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 88cf7136f0d9cef40b2ae5cd825b3c6e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 953972267}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 88cf7136f0d9cef40b2ae5cd825b3c6e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 953972269}
   m_SourcePrefab: {fileID: 100100000, guid: 88cf7136f0d9cef40b2ae5cd825b3c6e, type: 3}
 --- !u!4 &953972265 stripped
 Transform:
@@ -21175,6 +21246,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.30976036, y: 0.15514323, z: 0.14270775}
   m_Center: {x: 2.2468568e-17, y: -5.3379116e-17, z: 0.071353704}
+--- !u!114 &953972269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 953972266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &957292412
 GameObject:
   m_ObjectHideFlags: 0
@@ -24607,6 +24691,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1096256704}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1096256706}
     - targetCorrespondingSourceObject: {fileID: 1188256223936568184, guid: 921b164ae9e22434e97d064d2b0ab576, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1096256703}
@@ -24695,6 +24782,19 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1096256706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1096256702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &1099085557
 GameObject:
   m_ObjectHideFlags: 0
@@ -26864,6 +26964,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1179571241}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1179571243}
   m_SourcePrefab: {fileID: 100100000, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
 --- !u!4 &1179571239 stripped
 Transform:
@@ -26923,6 +27026,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75.55556, y: 38.888893, z: 61.11112}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1179571243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1179571240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &1183467246
 GameObject:
   m_ObjectHideFlags: 0
@@ -31415,6 +31531,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: syringe (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7529021241662111038, guid: bff80c08e97cf7d53b4dadac524df312, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     - target: {fileID: 7730306112953423580, guid: bff80c08e97cf7d53b4dadac524df312, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.026
@@ -35800,6 +35920,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: syringe
       objectReference: {fileID: 0}
+    - target: {fileID: 7529021241662111038, guid: bff80c08e97cf7d53b4dadac524df312, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36679,6 +36803,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: syringe (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7529021241662111038, guid: bff80c08e97cf7d53b4dadac524df312, type: 3}
+      propertyPath: m_TagString
+      value: Burnable
+      objectReference: {fileID: 0}
     - target: {fileID: 7730306112953423580, guid: bff80c08e97cf7d53b4dadac524df312, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.026
@@ -36779,6 +36907,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1652480249}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1652480251}
   m_SourcePrefab: {fileID: 100100000, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
 --- !u!4 &1652480247 stripped
 Transform:
@@ -36838,6 +36969,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75.55556, y: 38.888893, z: 61.11112}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1652480251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652480248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c214f44eb8194df69fc64f58611e115, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnaceFuel
+  burnValue: 30
 --- !u!1 &1653001472 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8df5a836e3f4eec43bb59e4ef51c2532, type: 3}

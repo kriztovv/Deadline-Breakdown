@@ -147,7 +147,7 @@ public class GameStats : MonoBehaviour
 
             float survival = TimeSurvived / 60f * PointsPerMinute;
             float completed = TotalCompletions * PointsPerCompletion;
-            float pills = PillsTaken * PillWeight;   //diminishing returns
+            float pills = PillsTaken * PillWeight;  
             float grades = gradePoints * PointsPerGradeStep;
 
             return survival + completed + pills + grades;
