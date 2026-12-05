@@ -17,12 +17,13 @@ public class RoomSceneChanger : MonoBehaviour
 
     [SerializeField] private List<AudioClip> music;
     [SerializeField] private AudioSource musicSource;
+    [SerializeField] private GameObject transitionObject;
 
     public bool AllowChanges { get; set; } = true;
     public Scene CurrentRoom { get; private set; }
     public bool IsChanging { get; private set; }
 
-    //Finding the starting room
+    //Setup
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -33,7 +34,7 @@ public class RoomSceneChanger : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    private void Start()
+    private IEnumerator Start()
     {
         for (int i = 0; i < SceneManager.sceneCount; i++)
         {
@@ -44,6 +45,23 @@ public class RoomSceneChanger : MonoBehaviour
             break;
         }
         _timer = Random.Range(intervalRange.x, intervalRange.y);
+
+        //Opening transition
+        RectTransform canvas = transitionObject.GetComponent<RectTransform>();
+        CanvasGroup group = transitionObject.GetComponent<CanvasGroup>();
+
+        yield return new WaitForSeconds(0.5f);
+        float angle = Mathf.DeltaAngle(0f, canvas.localEulerAngles.x);
+
+        while (angle < 90f)
+        {
+            angle = Mathf.MoveTowards(angle, 90f, 120f * Time.deltaTime);
+            canvas.localRotation = Quaternion.Euler(angle, 0f, 0f);
+            yield return null;
+        }
+
+        transitionObject.SetActive(false);
+        group.alpha = 0f;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)

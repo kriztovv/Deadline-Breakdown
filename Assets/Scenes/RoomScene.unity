@@ -3777,11 +3777,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StatsScreen
   scoreText: {fileID: 1727684485}
   miscText: {fileID: 1204836963}
-  countUpTime: 1.5
   subjectNameText: {fileID: 423463253}
   subjectStatsText: {fileID: 1694349931}
-  leftArrow: {fileID: 693204212}
-  rightArrow: {fileID: 919536954}
+  countUpTime: 1.5
   leftKey: 15
   rightKey: 18
 --- !u!1 &157373365
@@ -40911,15 +40909,15 @@ MonoBehaviour:
   - RoomVisual1
   - RoomVisual2
   - RoomVisual3
-  transitionObject: {fileID: 847812383}
   autoChange: 1
-  intervalRange: {x: 10, y: 15}
+  intervalRange: {x: 90, y: 130}
   unscaledTimer: 1
   music:
   - {fileID: 8300000, guid: a2ca1426007b531d3bd05d99d0a3bf27, type: 3}
   - {fileID: 8300000, guid: 860a2014438948e038d5bf91ed3c636a, type: 3}
   - {fileID: 8300000, guid: d14cccd8d9a4fb9f08e75c710fb301f8, type: 3}
   musicSource: {fileID: 297013539}
+  transitionObject: {fileID: 847812383}
 --- !u!4 &1935377581
 Transform:
   m_ObjectHideFlags: 0
