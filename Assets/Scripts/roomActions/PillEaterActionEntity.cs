@@ -60,6 +60,14 @@ public class PillEaterActionEntity : MonoBehaviour
     [SerializeField] private AudioClip eatSound;
     [SerializeField, Range(0f, 1f)] private float eatVolume = 0.8f;
 
+    [Header("Optional particle effects")]
+    [Tooltip("Played when the pill eater eats the pill. Leave empty for none.")]
+    [SerializeField] private ParticleSystem confettiBurst;
+    [Tooltip("Off: confetti plays as soon as the pill is eaten (start of the spin). On: it plays at the end of the spin, right before the pill eater despawns.")]
+    [SerializeField] private bool playAtEnd = false;
+    [Tooltip("Played when the pill eater is killed. Leave empty for none.")]
+    [SerializeField] private ParticleSystem deathBurst;
+
     [SerializeField] private bool useNavMesh = true;
     [SerializeField] private float repathInterval = 0.5f;
     [SerializeField] private float cornerReachDistance = 0.4f;
@@ -104,6 +112,7 @@ public class PillEaterActionEntity : MonoBehaviour
     private bool _fuseLit;
     private float _fuseTimer;
     private bool _exploded;
+    private bool _confettiPending;
 
     private float _recoverTimer;
     private float _recoverElapsed;
@@ -161,7 +170,7 @@ public class PillEaterActionEntity : MonoBehaviour
     {
         if (_exploded) return;
         _exploded = true;
-        Destroy(gameObject);
+        Destroy(gameObject, PlayDeathBurst());
     }
 
     //Update
@@ -452,6 +461,8 @@ public class PillEaterActionEntity : MonoBehaviour
         if (_pickup.Held == pillRb) _pickup.ForgetHeld();
 
         SFXManager.instance.PlaySFX(eatSound, transform, eatVolume);
+        if (playAtEnd) _confettiPending = true;
+        else if (confettiBurst != null) confettiBurst.Play();
         Destroy(pill.gameObject);
 
         _targetPill = null;
@@ -484,8 +495,55 @@ public class PillEaterActionEntity : MonoBehaviour
         _exploded = true;
 
         SFXManager.instance.PlaySFX(explodeSound, transform, explodeVolume);
-        Destroy(gameObject);
+
+        float deathDelay = PlayBurst(deathBurst);
+        float confettiDelay = 0f;
+        if (_confettiPending)
+        {
+            _confettiPending = false;
+            confettiDelay = PlayBurst(confettiBurst);
+        }
+
+        Destroy(gameObject, Mathf.Max(deathDelay, confettiDelay));
     }
+
+    private float PlayBurst(ParticleSystem burst)
+    {
+        if (burst == null) return 0f;
+
+        //Play() does nothing on a disabled GameObject
+        if (!burst.gameObject.activeSelf) burst.gameObject.SetActive(true);
+
+        ParticleSystem.MainModule main = burst.main;
+        float life = main.duration + main.startLifetime.constantMax + 1f;
+
+        if (burst.gameObject == gameObject)
+        {
+            foreach (Renderer r in GetComponentsInChildren<Renderer>())
+                if (!(r is ParticleSystemRenderer)) r.enabled = false;
+            foreach (Collider c in GetComponentsInChildren<Collider>())
+                c.enabled = false;
+
+            _rb.linearVelocity = Vector3.zero;
+            _rb.angularVelocity = Vector3.zero;
+            _rb.isKinematic = true;
+
+            burst.Play(true);
+            return life;
+        }
+
+        //It sits on a child: detach it so it survives the Destroy, and let it clean itself up
+        if (burst.transform.IsChildOf(transform))
+        {
+            burst.transform.SetParent(null, true);
+            Destroy(burst.gameObject, life);
+        }
+
+        burst.Play(true);
+        return 0f;
+    }
+
+    private float PlayDeathBurst() => PlayBurst(deathBurst);
 
     //Picked up, dropped, thrown
     private void OnGrabbed(Rigidbody rb)

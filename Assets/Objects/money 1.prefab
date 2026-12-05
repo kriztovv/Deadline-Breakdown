@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: e3ebf55189e029b47b56cb16c3456ff6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: 253a176d3e8274b2ab65e3ce2aff7059, type: 3}
     - target: {fileID: 919132149155446097, guid: e3ebf55189e029b47b56cb16c3456ff6, type: 3}
       propertyPath: m_Name
       value: money 1
