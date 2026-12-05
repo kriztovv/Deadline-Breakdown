@@ -59,7 +59,7 @@ MonoBehaviour:
   upwardBias: 0.6
   angleJitter: 25
   spin: 3
-  breakSound: {fileID: 0}
+  breakSound: {fileID: 8300000, guid: 1bc90c7c9df9f99748c5e7a87ed02f64, type: 3}
   breakVolume: 0.8
 --- !u!54 &1883418119570718056
 Rigidbody:

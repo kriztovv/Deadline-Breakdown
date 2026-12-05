@@ -205,7 +205,7 @@ public class ClassroomInput : MonoBehaviour
             case "dashingLad":
                 Debug.Log("Starting dashing lad. Completions: " + c);
                 dashingLad ladScript = FindIn<dashingLad>(scene);
-                ladScript.segmentCount = 20 + c;
+                ladScript.segmentCount = 15 + c;
                 ladScript.startSpeed = 10 + c * 2;
                 ladScript.StartGame();
                 break;
