@@ -3376,8 +3376,8 @@
     },
     "m_Color": {
         "color": {
-            "r": 3.5311195850372314,
-            "g": 2.6602556705474854,
+            "r": 3.5311198234558105,
+            "g": 3.1145834922790527,
             "b": 0.0,
             "a": 1.0
         },
@@ -4378,7 +4378,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 0.05999999865889549,
+    "m_Value": 0.10000000149011612,
     "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {

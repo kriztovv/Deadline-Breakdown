@@ -9,6 +9,8 @@ public class DoorKnockAction : RoomAction
 
     private GameObject _money;
 
+    protected override string DefaultCauseOfDeath => "You didn't deliver the money!";
+
     protected override void OnBegin()
     {
         Transform point = moneySpawnPoints[Random.Range(0, moneySpawnPoints.Length)];

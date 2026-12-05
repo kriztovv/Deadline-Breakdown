@@ -72,7 +72,7 @@ public class RoomSceneChanger : MonoBehaviour
     //Timer
     private void Update()
     {
-        if (!running || !autoChange || !AllowChanges || IsChanging || !CurrentRoom.IsValid()) return;
+        if (!running || !autoChange || !AllowChanges || IsChanging || !CurrentRoom.IsValid() || AssignmentManager.Dead) return;
 
         float step = Time.deltaTime;
         if (unscaledTimer) step = Time.unscaledDeltaTime;

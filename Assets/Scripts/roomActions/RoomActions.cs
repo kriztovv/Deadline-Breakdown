@@ -32,12 +32,12 @@ public abstract class RoomAction : MonoBehaviour
         Completed?.Invoke(this);
     }
 
-    public void Fail(string causeOfDeath = "Failed assignment")
+    public void Fail(string causeOfDeath = null)
     {
         if (!IsActive) return;
 
         End();
-        OnFailed(causeOfDeath);
+        OnFailed(causeOfDeath ?? DefaultCauseOfDeath); // no message passed: use this action's own
         Failed?.Invoke(this);
     }
 
@@ -56,12 +56,21 @@ public abstract class RoomAction : MonoBehaviour
     protected abstract void OnBegin();
     protected virtual void OnEnd() { }
 
+    // Shown on the death screen when the action isn't completed in time.
+    // Subclasses override this to give their own message.
+    protected virtual string DefaultCauseOfDeath => "Failed a class";
+
     //Game over by default
     protected virtual void OnFailed(string causeOfDeath = "Failed a class")
     {
         if (RoomActionManager.Instance != null) RoomActionManager.Instance.StopActions();
 
-        GameObject.Find("controller").GetComponent<doseController>().Fail(causeOfDeath);
+        if (!AssignmentManager.Dead){
+            GameObject.Find("controller").GetComponent<doseController>().Fail(causeOfDeath);
+            AssignmentManager.Dead = true;
+        }
+
+
     }
 
     //Manager registration

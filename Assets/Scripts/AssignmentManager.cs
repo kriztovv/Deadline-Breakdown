@@ -6,7 +6,7 @@ using UnityEngine.Events;
 public class AssignmentManager : MonoBehaviour
 {
     public static AssignmentManager Instance { get; private set; }
-    public static bool Dead { get; private set; }
+    public static bool Dead { get; set; }
     public static event System.Action<string> SubjectFailed;
     public event System.Action<string, int> GradeChanged;
     public UnityEvent onFailed;

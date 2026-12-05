@@ -11,6 +11,8 @@ public class OverflowAction : RoomAction, IRoomInteractable
     private float _bottomY;
     private bool _draining;
 
+    protected override string DefaultCauseOfDeath => "Drowned!";
+
     private void Awake()
     {
         _bottomY = water.position.y;

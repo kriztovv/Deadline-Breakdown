@@ -76,6 +76,7 @@ public class doseController : MonoBehaviour
     //Dose loop
     private IEnumerator UpdateDose()
     {
+        if(AssignmentManager.Dead) yield break;
         while (true)
         {
             doseMeter = 0;
