@@ -7,13 +7,13 @@
     <list default="true" id="edfd7085-00be-4d09-a7d7-ccee4a8e51d8" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/RoomScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/RoomScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/RoomVisual.unity" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/RoomVisual.unity.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/mainMenu.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/mainMenu.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Minigames/mainMenu/mainMenu.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Minigames/mainMenu/mainMenu.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/sceneController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/sceneController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/Packages/com.unity.probuilder/Settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/Packages/com.unity.probuilder/Settings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/RoomVisual1.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/RoomVisual1.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/ClassroomImg/PixelifySans-Bold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/ClassroomImg/PixelifySans-Bold SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/ClassroomImg/PixelifySans-SemiBold SDF 1.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/ClassroomImg/PixelifySans-SemiBold SDF 1.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/ClassroomImg/PixelifySans-SemiBold SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/ClassroomImg/PixelifySans-SemiBold SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/ClassroomImg/VT323-Regular SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/ClassroomImg/VT323-Regular SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Examples &amp; Extras/Resources/Fonts &amp; Materials/Electronic Highway Sign SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Examples &amp; Extras/Resources/Fonts &amp; Materials/Electronic Highway Sign SDF.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/USEDASSETS/money/source/Money/money.fbx.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/USEDASSETS/money/source/Money/money.fbx.meta" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,6 +64,7 @@
       <workItem from="1796242472910" duration="179000" />
       <workItem from="1796253263004" duration="905000" />
       <workItem from="1796321786565" duration="864000" />
+      <workItem from="1796470461762" duration="719000" />
     </task>
     <servers />
   </component>

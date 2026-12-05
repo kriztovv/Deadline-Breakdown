@@ -1,83 +1,65 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Switches a Shader Graph pulse on/off by driving a float property (0 = off, 1 = on).
-/// Put it on the parent object. It finds the child renderers whose shader has the property
-/// and ignores all the others. Fades smoothly instead of snapping.
-/// </summary>
 public class ShaderPulseHighlight : MonoBehaviour
 {
-    [SerializeField] string propertyReference = "_Active"; // Reference name from the Graph Inspector, NOT the display name
-    [SerializeField] float fadeSpeed = 4f;                 // higher = faster fade (1 / seconds)
-
-    [Tooltip("Optional. Leave empty to auto-find every child renderer whose shader has the property.")]
-    [SerializeField] Renderer[] targets;
-
-    readonly List<Renderer> pulsing = new List<Renderer>();
-    int propertyId;
-    MaterialPropertyBlock block;
-    float current;
-    float goal;
-
+    [SerializeField] private string propertyReference = "_Active";
+    [SerializeField] private float fadeSpeed = 4f;
+    [SerializeField] private Renderer[] targets;
     [SerializeField] private bool startActive = false;
 
-    void Awake()
+    private readonly List<Renderer> _pulsing = new List<Renderer>();
+    private MaterialPropertyBlock _block;
+    private int _propertyId;
+    private float _current;
+    private float _goal;
+
+    private void Awake()
     {
-        propertyId = Shader.PropertyToID(propertyReference);
-        block = new MaterialPropertyBlock();
+        _propertyId = Shader.PropertyToID(propertyReference);
+        _block = new MaterialPropertyBlock();
 
-        var source = (targets != null && targets.Length > 0)
-            ? targets
-            : GetComponentsInChildren<Renderer>(true);
+        Renderer[] source = targets.Length > 0 ? targets : GetComponentsInChildren<Renderer>(true);
 
-        foreach (var r in source)
+        //Only renderers whose shader has the property
+        foreach (Renderer r in source)
         {
-            if (r == null) continue;
-
-            foreach (var mat in r.sharedMaterials)
+            foreach (Material mat in r.sharedMaterials)
             {
-                if (mat != null && mat.HasProperty(propertyId))
+                if (mat != null && mat.HasProperty(_propertyId))
                 {
-                    pulsing.Add(r);
+                    _pulsing.Add(r);
                     break;
                 }
             }
         }
 
-        if (pulsing.Count == 0)
-            Debug.LogWarning($"{name}: no renderer found with property '{propertyReference}'.", this);
+        if (!startActive) Apply(0f);
 
-        if (!startActive)
-        {
-            Apply(0f);
-        }
-        
-        enabled = false; // Update only runs while fading
+        enabled = false;
     }
 
     public void SetActive(bool on)
     {
-        goal = on ? 1f : 0f;
+        _goal = on ? 1f : 0f;
         enabled = true;
     }
 
-    void Update()
+    private void Update()
     {
-        current = Mathf.MoveTowards(current, goal, fadeSpeed * Time.deltaTime);
-        Apply(current);
+        _current = Mathf.MoveTowards(_current, _goal, fadeSpeed * Time.deltaTime);
+        Apply(_current);
 
-        if (Mathf.Approximately(current, goal))
-            enabled = false; // fade finished; the pulse itself runs in the shader
+        if (Mathf.Approximately(_current, _goal)) enabled = false;
     }
 
-    void Apply(float value)
+    private void Apply(float value)
     {
-        foreach (var r in pulsing)
+        foreach (Renderer r in _pulsing)
         {
-            r.GetPropertyBlock(block);
-            block.SetFloat(propertyId, value);
-            r.SetPropertyBlock(block);
+            r.GetPropertyBlock(_block);
+            _block.SetFloat(_propertyId, value);
+            r.SetPropertyBlock(_block);
         }
     }
 }

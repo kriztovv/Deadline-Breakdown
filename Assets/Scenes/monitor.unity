@@ -11822,7 +11822,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1275016185}
-  - component: {fileID: 1275016184}
   - component: {fileID: 1275016186}
   - component: {fileID: 1275016187}
   - component: {fileID: 1275016188}
@@ -11833,59 +11832,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1275016184
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1275016183}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 686961a1c70a7aaacbdeab9128cf960b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::minigame0
-  useCursor: 1
-  useRightClick: 1
-  useDragSelect: 1
-  useDragObjects: 1
-  useHorizontalMovement: 0
-  useVerticalMovement: 0
-  movementIgnoresTimeScale: 0
-  clickableLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  dragThreshold: 0.01
-  selection: {fileID: 632873433}
-  dragFrequency: 5
-  dragDampingRatio: 1
-  keyBindings:
-  - key: 127
-    option: 0
-  - key: 8
-    option: 0
-  - key: 102
-    option: 1
-  - key: 32
-    option: 2
-  bugPrefab: {fileID: 3598546717193869720, guid: d922c40a00a4008fdbb029c82322a249, type: 3}
-  spawnPoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  maxBugs: 7
-  spawnInterval: 1
-  minSpawnInterval: 0.2
-  rampDuration: 120
-  tutorial: 0
-  gameRoot: {fileID: 0}
-  tutorialRoot: {fileID: 0}
-  tutorialBugsRequired: 4
-  perfect: 1
-  maxTime: 20
-  startTime: 20
-  timerBar: {fileID: 0}
 --- !u!4 &1275016185
 Transform:
   m_ObjectHideFlags: 0

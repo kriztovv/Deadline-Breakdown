@@ -37,7 +37,7 @@ public class PickupController : MonoBehaviour
     [SerializeField] private float swoopTime = 0.25f;
 
     [Header("Held Pose")]
-    [SerializeField] private Vector3 heldEulerOffset = Vector3.zero;
+    //[SerializeField] private Vector3 heldEulerOffset = Vector3.zero;
     [SerializeField] private bool faceCamera = true;
     
     [Header("Rotation While Held")]
@@ -48,8 +48,10 @@ public class PickupController : MonoBehaviour
     [SerializeField] private DoorInteractor doors;
     [SerializeField] private Color doorHoverColor = new Color(1f, 0.85f, 0.2f, 1f);   // yellow
 
-    private Quaternion userRotation = Quaternion.identity; // rotation you add on top of the upright pose
-    private Quaternion basePose;
+    private Quaternion heldRotation;   // item's rotation relative to the way you're facing
+    private Quaternion CameraYaw => Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+    [SerializeField] private Vector3 heldEulerOffset = Vector3.zero;
+    
     public bool IsRotating { get; private set; }
 
     public Rigidbody heldRB;
@@ -84,15 +86,15 @@ public class PickupController : MonoBehaviour
         if (IsRotating)
         {
             Vector2 delta = Mouse.current.delta.ReadValue() * rotateSensitivity;
-            delta = Vector2.ClampMagnitude(delta, 60f);   // only catches extreme spikes in one frame
+            delta = Vector2.ClampMagnitude(delta, 60f);
 
             Quaternion next = Quaternion.AngleAxis(-delta.x, Vector3.up)
                               * Quaternion.AngleAxis(delta.y, transform.right)
-                              * userRotation;
+                              * (CameraYaw * heldRotation);
 
             // keep the target at most 90 degrees ahead of the item
-            Quaternion limited = Quaternion.RotateTowards(heldRB.rotation, next * basePose, 90f);
-            userRotation = limited * Quaternion.Inverse(basePose);
+            Quaternion limited = Quaternion.RotateTowards(heldRB.rotation, next, 90f);
+            heldRotation = Quaternion.Inverse(CameraYaw) * limited;
         }
 
         UpdateCrosshair();
@@ -185,18 +187,9 @@ public class PickupController : MonoBehaviour
             return;
         }
         
-        if (resetRotationOnPickup) userRotation = Quaternion.identity;
-        
-        if (faceCamera)
-        {
-            Vector3 flatForward = Vector3.ProjectOnPlane(-transform.forward, Vector3.up);
-            if (flatForward.sqrMagnitude < 0.001f) flatForward = -transform.forward;
-            basePose = Quaternion.LookRotation(flatForward, Vector3.up) * Quaternion.Euler(heldEulerOffset);
-        }
-        else
-        {
-            basePose = Quaternion.Euler(heldEulerOffset);
-        }
+        heldRotation = faceCamera
+            ? Quaternion.Euler(0f, 180f, 0f) * Quaternion.Euler(heldEulerOffset)    // preset pose, facing you
+            : Quaternion.Inverse(CameraYaw) * Quaternion.Euler(heldEulerOffset);    // preset world pose at pickup
         
         heldRB = rb;
         heldTimer = 0f;
@@ -226,7 +219,7 @@ public class PickupController : MonoBehaviour
         Vector3 vel = Vector3.ClampMagnitude(toTarget * followSpeed, maxSpeed) * Mathf.Lerp(0.4f, 1f, ease);
         heldRB.linearVelocity = vel;
 
-        Quaternion target = userRotation * basePose;
+        Quaternion target = CameraYaw * heldRotation;
 
         Quaternion delta = target * Quaternion.Inverse(heldRB.rotation);
         delta.ToAngleAxis(out float angle, out Vector3 axis);

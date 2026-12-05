@@ -5,9 +5,5 @@ public class PillPackUpgrade : Upgrade
 {
     public string sceneObjectKey = "boosterpack";
 
-    public override void OnAcquire(UpgradeManager m)
-    {
-        GameObject pack = m.GetObject(sceneObjectKey);
-        pack.SetActive(true);
-    }
+    public override void OnAcquire(UpgradeManager m) => m.GetObject(sceneObjectKey).SetActive(true);
 }

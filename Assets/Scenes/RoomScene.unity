@@ -6729,9 +6729,10 @@ MonoBehaviour:
   heldText: {fileID: 462987027}
   tutText: {fileID: 818320645}
   workPrompt: {fileID: 315930850}
-  deathSound: {fileID: 8300000, guid: 14e6a5d286b52b5a1aeb36c0eb795609, type: 3}
   audioSource: {fileID: 297013539}
+  deathSound: {fileID: 8300000, guid: 14e6a5d286b52b5a1aeb36c0eb795609, type: 3}
   menuMusic: {fileID: 8300000, guid: c8e7c2c7cc4da1c4682396b318a507c2, type: 3}
+  reviveSound: {fileID: 8300000, guid: 0ed253bb1c05756d094332e98ddb4a02, type: 3}
 --- !u!114 &313473854 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6460369529879534148, guid: a089ccc270cc76da4adde819d6b32c48, type: 3}
@@ -6864,8 +6865,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 80447569c8bc5de45a639d94140bc798, type: 2}
   interval: 1
   notificationPrefab: {fileID: 546171452409475748, guid: bc5e3ca5fa27339ab8c6bff232938783, type: 3}
-  extraLifeSound: {fileID: 0}
-  extraLifeVolume: 1
   sceneObjects:
   - key: boosterpack
     target: {fileID: 850444122}
@@ -7806,12 +7805,12 @@ MonoBehaviour:
   throwForce: 8
   dropSpeedLimit: 3
   swoopTime: 0.25
-  heldEulerOffset: {x: 0, y: 0, z: 0}
   faceCamera: 1
   rotateSensitivity: 0.3
   resetRotationOnPickup: 1
   doors: {fileID: 330585550}
   doorHoverColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  heldEulerOffset: {x: 0, y: 0, z: 0}
   heldRB: {fileID: 0}
   holding: 0
 --- !u!114 &330585549
@@ -10635,7 +10634,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 3eec094329628644283537c6e4ab43aa, type: 2}
+      objectReference: {fileID: 2100000, guid: 89718d0f3f5d6e14eba3f33a25936e31, type: 2}
     - target: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
       propertyPath: m_Name
       value: a soft toy 1
@@ -11705,8 +11704,8 @@ MonoBehaviour:
   - name: antipill
     prefab: {fileID: 2261265432391458134, guid: 6bd85a826a133d44cba5c281c9e20396, type: 3}
     weight: 10
-  intervalRange: {x: 1, y: 3}
-  maxActivePills: 6
+  intervalRange: {x: 15, y: 25}
+  maxActivePills: 10
   occupiedRadius: 0.3
 --- !u!1001 &523672866
 PrefabInstance:
@@ -13146,10 +13145,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58d688e47aa0571b58ede062d5f7d6e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomActionManager
-  minDelay: 5
-  maxDelay: 10
-  perActionCooldown: 1
-  maxConcurrent: 47
+  minDelay: 30
+  maxDelay: 60
+  perActionCooldown: 25
+  maxConcurrent: 10
   actions: []
   notificationPrefab: {fileID: 546171452409475748, guid: 2b360507ff35900dc970341da5d45b4e, type: 3}
   running: 0
@@ -40706,8 +40705,8 @@ MonoBehaviour:
   - RoomVisual2
   - RoomVisual3
   autoChange: 1
-  intervalRange: {x: 50, y: 50}
-  unscaledTimer: 0
+  intervalRange: {x: 90, y: 130}
+  unscaledTimer: 1
   music:
   - {fileID: 8300000, guid: a2ca1426007b531d3bd05d99d0a3bf27, type: 3}
   - {fileID: 8300000, guid: 860a2014438948e038d5bf91ed3c636a, type: 3}
@@ -49089,7 +49088,7 @@ MonoBehaviour:
   description: someone's at the door
   timeLimit: 60
   weight: 1
-  pillSpawner: {fileID: 0}
+  moneySpawnPoints: []
   moneyPrefab: {fileID: 0}
   dropZone: {fileID: 0}
   highlight: {fileID: 1069714181677855692}
