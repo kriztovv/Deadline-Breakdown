@@ -185,7 +185,7 @@ public class ClassroomInput : MonoBehaviour
             case "pressBombardment":
                 pressBombardment press = FindIn<pressBombardment>(scene);
                 if (firstTime) press.tutorial = true;
-                press.startReadTime = 4f - completions * 0.25f;
+                press.startReadTime = 3f - completions * 0.25f;
                 press.startAnswerTime = 6f - completions * 0.25f;
                 press.StartGame();
                 break;
