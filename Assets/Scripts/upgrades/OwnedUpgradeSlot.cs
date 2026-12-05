@@ -2,23 +2,25 @@ using UnityEngine;
 
 public class OwnedUpgradeSlot : MonoBehaviour
 {
-    public SpriteRenderer icon;          // the child sprite that shows the upgrade's icon
+    public SpriteRenderer icon;
     [SerializeField] private float popTime = 0.25f;
 
-    private float t;
-    private Vector3 baseScale;
+    private float _t;
+    private Vector3 _baseScale;
 
     private void Awake()
     {
-        baseScale = transform.localScale;
+        _baseScale = transform.localScale;
         transform.localScale = Vector3.zero;
     }
 
+    //Pop in
     private void Update()
     {
-        if (t >= 1f) return;
-        t = Mathf.Min(1f, t + Time.unscaledDeltaTime / popTime);
-        float k = 1f + 0.2f * Mathf.Sin(t * Mathf.PI);          // slight overshoot
-        transform.localScale = baseScale * Mathf.SmoothStep(0f, 1f, t) * k;
+        if (_t >= 1f) return;
+
+        _t = Mathf.Min(1f, _t + Time.unscaledDeltaTime / popTime);
+        float overshoot = 1f + 0.2f * Mathf.Sin(_t * Mathf.PI);
+        transform.localScale = _baseScale * Mathf.SmoothStep(0f, 1f, _t) * overshoot;
     }
 }
