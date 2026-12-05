@@ -2261,6 +2261,7 @@ MonoBehaviour:
   affectedLayers:
     serializedVersion: 2
     m_Bits: 4
+  excludedTags: []
   skipHeldItems: 1
   destinations:
   - {fileID: 555187043}
@@ -6233,6 +6234,7 @@ MonoBehaviour:
   affectedLayers:
     serializedVersion: 2
     m_Bits: 64
+  excludedTags: []
   skipHeldItems: 1
   destinations:
   - {fileID: 2069037722}
@@ -6260,8 +6262,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.1234941, y: 2.8400416, z: 1.1443815}
-  m_Center: {x: -4.2830663, y: 0.9200208, z: -6.828834}
+  m_Size: {x: 2.1234941, y: 2.8400416, z: 0.9717293}
+  m_Center: {x: -4.2830663, y: 0.9200208, z: -6.91516}
 --- !u!1 &274742432
 GameObject:
   m_ObjectHideFlags: 0
@@ -8516,6 +8518,7 @@ MonoBehaviour:
   affectedLayers:
     serializedVersion: 2
     m_Bits: 4
+  excludedTags: []
   skipHeldItems: 1
   destinations:
   - {fileID: 555187043}
@@ -24499,8 +24502,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 915096119}
-  - component: {fileID: 915096121}
-  - component: {fileID: 915096120}
   m_Layer: 0
   m_Name: doorobject
   m_TagString: Untagged
@@ -24525,43 +24526,6 @@ Transform:
   - {fileID: 1377034503}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &915096120
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 915096118}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9975a60df9792af9cb6df209b93adbad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShaderPulseHighlight
-  propertyReference: _Active
-  fadeSpeed: 4
-  targets:
-  - {fileID: 539308818}
-  startActive: 0
---- !u!114 &915096121
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 915096118}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7eb064f638db1073ca3ca7a78e0671b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DoorKnockAction
-  title: door
-  description: someone's at the door
-  timeLimit: 60
-  weight: 1
-  pillSpawner: {fileID: 0}
-  moneyPrefab: {fileID: 0}
-  dropZone: {fileID: 0}
-  highlight: {fileID: 915096120}
 --- !u!1 &916120171
 GameObject:
   m_ObjectHideFlags: 0
@@ -25508,6 +25472,7 @@ MonoBehaviour:
   affectedLayers:
     serializedVersion: 2
     m_Bits: 0
+  excludedTags: []
   skipHeldItems: 1
   destinations:
   - {fileID: 1768647926}
@@ -31541,6 +31506,7 @@ MonoBehaviour:
   affectedLayers:
     serializedVersion: 2
     m_Bits: 64
+  excludedTags: []
   skipHeldItems: 1
   destinations:
   - {fileID: 1546372836}
@@ -33592,6 +33558,7 @@ MonoBehaviour:
   affectedLayers:
     serializedVersion: 2
     m_Bits: 4
+  excludedTags: []
   skipHeldItems: 1
   destinations:
   - {fileID: 555187043}
@@ -35092,6 +35059,7 @@ MonoBehaviour:
   affectedLayers:
     serializedVersion: 2
     m_Bits: 0
+  excludedTags: []
   skipHeldItems: 1
   destinations:
   - {fileID: 555187043}
@@ -40890,6 +40858,7 @@ MonoBehaviour:
   affectedLayers:
     serializedVersion: 2
     m_Bits: 64
+  excludedTags: []
   skipHeldItems: 1
   destinations:
   - {fileID: 958119287}
@@ -41177,8 +41146,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.4269383, y: 1, z: 2.2395344}
-  m_Center: {x: 0.05654037, y: 0, z: -0.6197672}
+  m_Size: {x: 1.4269383, y: 1, z: 1.4243832}
+  m_Center: {x: 0.05654037, y: 0, z: -0.21219158}
 --- !u!114 &1620620830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -52650,6 +52619,7 @@ MonoBehaviour:
   affectedLayers:
     serializedVersion: 2
     m_Bits: 64
+  excludedTags: []
   skipHeldItems: 1
   destinations:
   - {fileID: 2069037722}
