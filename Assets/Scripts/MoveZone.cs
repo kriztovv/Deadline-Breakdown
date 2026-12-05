@@ -8,6 +8,7 @@ public class MoveZone : MonoBehaviour
     [Header("What it moves")]
     [SerializeField] private bool affectPills = true;
     [SerializeField] private LayerMask affectedLayers;          // e.g. Pickupable
+    [SerializeField] private string[] excludedTags;             // never moved, even if the layer or pill check matches
     [SerializeField] private bool skipHeldItems = true;
 
     [Header("Where to")]
@@ -55,6 +56,7 @@ public class MoveZone : MonoBehaviour
 
         Rigidbody rb = other.attachedRigidbody;
         if (rb == null || rb.isKinematic) return;
+        if (IsExcluded(rb, other.gameObject)) return;   // exclusion wins over everything below
         if (!Matches(rb, other.gameObject)) return;
         if (_recent.TryGetValue(rb, out float last) && Time.time - last < Cooldown) return;
         if (skipHeldItems && IsHeld(rb)) return;
@@ -84,6 +86,22 @@ public class MoveZone : MonoBehaviour
         rb.rotation = rotation;
         rb.transform.SetPositionAndRotation(position, rotation);   // so interpolation doesn't drag it across
         rb.WakeUp();
+    }
+
+    // checks both the Rigidbody object and the child collider that touched the zone
+    private bool IsExcluded(Rigidbody rb, GameObject collider)
+    {
+        if (excludedTags == null) return false;
+
+        string bodyTag = rb.gameObject.tag;
+        string colliderTag = collider.tag;
+
+        foreach (string excluded in excludedTags)
+        {
+            if (string.IsNullOrEmpty(excluded)) continue;
+            if (bodyTag == excluded || colliderTag == excluded) return true;
+        }
+        return false;
     }
 
     private bool Matches(Rigidbody rb, GameObject collider)

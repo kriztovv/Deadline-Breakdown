@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 42347adc9775da9459c092e2b04ce3fb, type: 3}
+      propertyPath: m_TagString
+      value: Window
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -190,12 +194,19 @@ MonoBehaviour:
   moveSpeed: 1.5
   acceleration: 20
   turnSpeed: 8
+  requireNavMesh: 0
+  debugNavMesh: 0
   lungeRange: 3
   heightTolerance: 0.4
   lungeArcHeight: 1.5
   maxLungeHeight: 10
   maxLungeSpeed: 20
   lungeCooldown: 3
+  chargeTime: 0.6
+  minLungeDistance: 0.8
+  backOffDistance: 1.5
+  backOffMaxTime: 1.5
+  backOffSpeedMultiplier: 1
   stuckCheckTime: 1.2
   stuckMinMove: 0.3
   eatDistance: 1
@@ -214,6 +225,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   groundCheckMargin: 0.5
+  groundCheckSpread: 0.6
+  restGroundTime: 0.3
   spawnSound: {fileID: 8300000, guid: b659834ebb77a227db7e9e61fd12f01b, type: 3}
   spawnVolume: 0.6
   moveSound: {fileID: 8300000, guid: 97d3a14ab312740bfab66f792f8b2336, type: 3}
@@ -233,3 +246,6 @@ MonoBehaviour:
   repathInterval: 0.5
   cornerReachDistance: 0.4
   navSnapDistance: 1.5
+  offMeshHorizontal: 0.6
+  offMeshVertical: 0.6
+  walkStraightWhenOffMesh: 1

@@ -13,6 +13,7 @@ TagManager:
   - RoomActionManager
   - Burnable
   - Plank
+  - Window
   layers:
   - Default
   - TransparentFX
