@@ -1554,21 +1554,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::luckyJump
   jumpSound: {fileID: 8300000, guid: 00b336f863fffac639b76275682ad7f9, type: 3}
-  jumpVolume: 0.1
   jumpKeys: 200000007700000011010000i
-  jumpWithLeftClick: 1
   jumpBufferTime: 0.12
   coyoteTime: 0.08
-  useUnscaledTime: 1
   jumpSpeed: 15
   gravity: 25
-  maxFallSpeed: 25
   jumpCutSpeed: 4
-  groundLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  groundCheckDistance: 0.08
-  game: {fileID: 0}
+  game: {fileID: 2065884027}
   runSpeed: 4
   landTime: 0.15
 --- !u!95 &1697971590
@@ -1647,8 +1639,8 @@ MonoBehaviour:
     option: 1
   - key: 32
     option: 2
-  fallSound: {fileID: 8300000, guid: 32093fd502afef41b836ca85178c0de4, type: 3}
-  fallVolume: 0.4
+  segmentCount: 20
+  startSpeed: 15
   segmentPrefabs:
   - {fileID: 1270860634}
   - {fileID: 1123818431}
@@ -1657,16 +1649,14 @@ MonoBehaviour:
   - {fileID: 1398489656}
   startingSegments:
   - {fileID: 413680329}
-  segmentCount: 20
   scrollDistance: 50
   heightRange: {x: -15, y: -12}
   extraGapRange: {x: 1, y: 3}
-  gapsGrowWithSpeed: 0
   triggerCollider: {fileID: 2065884029}
-  startSpeed: 15
   maxSpeed: 40
   acceleration: 0.3
   stopDuration: 1
+  fallSound: {fileID: 8300000, guid: 32093fd502afef41b836ca85178c0de4, type: 3}
 --- !u!4 &2065884028
 Transform:
   m_ObjectHideFlags: 0
