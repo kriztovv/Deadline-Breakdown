@@ -18,6 +18,10 @@ public class DeathSequence : MonoBehaviour
 
     [SerializeField] private GameObject deathHud;
     [SerializeField] private AudioSource music;
+    
+    [SerializeField] private GameObject transitionObject;
+    private RectTransform _transitionCanvas;
+    private CanvasGroup _transitionGroup;
 
     [Header("Cause of death text")]
     [Tooltip("The CauseOfDeath canvas. It stays hidden until the player dies.")]
@@ -64,6 +68,9 @@ public class DeathSequence : MonoBehaviour
 
             HideCauseImmediate();
         }
+        
+        _transitionCanvas = transitionObject.GetComponent<RectTransform>();
+        _transitionGroup = transitionObject.GetComponent<CanvasGroup>();
     }
 
     // Call without text to use "Default Cause Of Death" (or show nothing if that is empty).
@@ -87,10 +94,25 @@ public class DeathSequence : MonoBehaviour
     private void Update()
     {
         if (!deathFinished || Keyboard.current == null) return;
-        if (Keyboard.current.rKey.wasPressedThisFrame)
-            SceneManager.LoadScene(gameObject.scene.name, LoadSceneMode.Single);
+        if (Keyboard.current.rKey.wasPressedThisFrame) StartCoroutine(FadeDeathScreen());
     }
 
+    private IEnumerator FadeDeathScreen()
+    {
+        _transitionCanvas.localRotation = Quaternion.Euler(0f, 0f, 0f);
+        transitionObject.SetActive(true);
+        _transitionGroup.alpha = 0f;
+
+        while (_transitionGroup.alpha < 1f)
+        {
+            _transitionGroup.alpha = Mathf.MoveTowards(_transitionGroup.alpha, 1f, Time.unscaledDeltaTime / 0.5f);
+            yield return null;
+        }
+
+        yield return new WaitForSecondsRealtime(0.5f);
+        SceneManager.LoadScene(gameObject.scene.name, LoadSceneMode.Single);
+    }
+    
     private IEnumerator FadeOutMusic()
     {
         while (music.volume > 0)
@@ -110,7 +132,6 @@ public class DeathSequence : MonoBehaviour
         float startEnergy = energyEffect.energy;
         float elapsed = 0f;
 
-
         while (elapsed < energyDropDuration)
         {
             elapsed += Time.unscaledDeltaTime;
@@ -119,8 +140,6 @@ public class DeathSequence : MonoBehaviour
             // Curve output: 0 = full start energy, 1 = fully drained
             float progress = energyCurve.Evaluate(t);
             energyEffect.SetEnergy(Mathf.LerpUnclamped(startEnergy, 0f, progress));
-
-
 
             yield return null;
         }
