@@ -6724,6 +6724,7 @@ MonoBehaviour:
   audioSource: {fileID: 297013539}
   deathSound: {fileID: 8300000, guid: 14e6a5d286b52b5a1aeb36c0eb795609, type: 3}
   menuMusic: {fileID: 8300000, guid: c8e7c2c7cc4da1c4682396b318a507c2, type: 3}
+  reviveSound: {fileID: 8300000, guid: 0ed253bb1c05756d094332e98ddb4a02, type: 3}
 --- !u!114 &313473854 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6460369529879534148, guid: a089ccc270cc76da4adde819d6b32c48, type: 3}
@@ -6856,8 +6857,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 80447569c8bc5de45a639d94140bc798, type: 2}
   interval: 1
   notificationPrefab: {fileID: 546171452409475748, guid: bc5e3ca5fa27339ab8c6bff232938783, type: 3}
-  extraLifeSound: {fileID: 0}
-  extraLifeVolume: 1
   sceneObjects:
   - key: boosterpack
     target: {fileID: 850444122}

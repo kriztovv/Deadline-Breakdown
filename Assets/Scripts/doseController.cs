@@ -9,6 +9,7 @@ public class doseController : MonoBehaviour
     public List<Doser> activeDosers;
     [SerializeField] private EnergyEffectController effect;
     private Queue<int> _energyQueue = new Queue<int>(new[] { 0, 0, 0 });
+    private Coroutine _updateCoroutine;
 
     [SerializeField] private EnergyGraph graph;
     [SerializeField] private DeathSequence deathSequence;
@@ -22,6 +23,7 @@ public class doseController : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip deathSound;
     [SerializeField] private AudioClip menuMusic;
+    [SerializeField] private AudioClip reviveSound;
 
     private void Start()
     {
@@ -30,7 +32,7 @@ public class doseController : MonoBehaviour
         audioSource.volume = 0.2f;
         audioSource.Play();
 
-        StartCoroutine(UpdateDose());
+        _updateCoroutine = StartCoroutine(UpdateDose());
     }
 
     //Dosers
@@ -109,10 +111,13 @@ public class doseController : MonoBehaviour
     private IEnumerator SaveFromOverdose()
     {
         yield return new WaitForSecondsRealtime(1.25f);
-
+        
+        StopCoroutine(_updateCoroutine);
         foreach (Doser doser in activeDosers) Destroy(doser);
         activeDosers.Clear();
         doseMeter = 0;
+        _updateCoroutine = StartCoroutine(UpdateDose());
+        SFXManager.instance.PlaySFX(reviveSound, transform, 0.8f);
     }
 
     //Death

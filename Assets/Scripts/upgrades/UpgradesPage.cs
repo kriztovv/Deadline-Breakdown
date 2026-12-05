@@ -13,16 +13,16 @@ public class UpgradesPage : MonoBehaviour
         public ClassroomClickable clickable;
     }
 
-    [SerializeField] private GameObject offerGroup;        // both cards and the "OR" text
-    [SerializeField] private TMP_Text waitText;            // "Next upgrade in 1:42"
+    [SerializeField] private GameObject offerGroup;
+    [SerializeField] private TMP_Text waitText;
     [SerializeField] private OfferCard[] cards = new OfferCard[2];
-    
-    [Header("Owned upgrades")]
+
     [SerializeField] private OwnedUpgradeSlot ownedSlotPrefab;
-    [SerializeField] private Transform ownedContainer;     // an empty object where the slots appear
-    [SerializeField] private int columns = 8;              // slots per row before it wraps
+    [SerializeField] private Transform ownedContainer;
+    [SerializeField] private int columns = 8;
     [SerializeField] private Vector2 slotSpacing = new Vector2(1f, 1f);
 
+    //Setup
     private void Awake()
     {
         for (int i = 0; i < cards.Length; i++)
@@ -43,19 +43,26 @@ public class UpgradesPage : MonoBehaviour
         if (UpgradeManager.Instance != null) UpgradeManager.Instance.Changed -= Refresh;
     }
 
+    //Wait text
     private void Update()
     {
-        var m = UpgradeManager.Instance;
+        UpgradeManager m = UpgradeManager.Instance;
         if (m == null || m.Offer.Length > 0) return;
 
-        if (!m.Running) { waitText.text = "No upgrades yet"; return; }
-        int t = Mathf.CeilToInt(m.TimeLeft);
-        waitText.text = $"Next upgrade in {t / 60}:{t % 60:00}";
+        if (!m.Running)
+        {
+            waitText.text = "No upgrades yet";
+            return;
+        }
+
+        int seconds = Mathf.CeilToInt(m.TimeLeft);
+        waitText.text = $"Next upgrade in {seconds / 60}:{seconds % 60:00}";
     }
 
+    //Display
     private void Refresh()
     {
-        var m = UpgradeManager.Instance;
+        UpgradeManager m = UpgradeManager.Instance;
         if (m == null) return;
 
         bool hasOffer = m.Offer.Length > 0;
@@ -67,18 +74,18 @@ public class UpgradesPage : MonoBehaviour
             bool show = i < m.Offer.Length;
             cards[i].root.SetActive(show);
             if (!show) continue;
+
             cards[i].icon.sprite = m.Offer[i].icon;
             cards[i].icon.enabled = m.Offer[i].icon != null;
             cards[i].title.text = m.Offer[i].displayName;
             cards[i].description.text = m.Offer[i].description;
         }
-        
-        // only the missing slots are created, so existing ones don't pop in again
+
+        //Only missing slots are created, so existing ones don't pop in again
         for (int i = ownedContainer.childCount; i < m.Owned.Count; i++)
         {
             OwnedUpgradeSlot slot = Instantiate(ownedSlotPrefab, ownedContainer);
-            slot.transform.localPosition = new Vector3((i % columns) * slotSpacing.x,
-                -(i / columns) * slotSpacing.y, 0f);
+            slot.transform.localPosition = new Vector3((i % columns) * slotSpacing.x, -(i / columns) * slotSpacing.y, 0f);
             slot.icon.sprite = m.Owned[i].icon;
         }
     }
