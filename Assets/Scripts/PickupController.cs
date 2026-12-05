@@ -49,6 +49,7 @@ public class PickupController : MonoBehaviour
     [SerializeField] private Color doorHoverColor = new Color(1f, 0.85f, 0.2f, 1f);   // yellow
 
     private Quaternion userRotation = Quaternion.identity; // rotation you add on top of the upright pose
+    private Quaternion basePose;
     public bool IsRotating { get; private set; }
 
     public Rigidbody heldRB;
@@ -83,11 +84,15 @@ public class PickupController : MonoBehaviour
         if (IsRotating)
         {
             Vector2 delta = Mouse.current.delta.ReadValue() * rotateSensitivity;
+            delta = Vector2.ClampMagnitude(delta, 60f);   // only catches extreme spikes in one frame
 
-            // yaw around world up, pitch around the camera's right axis
-            userRotation = Quaternion.AngleAxis(-delta.x, Vector3.up)
-                           * Quaternion.AngleAxis(delta.y, transform.right)
-                           * userRotation;
+            Quaternion next = Quaternion.AngleAxis(-delta.x, Vector3.up)
+                              * Quaternion.AngleAxis(delta.y, transform.right)
+                              * userRotation;
+
+            // keep the target at most 90 degrees ahead of the item
+            Quaternion limited = Quaternion.RotateTowards(heldRB.rotation, next * basePose, 90f);
+            userRotation = limited * Quaternion.Inverse(basePose);
         }
 
         UpdateCrosshair();
@@ -182,9 +187,22 @@ public class PickupController : MonoBehaviour
         
         if (resetRotationOnPickup) userRotation = Quaternion.identity;
         
+        if (faceCamera)
+        {
+            Vector3 flatForward = Vector3.ProjectOnPlane(-transform.forward, Vector3.up);
+            if (flatForward.sqrMagnitude < 0.001f) flatForward = -transform.forward;
+            basePose = Quaternion.LookRotation(flatForward, Vector3.up) * Quaternion.Euler(heldEulerOffset);
+        }
+        else
+        {
+            basePose = Quaternion.Euler(heldEulerOffset);
+        }
+        
         heldRB = rb;
         heldTimer = 0f;
         heldRB.useGravity = false;
+        heldRB.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+        heldRB.maxAngularVelocity = 20f;
         heldRB.linearDamping = 4f;
         heldRB.angularDamping = 8f;
         heldRB.interpolation = RigidbodyInterpolation.Interpolate;
@@ -208,22 +226,15 @@ public class PickupController : MonoBehaviour
         Vector3 vel = Vector3.ClampMagnitude(toTarget * followSpeed, maxSpeed) * Mathf.Lerp(0.4f, 1f, ease);
         heldRB.linearVelocity = vel;
 
-        Quaternion basePose;
-        if (faceCamera)
-        {
-            Vector3 flatForward = Vector3.ProjectOnPlane(-transform.forward, Vector3.up);
-            if (flatForward.sqrMagnitude < 0.001f) flatForward = -transform.forward;
-            basePose = Quaternion.LookRotation(flatForward, Vector3.up) * Quaternion.Euler(heldEulerOffset);
-        }
-        else
-        {
-            basePose = Quaternion.Euler(heldEulerOffset);
-        }
-
         Quaternion target = userRotation * basePose;
 
-        heldRB.MoveRotation(Quaternion.Slerp(heldRB.rotation, target, rotateSpeed * Time.fixedDeltaTime));
-        heldRB.angularVelocity = Vector3.zero;
+        Quaternion delta = target * Quaternion.Inverse(heldRB.rotation);
+        delta.ToAngleAxis(out float angle, out Vector3 axis);
+        if (angle > 180f) angle -= 360f;   // take the shortest way round
+
+        heldRB.angularVelocity = Mathf.Abs(angle) > 0.1f
+            ? axis.normalized * (angle * Mathf.Deg2Rad * rotateSpeed)
+            : Vector3.zero;
     }
 
     private void Drop(bool throwIt)
