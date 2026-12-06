@@ -2263,12 +2263,12 @@ MonoBehaviour:
     m_Bits: 4
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 1
   destinations:
   - {fileID: 555187043}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 1
 --- !u!65 &107811340
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6236,13 +6236,13 @@ MonoBehaviour:
     m_Bits: 64
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 0
   destinations:
   - {fileID: 2069037722}
   - {fileID: 1244180822}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 0
 --- !u!65 &268046930
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7881,39 +7881,39 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3490806476642536888, guid: 13840a1a9b3f81d9b898ff1872a35beb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.347
+      value: 2.67
       objectReference: {fileID: 0}
     - target: {fileID: 3490806476642536888, guid: 13840a1a9b3f81d9b898ff1872a35beb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.563
+      value: 0.626
       objectReference: {fileID: 0}
     - target: {fileID: 3490806476642536888, guid: 13840a1a9b3f81d9b898ff1872a35beb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.718
+      value: -2.769
       objectReference: {fileID: 0}
     - target: {fileID: 3490806476642536888, guid: 13840a1a9b3f81d9b898ff1872a35beb, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.6877132
+      value: 0.69511956
       objectReference: {fileID: 0}
     - target: {fileID: 3490806476642536888, guid: 13840a1a9b3f81d9b898ff1872a35beb, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.16447073
+      value: 0.7028838
       objectReference: {fileID: 0}
     - target: {fileID: 3490806476642536888, guid: 13840a1a9b3f81d9b898ff1872a35beb, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.16447073
+      value: -0.1296487
       objectReference: {fileID: 0}
     - target: {fileID: 3490806476642536888, guid: 13840a1a9b3f81d9b898ff1872a35beb, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.6877132
+      value: -0.0771646
       objectReference: {fileID: 0}
     - target: {fileID: 3490806476642536888, guid: 13840a1a9b3f81d9b898ff1872a35beb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 73.17
       objectReference: {fileID: 0}
     - target: {fileID: 3490806476642536888, guid: 13840a1a9b3f81d9b898ff1872a35beb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -26.9
+      value: -94.3
       objectReference: {fileID: 0}
     - target: {fileID: 3490806476642536888, guid: 13840a1a9b3f81d9b898ff1872a35beb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -8520,12 +8520,12 @@ MonoBehaviour:
     m_Bits: 4
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 1
   destinations:
   - {fileID: 555187043}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 1
 --- !u!65 &387166044
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -25474,13 +25474,13 @@ MonoBehaviour:
     m_Bits: 0
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 0
   destinations:
   - {fileID: 1768647926}
   - {fileID: 1079524330}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 0
 --- !u!65 &989896813
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31508,13 +31508,13 @@ MonoBehaviour:
     m_Bits: 64
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 0
   destinations:
   - {fileID: 1546372836}
   - {fileID: 872855203}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 0
 --- !u!1 &1266025196
 GameObject:
   m_ObjectHideFlags: 0
@@ -33560,12 +33560,12 @@ MonoBehaviour:
     m_Bits: 4
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 1
   destinations:
   - {fileID: 555187043}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 1
 --- !u!65 &1338801084
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -35061,12 +35061,12 @@ MonoBehaviour:
     m_Bits: 0
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 1
   destinations:
   - {fileID: 555187043}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 1
 --- !u!65 &1437483706
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -40860,6 +40860,7 @@ MonoBehaviour:
     m_Bits: 64
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 0
   destinations:
   - {fileID: 958119287}
   - {fileID: 1557536619}
@@ -40867,7 +40868,6 @@ MonoBehaviour:
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 0
 --- !u!65 &1618210960
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -54995,13 +54995,13 @@ MonoBehaviour:
     m_Bits: 64
   excludedTags: []
   skipHeldItems: 1
+  movePlayer: 0
   destinations:
   - {fileID: 2069037722}
   - {fileID: 1244180822}
   scatter: 0.15
   liftIfNoDestination: 1
   matchDestinationRotation: 0
-  movePlayer: 0
 --- !u!65 &2021273767
 BoxCollider:
   m_ObjectHideFlags: 0
