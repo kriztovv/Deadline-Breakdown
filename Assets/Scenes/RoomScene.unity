@@ -6864,7 +6864,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 68be5594fde4ccc418e079a15d06ac9d, type: 2}
   - {fileID: 11400000, guid: be83eb9dcd540b64ab5df459504247ff, type: 2}
   - {fileID: 11400000, guid: 80447569c8bc5de45a639d94140bc798, type: 2}
-  interval: 60
+  interval: 75
   notificationPrefab: {fileID: 546171452409475748, guid: bc5e3ca5fa27339ab8c6bff232938783, type: 3}
   sceneObjects:
   - key: boosterpack
@@ -34022,7 +34022,7 @@ Transform:
   m_GameObject: {fileID: 1463861754}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1310989, y: 0.17210266, z: -0.023116268, w: 0.9760428}
-  m_LocalPosition: {x: 1.098, y: -2.499, z: -0.6400001}
+  m_LocalPosition: {x: 1.134, y: -2.453, z: -0.64}
   m_LocalScale: {x: 7, y: 7, z: 7}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -37089,7 +37089,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7a2ca4c895fad33449930030e857ff97, type: 3}
       propertyPath: m_LocalPosition.z

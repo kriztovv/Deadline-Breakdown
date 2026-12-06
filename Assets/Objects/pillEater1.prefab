@@ -246,6 +246,7 @@ MonoBehaviour:
   eatSound: {fileID: 8300000, guid: c750dcb5c5fa42abdba087a7cb141b4a, type: 3}
   eatVolume: 1
   confettiBurst: {fileID: 8668641299495848596}
+  playAtEnd: 1
   deathBurst: {fileID: 0}
   useNavMesh: 1
   repathInterval: 0.5
